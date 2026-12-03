@@ -1,3 +1,4 @@
+import discussionImage from '../assets/workplace/strategy-discussion.webp';
 import React from 'react';
 
 const TrustBand: React.FC = () => {
@@ -23,12 +24,12 @@ const TrustBand: React.FC = () => {
           {/* Right: Image, matched height to left on desktop */}
           <figure className="relative overflow-hidden rounded-2xl shadow-xl border border-white/10 h-64 lg:h-auto">
             <img
-              src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg"
-              alt="Professionals collaborating on a project in a modern workspace"
+              src={discussionImage}
+              alt="Colleagues listening as a professional leads a workplace discussion"
               className="w-full h-full object-cover"
               loading="lazy"
               width={1200}
-              height={900}
+              height={675}
             />
           </figure>
         </div>

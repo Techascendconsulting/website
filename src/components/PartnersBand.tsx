@@ -1,3 +1,5 @@
+import professionalsImage from '../assets/workplace/strategy-discussion.webp';
+import businessesImage from '../assets/workplace/consulting-meeting.webp';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -16,7 +18,7 @@ const CARDS: Card[] = [
     id: 'professionals',
     title: 'For Professionals',
     description: 'Build professional knowledge, practise workplace skills and plan your next career step. Whether you are starting out or building on training and experience, explore professional development through BA WorkXP.',
-    image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg',
+    image: professionalsImage,
     ctaText: 'Explore professional development',
     ctaHref: '/#ba-workxp',
   },
@@ -24,7 +26,7 @@ const CARDS: Card[] = [
     id: 'businesses',
     title: 'For Businesses',
     description: 'Understand business challenges, improve operations and deliver technology-enabled change with support in business analysis, transformation, process improvement and project delivery.',
-    image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg',
+    image: businessesImage,
     ctaText: 'Explore consulting services',
     ctaHref: '/#consulting-expertise',
   },
@@ -78,7 +80,7 @@ const PartnersBand: React.FC = () => {
                   className="w-full h-56 lg:h-72 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                   width={1200}
-                  height={800}
+                  height={675}
                 />
               </figure>
 

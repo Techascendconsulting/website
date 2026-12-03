@@ -1,3 +1,4 @@
+import analysisImage from '../assets/workplace/focused-analysis.webp';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -9,12 +10,12 @@ const ImpactIntro: React.FC = () => {
           {/* Left: Authentic image */}
           <figure className="order-1 lg:order-none relative w-full overflow-hidden rounded-2xl shadow-xl border border-slate-200">
             <img
-              src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
-              alt="Collaborative team working on a project in a modern workspace"
+              src={analysisImage}
+              alt="Professional reviewing a process diagram on a laptop"
               className="h-full w-full object-cover"
               loading="lazy"
               width={1200}
-              height={900}
+              height={675}
             />
           </figure>
 

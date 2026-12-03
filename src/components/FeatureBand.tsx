@@ -1,3 +1,4 @@
+import workshopImage from '../assets/workplace/process-workshop.webp';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
@@ -31,11 +32,11 @@ export default function FeatureBand() {
             </Link>
           </div>
           <img
-            src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg"
-            alt="Colleagues discussing work around a table"
+            src={workshopImage}
+            alt="Colleagues reviewing a process map together"
             className="w-full aspect-[4/3] rounded-2xl object-cover shadow-xl border border-white/10"
             width={1200}
-            height={900}
+            height={675}
             loading="lazy"
           />
         </div>

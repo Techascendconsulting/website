@@ -1,3 +1,5 @@
+import heroImage from '../assets/workplace/team-meeting.webp';
+import smallHeroImage from '../assets/workplace/team-meeting-small.webp';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -14,11 +16,15 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url("https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg")',
-          }}
+        <img
+          src={heroImage}
+          srcSet={`${smallHeroImage} 960w, ${heroImage} 1672w`}
+          sizes="(max-width: 600px) 900px, 100vw"
+          alt=""
+          width={1672}
+          height={941}
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-[48%_center]"
         />
 
         {/* Dark Overlay */}

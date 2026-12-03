@@ -1,3 +1,6 @@
+import analysisImage from '../assets/workplace/focused-analysis.webp';
+import workshopImage from '../assets/workplace/process-workshop.webp';
+import consultingImage from '../assets/workplace/consulting-meeting.webp';
 import React from 'react';
 
 type ResultItem = {
@@ -13,21 +16,21 @@ const ITEMS: ResultItem[] = [
     title: 'Developing workplace capability',
     description:
       "Build the professional habits that help you work with stakeholders, make decisions and communicate clearly.",
-    image: 'https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg',
+    image: analysisImage,
   },
   {
     id: 2,
     title: 'Applying knowledge to practical challenges',
     description:
       "Use realistic workplace situations to connect what you know with what you would do when a problem is unclear or priorities change.",
-    image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg',
+    image: workshopImage,
   },
   {
     id: 3,
     title: 'Supporting business and technology change',
     description:
       "Clarify the business problem, agree what success looks like and help teams turn decisions into practical changes.",
-    image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg',
+    image: consultingImage,
   },
 ];
 
@@ -57,7 +60,7 @@ const ResultsBand: React.FC = () => {
                 className="h-full w-full object-cover"
                 loading="lazy"
                 width={1200}
-                height={900}
+                height={675}
               />
             ) : (
               <div className="h-full w-full bg-slate-100 grid place-items-center text-slate-700 text-sm">
