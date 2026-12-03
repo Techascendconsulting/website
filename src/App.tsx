@@ -1,12 +1,12 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
 import ConsultingServices from './pages/ConsultingServices';
 import TalentDevelopment from './pages/TalentDevelopment';
 import WorkExperience from './pages/WorkExperience';
-import SuccessStories from './pages/SuccessStories';
 import Resources from './pages/Resources';
 import Contact from './pages/Contact';
 import ApplyNow from './pages/ApplyNow';
@@ -21,6 +21,7 @@ function App() {
   return (
     <Router basename={import.meta.env.BASE_URL || '/website/'}>
       <div className="min-h-screen bg-white">
+        <RouteEffects />
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -42,6 +43,12 @@ function App() {
 
           <Route path="/contact" element={<Contact />} />
           <Route path="/apply" element={<ApplyNow />} />
+          <Route path="*" element={
+            <main className="min-h-[65vh] max-w-7xl mx-auto px-6 pt-36 pb-20">
+              <h1 className="text-4xl font-bold text-slate-900">Page not found</h1>
+              <Link to="/" className="mt-5 inline-block font-semibold text-purple-800 underline">Return to the homepage</Link>
+            </main>
+          } />
         </Routes>
         <Footer />
       </div>

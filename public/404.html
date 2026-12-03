@@ -1,23 +1,20 @@
 <!doctype html>
-<html>
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <title>404</title>
-    <meta http-equiv="refresh" content="0; url=/website/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Tech Ascend Consulting</title>
     <script>
-      // Single Page Apps for GitHub Pages routing fallback
-      // https://github.com/rafgraph/spa-github-pages
-      (function(l){
-        var u = '/website/';
-        if (l.search) {
-          var q = {};
-          l.search.slice(1).split('&').forEach(function(v){ var a = v.split('='); q[a[0]] = a[1]; });
-          if (q.p) {
-            window.history.replaceState(null, null, u + (q.p || '') + (q.q ? ('?' + q.q) : '') + (l.hash || ''));
-          }
-        }
-      })(window.location)
+      // GitHub Pages serves this file on direct visits to client-side routes.
+      const base = '/website/';
+      const { pathname, search, hash } = window.location;
+      if (pathname.startsWith(base) && pathname !== base) {
+        const params = new URLSearchParams({ __pages_route: pathname + search + hash });
+        location.replace(base + '?' + params);
+      }
     </script>
   </head>
-  <body>Redirecting...</body>
+  <body>
+    <p><a href="/website/">Return to Tech Ascend Consulting</a></p>
+  </body>
 </html>

@@ -2,23 +2,20 @@ import React from 'react';
 
 const TrustBand: React.FC = () => {
   return (
-    <section className="w-full bg-gradient-to-br from-purple-700 to-purple-800">
+    <section id="our-approach" className="w-full bg-gradient-to-br from-purple-700 to-purple-800">
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-stretch">
           {/* Left: Text content */}
           <div className="text-white">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Why Organisations Trust Us for Consulting and Talent Solutions
+              How we work
             </h2>
             <div className="mt-5 space-y-5 text-purple-50">
               <p className="text-base md:text-lg leading-relaxed">
-                We help businesses deliver complex projects while building the workforce they need for the future. By combining experienced consultants with project-ready analysts from our talent pipeline, we enable organisations to deliver at pace without compromising quality.
+                Our consulting work starts by understanding how an organisation works today and what its people need to change. We help teams agree priorities, understand the implications and plan the next steps.
               </p>
               <p className="text-base md:text-lg leading-relaxed">
-                Our consultants bring deep expertise across business analysis, product ownership, and project delivery, while our project-ready analysts arrive equipped with live project experience and the skills to contribute from day one. This approach reduces delivery risk, scales capacity, and secures talent that’s already proven itself in real-world conditions.
-              </p>
-              <p className="text-base md:text-lg leading-relaxed">
-                With a track record of delivering measurable results for UK organisations, we’ve built long-term partnerships based on trust, quality, and consistent impact.
+                That same attention to everyday work informs BA WorkXP. We use realistic professional situations to help people build judgement and confidence they can take into their own roles.
               </p>
             </div>
           </div>

@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const ImpactIntro: React.FC = () => {
   return (
-    <section className="py-20 bg-white">
+    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
           {/* Left: Authentic image */}
@@ -19,44 +20,25 @@ const ImpactIntro: React.FC = () => {
 
           {/* Right: Content */}
           <div className="order-2 lg:order-none">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 text-center">
-              Consulting and Talent Solutions That Deliver Real Impact
+            <h2 id="ba-workxp-heading" className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
+              BA WorkXP
             </h2>
-            <p className="mt-4 text-base md:text-lg text-slate-600 max-w-prose">
-              We combine the precision of a consulting firm with the pipeline of a training academy—helping organisations deliver complex projects while building the workforce of tomorrow.
+            <p className="mt-4 text-lg text-slate-700">
+              BA WorkXP is Tech Ascend’s flagship professional development platform for business analysis.
+              It bridges the gap between knowing the concepts and applying them confidently at work.
             </p>
-
-            <ul className="mt-8 space-y-3 text-slate-700">
-              <li className="flex gap-3">
-                <span className="mt-1 inline-block h-2 w-2 rounded-full bg-purple-600" aria-hidden />
-                <span>Deliver business-critical projects with experienced consultants and project-ready talent.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 inline-block h-2 w-2 rounded-full bg-purple-600" aria-hidden />
-                <span>Reduce delivery risk through structured processes, Agile practices, and transparent communication.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 inline-block h-2 w-2 rounded-full bg-purple-600" aria-hidden />
-                <span>Provide access to a steady pipeline of professionals trained on live projects.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 inline-block h-2 w-2 rounded-full bg-purple-600" aria-hidden />
-                <span>Support both immediate project needs and long-term talent development strategies.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 inline-block h-2 w-2 rounded-full bg-purple-600" aria-hidden />
-                <span>Align every engagement with measurable business outcomes.</span>
-              </li>
-            </ul>
-
-            <div className="mt-8">
-              <a
-                href="/consulting"
-                className="text-lime-600 font-semibold inline-flex items-center gap-2 hover:text-lime-700"
-              >
-                Learn more about our approach
-                <span aria-hidden>→</span>
-              </a>
+            <div id="ba-workxp-experience" className="mt-6 space-y-4 text-slate-700">
+              <h3 className="text-xl font-semibold text-slate-900">What you’ll practise</h3>
+              <p>Observe how analysts work through realistic organisational challenges, then develop your own work alongside guided examples.</p>
+              <p>Practise asking stakeholders better questions, weighing options and explaining your decisions so you can apply what you learn independently.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/#ba-workxp-experience" className="inline-flex items-center rounded-xl border border-purple-700 px-5 py-3 font-semibold text-purple-800 hover:bg-purple-50">
+                Discover BA WorkXP
+              </Link>
+              <Link to="/apply" className="inline-flex items-center rounded-xl bg-[#CBEA00] px-5 py-3 font-semibold text-slate-950 hover:brightness-95">
+                Register your interest
+              </Link>
             </div>
           </div>
         </div>
