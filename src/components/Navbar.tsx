@@ -19,6 +19,7 @@ const groups = [
       ['Skills Gap Assessment', skillsAssessmentPath],
       ['BA WorkXP', '/ba-workxp'],
       [volunteerProgrammeName, volunteerProgrammePath],
+      ['Career Transition', careerTransitionPath],
       ['Register your interest', '/apply'],
     ],
   },
@@ -137,9 +138,7 @@ export default function Navbar() {
               </button>
               <div id={`nav-group-${index}`} hidden={activeDropdown !== title} data-menu={index === 1 ? 'business' : 'other'} className="creative-menu lg:absolute lg:left-[var(--menu-left,1.5rem)] lg:top-full lg:w-[31rem] lg:max-h-[calc(100dvh-5rem)] lg:overflow-y-auto rounded-xl lg:rounded-t-none bg-white lg:border lg:border-blue-edge lg:shadow-2xl">
                 <ul className="grid lg:grid-cols-2 gap-1 p-3 lg:p-5">
-                  {(title === 'For Professionals' && location.pathname !== '/'
-                    ? [...links, ['Career Transition', careerTransitionPath]]
-                    : title === 'Our Company' && location.pathname !== '/' ? [...links, ['Reviews and Student Experiences', reviewsPath]] : links).map(([label, href]) => (
+                  {(title === 'Our Company' && location.pathname !== '/' ? [...links, ['Reviews and Student Experiences', reviewsPath]] : links).map(([label, href]) => (
                     <li key={label}>
                       <Link to={href} onClick={closeMenu} aria-current={location.pathname.replace(/\/$/, '') === href ? 'page' : undefined}
                         className="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">
