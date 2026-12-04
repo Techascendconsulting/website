@@ -14,6 +14,8 @@ import './about-page.css';
 import aboutHero from '../assets/about/consultancy-workshop.webp';
 import aboutPurpose from '../assets/about/workplace-coaching.webp';
 
+import { volunteerProgrammePath } from '../content/volunteerProgramme';
+
 export function About() {
   const content = editorial.about;
   const evidenceLinks = [
@@ -179,6 +181,7 @@ export function BaWorkXp() {
           <div>
             <p>BA WorkXP is for aspiring analysts, people who have completed business analysis training and professionals moving into analysis responsibilities. It suits people who want a realistic way to practise before taking on the same kinds of decisions at work.</p>
             <TextLink to="/professional-development">Explore Professional Development</TextLink>
+            <TextLink to={volunteerProgrammePath}>Explore the Business Analysis Volunteer Programme</TextLink>
           </div>
         </div>
       </div>

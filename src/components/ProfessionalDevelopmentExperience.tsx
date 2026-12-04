@@ -221,6 +221,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
         <p>Our aim is not simply to help you prepare for a business analyst interview. It is to help you develop the practical capabilities you will need when you get the job.</p>
         <div className="pd-next">
           <Link className="pd-action" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link to="/business-analysis-volunteer-programme">Explore the Business Analysis Volunteer Programme <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>

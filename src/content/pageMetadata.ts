@@ -2,11 +2,14 @@ import { consultingDetails } from './consulting';
 import { editorial, hasEditorialContent } from './editorial';
 import { serviceNames, servicePath } from './serviceNames';
 
+import { volunteerProgrammeName, volunteerProgrammePath } from './volunteerProgramme';
+
 const titles = new Map([
   ['/', 'Professional Development and Business Consulting'],
   ['/services', 'Business & Technology Consulting'],
   ['/industries', 'Industries'],
   ['/about', 'Our Company'],
+  [volunteerProgrammePath, volunteerProgrammeName],
   ['/professional-development', 'Professional Development'],
   ['/ba-workxp', 'BA WorkXP'],
   ['/apply', 'Register your interest'],
@@ -18,6 +21,7 @@ const titles = new Map([
 ]);
 
 const descriptions = new Map([
+  [volunteerProgrammePath, 'Explore how a suitable business project could provide workplace experience for aspiring business analysts through BA WorkXP.'],
   ['/', 'Build practical business analysis skills with BA WorkXP or get consulting support for business and technology change.'],
   ['/services', 'Explore six consulting capabilities spanning business analysis, transformation, process improvement, digital, AI and delivery.'],
   ['/industries', 'Explore illustrative applications of business and technology consulting in financial services, housing, public services, retail and logistics.'],

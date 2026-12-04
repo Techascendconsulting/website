@@ -1,3 +1,5 @@
+import type { VolunteerProject } from './volunteerProgramme';
+
 export type EnquiryJourney = 'business' | 'professional';
 
 const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'] as const;
@@ -26,7 +28,7 @@ export type Enquiry = {
   privacyNoticeVersion: string;
   attribution: EnquiryAttribution;
 } & (
-  | { journey: 'business'; organisation: string; requirement: string; industry?: string }
+  | { journey: 'business'; organisation: string; requirement: string; industry?: string; volunteerProject?: VolunteerProject }
   | ({ journey: 'professional' } & ProfessionalAnswers)
 );
 

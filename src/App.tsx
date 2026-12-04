@@ -11,6 +11,9 @@ import { About, BaWorkXp, Industries } from './pages/CompanyPages';
 import OptionalEditorialPage from './pages/OptionalEditorialPage';
 import { editorial } from './content/editorial';
 
+import { volunteerProgrammePath } from './content/volunteerProgramme';
+
+const VolunteerProgramme = lazy(() => import('./pages/VolunteerProgramme'));
 const EnquiryPage = lazy(() => import('./components/EnquiryPage'));
 const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
 
@@ -44,6 +47,7 @@ export default function App() {
           <Route path="/industries" element={<Industries />} />
           <Route path="/professional-development" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ProfessionalDevelopment /></Suspense>} />
           <Route path="/ba-workxp" element={<BaWorkXp />} />
+          <Route path={volunteerProgrammePath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><VolunteerProgramme /></Suspense>} />
           <Route path="/about" element={<About />} />
           <Route path="/case-studies" element={<OptionalEditorialPage title="Case studies" content={editorial.caseStudies} fallback="/about" />} />
           <Route path="/reviews" element={<OptionalEditorialPage title="Reviews" content={editorial.reviews} fallback="/about" />} />

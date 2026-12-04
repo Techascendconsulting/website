@@ -4,12 +4,15 @@ import { services, servicePath } from '../content/services';
 import CorporateLogo from './CorporateLogo';
 import './site-footer.css';
 
+import { volunteerProgrammeName, volunteerProgrammePath } from '../content/volunteerProgramme';
+
 const footerGroups = [
   {
     title: 'For Businesses',
     links: [
       ['Business and Technology Consulting', '/services'],
       ...services.map(({ name, slug }) => [name, servicePath(slug)]),
+      [volunteerProgrammeName, volunteerProgrammePath],
       ['Industries', '/industries'],
     ],
   },

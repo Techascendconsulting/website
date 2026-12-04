@@ -6,12 +6,15 @@ import { scopeByService } from '../content/serviceScope';
 import { servicePath, services } from '../content/services';
 import { editorial, hasEditorialContent } from '../content/editorial';
 
+import { volunteerProgrammeName, volunteerProgrammePath } from '../content/volunteerProgramme';
+
 const groups = [
   {
     title: 'For Professionals',
     links: [
       ['Professional Development', '/professional-development'],
       ['BA WorkXP', '/ba-workxp'],
+      [volunteerProgrammeName, volunteerProgrammePath],
       ['Register your interest', '/apply'],
     ],
   },
@@ -20,6 +23,7 @@ const groups = [
     links: [
       ['Consulting services', '/services'],
       ...services.map(({ name, slug }) => [name, servicePath(slug)]),
+      [volunteerProgrammeName, volunteerProgrammePath],
       ['Industries', '/industries'],
       ['Business enquiries', '/contact'],
     ],
