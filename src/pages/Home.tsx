@@ -24,7 +24,7 @@ export default function Home() {
             <p>Tech Ascend is a talent development and business technology consultancy. We develop workplace-ready professionals and help businesses access specialist expertise, improve operational efficiency and deliver technology-enabled transformation.</p>
             <div className="signal-hero__actions">
               <HomeAction to="/services">Work with us</HomeAction>
-              <HomeAction to="/professional-development" tone="outline">Explore our training</HomeAction>
+              <HomeAction to="/professional-development" tone="outline">Explore our professional devropment</HomeAction>
             </div>
           </div>
           <HeroMotion />
