@@ -4,7 +4,7 @@ import { EditorialComparison, HomeAction, Paragraphs, SectionHeading, Supporting
 
 export default function ImpactIntro() {
   return (
-    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="product-brand creative-product-band bg-[#111C33] text-white">
+    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="creative-product-band home-workxp-band text-white">
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[5fr_6fr] lg:gap-14">
         <div>
           <SectionHeading id="ba-workxp-heading">BA WorkXP</SectionHeading>

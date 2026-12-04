@@ -272,3 +272,25 @@ footer :focus-visible { outline-color: var(--ta-ice); }
   from { clip-path: inset(5% 10% 5% 10% round .6rem); opacity: .68; }
   to { clip-path: inset(0); opacity: 1; }
 }
+
+
+.home-workxp-band {
+  background: var(--ta-cobalt);
+}
+.home-workxp-band::before {
+  background: radial-gradient(ellipse at bottom left, #111c3366, transparent 80%);
+}
+.home-workxp-band .text-ice,
+.home-workxp-band .text-slate-200 {
+  color: var(--ta-paper);
+}
+.home-workxp-band .bg-cobalt {
+  background: var(--ta-paper);
+  color: var(--ta-navy);
+}
+.home-workxp-band .bg-cobalt:hover {
+  background: var(--ta-ice);
+}
+.home-workxp-band :focus-visible {
+  outline-color: var(--ta-paper);
+}
