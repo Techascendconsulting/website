@@ -69,11 +69,9 @@ function BusinessEnquiry({ attribution, search }: { attribution: EnquiryAttribut
     window.requestAnimationFrame(() => heading.current?.focus());
   };
   function toggle(category: BusinessCategory) {
-    const next = selected.includes(category) ? selected.filter((item) => item !== category) : [...selected, category];
-    setSelected(next);
-    if ((next.includes('talent') && !talentIntakeApproved) || (next.includes(volunteerProgrammeSlug) && !volunteerIntakeApproved)) {
-      setAnswers({ services: existingService?.name ?? '', industry: existingIndustry?.name ?? '' });
-    }
+    setSelected((previous) => previous.includes(category)
+      ? previous.filter((item) => item !== category)
+      : [...previous, category]);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -123,13 +121,13 @@ function BusinessEnquiry({ attribution, search }: { attribution: EnquiryAttribut
         <h2 id="business-form-title">Tell us what you need</h2>
         <p>Every business has different challenges, priorities and resource requirements. Share your requirements with us so we can explore the most appropriate way to support your organisation.</p>
         {(existingService || existingIndustry) && <p className="business-enquiry__context">{[existingService?.name, existingIndustry?.name].filter(Boolean).join(' · ')}</p>}
-        <p className="business-enquiry__notice" role="status">{gated ? 'Enquiries for the selected programme or talent service are pending approval. You can preview the questions.' : !provider ? 'You can preview the enquiry steps. Online submissions will open after the enquiry service is configured and tested.' : 'Choose all the types of support that apply to your organisation.'}</p>
+        <p className="business-enquiry__notice" role="status">{gated ? 'Live enquiries for the selected service are pending approval. You can try the form here. Your answers stay on this page and are cleared when you leave.' : !provider ? 'You can try the form here. Your answers stay on this page and are cleared when you leave. Online submissions will open after the enquiry service is configured and tested.' : 'Choose all the types of support that apply to your organisation.'}</p>
       </aside>
       <div className="business-enquiry__panel">
         {status === 'accepted' ? <p role="status">Your enquiry has been received.</p> : <>
           <div key={step} className="business-enquiry__stage">
             {step > 0 && <p className="business-enquiry__progress">Step {step + 1} of {groups.length + 1}</p>}
-            <h2 ref={heading} tabIndex={-1}>{current?.title ?? 'How can we help your business?'}</h2>
+            <h2 id="business-enquiry-step" ref={heading} tabIndex={-1}>{current?.title ?? 'How can we help your business?'}</h2>
             {step === 0 ? <>
               <p>Choose one or more options.</p>
               <div className="business-enquiry__choices" role="group" aria-label="Types of business support">
@@ -141,15 +139,15 @@ function BusinessEnquiry({ attribution, search }: { attribution: EnquiryAttribut
                 ))}
               </div>
               <button type="button" className="business-enquiry__action" disabled={!selected.length} onClick={() => advance(1)}>Continue <ArrowRight aria-hidden="true" size={18} /></button>
-            </> : <form onSubmit={submit}>
-              <fieldset className="business-enquiry__fields" disabled={!provider || status === 'sending'}>
-                <legend className="sr-only">{current.title}</legend>
+            </> : <form onSubmit={submit} noValidate={!provider}>
+              <fieldset className="business-enquiry__fields" aria-labelledby="business-enquiry-step" disabled={status === 'sending'}>
                 {current.questions.map((question) => <Field key={question.name} question={question} value={answers[question.name] ?? ''} onChange={(value) => setAnswers((previous) => ({ ...previous, [question.name]: value }))} />)}
                 {finalStep && provider && <>
                   <label className="business-enquiry__consent"><input type="checkbox" name="privacy" required /> <span>I have read the <a href={provider.privacyNoticeUrl}>privacy notice</a>.</span></label>
                   <label className="business-enquiry__consent"><input type="checkbox" name="marketing" /> Send me marketing updates by email.</label>
                 </>}
               </fieldset>
+              {finalStep && !provider && <p>Preview complete. This form does not send your answers.</p>}
               {status === 'error' && <p role="alert">We couldn’t submit your enquiry. Check the required fields and try again.</p>}
               <div className="business-enquiry__actions">
                 <button type="button" disabled={status === 'sending'} onClick={() => advance(step - 1)}><ArrowLeft aria-hidden="true" size={18} /> Back</button>

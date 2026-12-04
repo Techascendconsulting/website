@@ -7,7 +7,8 @@
 .business-enquiry__context { font-weight: 800; }
 .business-enquiry__notice { border-left:3px solid var(--ta-cobalt); padding:.8rem; background:#f7f4ef; }
 .business-enquiry__panel { padding:clamp(1rem,3vw,2rem); border:1px solid #d7d0c5; border-radius:1.1rem; box-shadow:0 20px 48px #35291b10; }
-.business-enquiry__choices,.business-enquiry__fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin-block:1rem; }
+.business-enquiry__choices,.business-enquiry__fields { display:grid; gap:.65rem; margin-block:1rem; }
+.business-enquiry__choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .business-enquiry__choices button { display:flex; align-items:start; justify-content:space-between; gap:.55rem; text-align:left; background:#f7f4ef; border:1px solid #c9c0b2; border-radius:.65rem; padding:.8rem; }
 .business-enquiry__choices button[aria-pressed='true'] { background:#edf2ff; border-color:var(--ta-cobalt); box-shadow:inset 0 0 0 1px var(--ta-cobalt); }
 .business-enquiry__choices button svg { flex:none; color:#1943bd; }
@@ -35,5 +36,5 @@
   .business-enquiry__workspace { grid-template-columns:1fr; }
 }
 @media (max-width:480px) {
-  .business-enquiry__choices,.business-enquiry__fields { grid-template-columns:1fr; }
+  .business-enquiry__choices { grid-template-columns:1fr; }
 }
