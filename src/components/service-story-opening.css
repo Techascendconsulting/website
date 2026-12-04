@@ -26,15 +26,12 @@
 [data-story="process"] .service-story-hero__photos figure { aspect-ratio: 1.7; border-radius: .6rem 2.5rem .6rem .6rem; }
 [data-story="process"] .service-story-hero__photos figure:last-of-type { margin-top: clamp(.25rem,3vw,2rem); border-radius: 2.5rem .6rem .6rem .6rem; }
 
-.service-story-hero[data-story="automation"] { background: radial-gradient(ellipse at 18% 32%, #315391, transparent 65%), var(--ta-navy); color: white; }
+.service-story-hero[data-story="automation"] { background: #f7f4ef; }
 [data-story="automation"] .service-story-hero__layout { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); }
 [data-story="automation"] .service-story-hero__photos { grid-area: 1 / 1; padding: .8rem 1.1rem 2.5rem 0; }
 [data-story="automation"] h1 { font-size: clamp(2.65rem,6.5vw,6.55rem); }
-[data-story="automation"] .service-story-hero__lead { color: var(--ta-ice); }
-[data-story="automation"] .service-story-hero__actions a:first-child { color: var(--ta-navy); background: var(--ta-ice); }
-[data-story="automation"] .service-story-hero__actions a:first-child:focus-visible { outline-color: white; }
-[data-story="automation"] .service-story-hero__photos figure:first-child { aspect-ratio: 1.3; border-radius: 2.8rem .6rem .6rem .6rem; border: 1px solid #8eafe7; }
-[data-story="automation"] .service-story-hero__photos figure:last-of-type { position: absolute; width: 45%; right: -.25rem; bottom: 0; aspect-ratio: 1.45; border-radius: .55rem; border: .3rem solid #e9f2ff; box-shadow: 0 16px 40px #070e22a0; }
+[data-story="automation"] .service-story-hero__photos figure:first-child { aspect-ratio: 1.3; border-radius: 2.8rem .6rem .6rem .6rem; border: 1px solid #d7d0c5; }
+[data-story="automation"] .service-story-hero__photos figure:last-of-type { position: absolute; width: 45%; right: -.25rem; bottom: 0; aspect-ratio: 1.45; border-radius: .55rem; border: .3rem solid white; box-shadow: 0 16px 40px #3d30272e; }
 
 .service-story-hero[data-story="delivery"] { background: linear-gradient(0deg,#e0eeff,white 59%); }
 [data-story="delivery"] .service-story-hero__layout { display: block; }
@@ -50,8 +47,7 @@
 .service-story-context header p { margin-top: .95rem; color: #40516c; line-height: 1.65; max-width: 59ch; }
 .service-story-context[data-story="analysis"] .service-visual { background: #213d72; }
 .service-story-context[data-story="process"] > div { grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr); }
-.service-story-context[data-story="automation"] { background: #eaf3ff; }
-.service-story-context[data-story="automation"] .service-visual { background: #192d54; }
+.service-story-context[data-story="automation"] { background: white; }
 .service-story-context[data-story="delivery"] > div { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
 .service-story-context[data-story="delivery"] .scrum-visual { border-radius: .45rem 2rem .45rem .45rem; }
 .service-story-page :is(#service-challenges,#service-approach,#service-outputs,#service-examples) h2 { font-size: clamp(2rem,5vw,4.1rem); line-height: 1; letter-spacing: -.065em; }
