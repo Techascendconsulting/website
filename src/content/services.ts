@@ -17,22 +17,6 @@ export type EditorialContent = {
   faqs?: { question: string; answer: string }[];
 };
 
-export const serviceTopics = {
-  context: 'Business context',
-  challenges: 'Challenges organisations face',
-  impact: 'Why these challenges matter',
-  support: 'How we can support organisations',
-  capabilities: 'Our capabilities',
-  approach: 'Our approach',
-  deliverables: 'Potential deliverables',
-  outcomes: 'Expected business outcomes',
-  industries: 'Industry applications',
-} as const;
-
-type ServiceContent = Omit<EditorialContent, 'sections'> & {
-  topics?: Partial<Record<keyof typeof serviceTopics, Omit<EditorialSection, 'heading'>>>;
-};
-
 type ServiceLayout = 'editorial' | 'feature' | 'split';
 
 type ServiceDefinition = {
@@ -41,7 +25,6 @@ type ServiceDefinition = {
   image: string;
   layout: ServiceLayout;
   related: string[];
-  content?: ServiceContent;
 };
 
 export const services: ServiceDefinition[] = [

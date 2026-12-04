@@ -16,7 +16,7 @@ export type Enquiry = {
   privacyNoticeVersion: string;
   attribution: EnquiryAttribution;
 } & (
-  | { journey: 'business'; organisation: string; requirement: string }
+  | { journey: 'business'; organisation: string; requirement: string; industry?: string }
   | { journey: 'professional' }
 );
 

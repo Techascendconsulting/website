@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EditorialHero } from './Editorial';
+import { Breadcrumbs } from './InteriorEditorial';
+import { industries } from '../content/industries';
 import { services } from '../content/services';
 import { enquiryProviders, type Enquiry, type EnquiryAttribution, type EnquiryJourney } from '../content/enquiries';
 
@@ -9,6 +11,8 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
   const [status, setStatus] = useState<'idle' | 'sending' | 'accepted' | 'error'>('idle');
   const business = journey === 'business';
   const provider = enquiryProviders[journey];
+  const sector = business ? industries.find(({ id }) => id === params.get('industry')) : undefined;
+  const professionalInterest = params.get('interest') === 'ba-workxp' ? 'ba-workxp' : undefined;
   const serviceInterest = services.find(({ slug }) => slug === params.get('service'));
   const title = business ? 'Business enquiries' : 'Register your interest';
   const returnTo = business ? '/services' : '/professional-development';
@@ -29,7 +33,7 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
       attribution,
     };
     const enquiry: Enquiry = business
-      ? { ...details, journey, organisation: field('organisation'), requirement: field('requirement') }
+      ? { ...details, journey, organisation: field('organisation'), requirement: field('requirement'), industry: sector?.id }
       : { ...details, journey };
 
     if (!details.name || !details.email || !data.has('privacy') || (enquiry.journey === 'business' && (!enquiry.organisation || !enquiry.requirement))) {
@@ -48,12 +52,26 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
 
   return (
     <main className="min-h-[65vh] pt-20">
+      <Breadcrumbs current={title} />
       <EditorialHero title={title} layout="editorial">
-        {serviceInterest && business && <p className="mt-4 text-lg text-slate-700">{serviceInterest.name}</p>}
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-700">
+          {business
+            ? 'Tell us what you want to improve, where delivery is getting stuck or which capability your team needs.'
+            : 'Tell us whether you’re starting out, building on previous training or strengthening your workplace experience.'}
+        </p>
+        {business && (serviceInterest || sector) && (
+          <p className="mt-4 font-semibold text-purple-800">{[serviceInterest?.name, sector?.name].filter(Boolean).join(' · ')}</p>
+        )}
+        {!business && professionalInterest && <p className="mt-4 font-semibold text-purple-800">BA WorkXP</p>}
       </EditorialHero>
       <div className="mx-auto max-w-7xl px-6 py-10">
         {!provider ? (
-          <p className="text-slate-700">Online enquiries are currently unavailable.</p>
+          <div className="max-w-xl border-l-4 border-purple-600 bg-[#eee8f7] p-5">
+            <p className="font-semibold text-slate-900">Online enquiries are currently unavailable.</p>
+            <p className="mt-2 leading-relaxed text-slate-700">
+              {business ? 'You can still review the services and industry examples to identify the support that fits your requirements.' : 'You can still explore Professional Development and the public BA WorkXP product previews.'}
+            </p>
+          </div>
         ) : status === 'accepted' ? (
           <p role="status">Your enquiry has been received.</p>
         ) : (
@@ -63,7 +81,7 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
               <label className="block">Email<input name="email" type="email" autoComplete="email" maxLength={254} required className={inputClass} /></label>
               {business && <label className="block">Organisation<input name="organisation" autoComplete="organization" maxLength={200} required className={inputClass} /></label>}
               <label className="block">Area of interest
-                <select name="interest" defaultValue={business ? serviceInterest?.slug ?? '' : ''} className={inputClass}>
+                <select name="interest" defaultValue={(business ? serviceInterest?.slug : professionalInterest) ?? ''} className={inputClass}>
                   <option value="">Select if known</option>
                   {business
                     ? services.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)
@@ -87,6 +105,7 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
         )}
         <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-purple-800">
           <Link to={returnTo} className="underline underline-offset-4">{returnLabel}</Link>
+          <Link to={business ? '/industries' : '/ba-workxp'} className="underline underline-offset-4">{business ? 'Explore industries' : 'Discover BA WorkXP'}</Link>
           <Link to={business ? '/apply' : '/contact'} className="underline underline-offset-4">{business ? 'Professional enquiries' : 'Business enquiries'}</Link>
         </div>
       </div>

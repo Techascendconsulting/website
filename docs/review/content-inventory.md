@@ -1,6 +1,6 @@
 # Tech Ascend website content inventory
 
-Supply approved copy against the sections below. Headings and route labels are structural. The new pages contain the approved names and ownership statement. The homepage uses the latest supplied company introduction, audience sections, BA WorkXP overview and results topics. The dedicated BA WorkXP page retains the previously supplied introduction, eight outcomes and closing paragraph. Optional editorial content renders only when supplied. Illustrative workplace photography is already available and is separate from proof of work or participant experience.
+The interior pages now contain draft copy for review. See [Interior pages review](interior-pages.md) for the specific service commitments and evidence to approve. The table below remains the content and evidence checklist. Headings and route labels are structural. The new pages contain the approved names and ownership statement. The homepage uses the latest supplied company introduction, audience sections, BA WorkXP overview and results topics. The dedicated BA WorkXP page retains the previously supplied introduction, eight outcomes and closing paragraph. Optional editorial content renders only when supplied. Illustrative workplace photography is already available and is separate from proof of work or participant experience.
 
 Paths below are logical routes. The GitHub Pages base path is `/website/`.
 
@@ -52,7 +52,7 @@ Supply one set per service. Suggested prompts are for the copy owner and are not
 9. **Related services and industry applications.** Confirm related links and supply relevant sector-specific applications. The service pages already cross-link and link to the Industries hub.
 10. **FAQs and enquiry.** Provide approved answers on fit, scope, expectations and typical inputs. Each existing enquiry link carries the service interest.
 
-The service records live in `src/content/services.ts`. Other editorial sections and programme links live in `src/content/editorial.ts`. Enter only approved text and evidence there.
+Service names and routes live in `src/content/services.ts`. Detailed service copy lives in `src/content/consulting.ts` and sector examples in `src/content/industries.ts`. Other editorial sections and programme links live in `src/content/editorial.ts`. Enter only approved text and evidence there.
 
 ## Route compatibility
 
