@@ -1,3 +1,4 @@
+import { careerTransitionPath } from '../content/careerTransition';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
@@ -222,6 +223,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
         {!corporate && <>
           <p>You can start by identifying your skills gaps, exploring how your experience transfers, or building practical capability through BA WorkXP. Choose the support that fits where you are now.</p>
           <div className="pd-next">
+            <Link to={careerTransitionPath}>Explore Career Transition <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link to={skillsAssessmentPath}>Identify your skills gaps <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link to="/careers">Explore future career opportunities <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>

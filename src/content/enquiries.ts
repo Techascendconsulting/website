@@ -30,7 +30,7 @@ export type Enquiry = {
   attribution: EnquiryAttribution;
 } & (
   | { journey: 'business'; organisation: string; requirement: string; industry?: string; volunteerProject?: VolunteerProject; categories: BusinessCategory[]; companySize: string; phone?: string; businessAnswers: Record<string, string> }
-  | ({ journey: 'professional' } & ProfessionalAnswers)
+  | ({ journey: 'professional'; context?: 'career-transition' } & ProfessionalAnswers)
 );
 
 type SubmissionResult =

@@ -1,3 +1,4 @@
+import { careerTransitionPath } from '../content/careerTransition';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
@@ -10,7 +11,7 @@ import './careers.css';
 type Role = typeof publishedRoles[number];
 const closedLabel = 'Applications currently closed';
 const links = [
-  ['Career Transition', '/professional-development?concept=studio#career-transition'],
+  ['Career Transition', careerTransitionPath],
   ['Skills Gap Assessment', skillsAssessmentPath],
   ['Professional Development', '/professional-development'],
   ['BA WorkXP', '/ba-workxp'],

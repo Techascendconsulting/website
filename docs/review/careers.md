@@ -6,7 +6,7 @@ The portal lists 13 future role profiles. Curated descriptions explain consultin
 
 The published role records live in [src/content/careers.ts](../../src/content/careers.ts). The directory, detail pages and static metadata use the same published records. Future records can have a location, employment type and application destination. Publication and application status are separate. An unpublished role is excluded from both the directory and generated public routes. Applications remain disabled site-wide. Before opening recruitment, configure an approved application or ATS destination and review the role and privacy information. Updating these source records currently requires the normal website build and publication. There is no live editing interface.
 
-The Career Transition link points to the audience section on Professional Development. Skills Gap Assessment points to the existing checklist. These offer development resources independently of recruitment.
+The Career Transition link opens the dedicated Career Transition page. Skills Gap Assessment points to the existing checklist. These offer development resources independently of recruitment.
 
 ## Design references
 

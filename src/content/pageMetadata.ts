@@ -5,6 +5,7 @@ import { serviceNames, servicePath } from './serviceNames';
 import { publishedRoles, rolePath } from './careers';
 import { volunteerProgrammeName, volunteerProgrammePath } from './volunteerProgramme';
 
+import { careerTransitionPath } from './careerTransition';
 import { skillsAssessmentPath } from './skillsAssessment';
 
 const assessmentPreviews = [skillsAssessmentPath + '/preview', skillsAssessmentPath + '/results-preview'];
@@ -15,6 +16,7 @@ const titles = new Map([
   ['/about', 'Our Company'],
   ['/careers', 'Careers'],
   [skillsAssessmentPath, 'Skills Gap Assessment'],
+  [careerTransitionPath, 'Career Transition'],
   [assessmentPreviews[0], 'Skills Gap Assessment Journey Preview'],
   [assessmentPreviews[1], 'Skills Gap Assessment Results Preview'],
   ...publishedRoles.map(({ slug, title }): [string, string] => [rolePath(slug), title]),
@@ -31,6 +33,7 @@ const titles = new Map([
 ]);
 
 const descriptions = new Map([
+  [careerTransitionPath, 'Explore how your transferable skills and practical business analysis training can help you prepare for a career change.'],
   [skillsAssessmentPath, 'Explore the practical capabilities that can help you prepare for your first business analyst role.'],
   [assessmentPreviews[0], 'Preview the planned business analysis assessment journey.'],
   [assessmentPreviews[1], 'Preview the planned development profile and recommendations layout.'],

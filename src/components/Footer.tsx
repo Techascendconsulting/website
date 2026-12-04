@@ -4,6 +4,7 @@ import { services, servicePath } from '../content/services';
 import CorporateLogo from './CorporateLogo';
 import './site-footer.css';
 
+import { careerTransitionPath } from '../content/careerTransition';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { volunteerProgrammeName, volunteerProgrammePath } from '../content/volunteerProgramme';
 
@@ -74,7 +75,7 @@ export default function Footer() {
                   <h2>{title}</h2>
                   <ul>
                     {(title === 'For Professionals' && pathname !== '/'
-                      ? [...links, ['Skills Gap Assessment', skillsAssessmentPath]]
+                      ? [...links, ['Skills Gap Assessment', skillsAssessmentPath], ['Career Transition', careerTransitionPath]]
                       : links).map(([label, to]) => <li key={label}><Link to={to}>{label}</Link></li>)}
                   </ul>
                 </div>

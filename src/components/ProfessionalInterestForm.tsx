@@ -11,10 +11,11 @@ const phoneCountries = getCountries()
   .sort((first, second) => first.name.localeCompare(second.name, 'en-GB'));
 const steps = ['Contact details', 'Your BA experience', 'Readiness'];
 
-export default function ProfessionalInterestForm({ status, onSubmit, privacyNoticeUrl }: {
+export default function ProfessionalInterestForm({ status, onSubmit, privacyNoticeUrl, careerTransition = false }: {
   status: 'idle' | 'sending' | 'accepted' | 'error';
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   privacyNoticeUrl?: string;
+  careerTransition?: boolean;
 }) {
   const [step, setStep] = useState(0);
   const [phoneCountry, setPhoneCountry] = useState<CountryCode | ''>('');
@@ -45,7 +46,7 @@ export default function ProfessionalInterestForm({ status, onSubmit, privacyNoti
     <main className="interest-page pt-20">
       <div className="interest-page__layout creative-wrap">
         <header className="interest-page__intro">
-          <p className="interest-page__brand">BA WorkXP</p>
+          <p className="interest-page__brand">{careerTransition ? 'Career Transition · BA WorkXP' : 'BA WorkXP'}</p>
           <h1>Register your interest</h1>
           <p>Tell us whether you’re starting out, building on previous training or strengthening your workplace experience.</p>
           <Link to="/ba-workxp">Discover BA WorkXP <ArrowRight size={17} aria-hidden="true" /></Link>
