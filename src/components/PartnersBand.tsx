@@ -1,20 +1,19 @@
-import professionalsImage from '../assets/workplace/focused-analysis.webp';
-import businessesImage from '../assets/workplace/process-workshop.webp';
+import { creativeAssets } from '../content/creativeAssets';
 import { businesses, professionals } from '../content/homepage';
 import { HomeAction, Paragraphs, SectionHeading, SupportingDetail } from './HomepageEditorial';
 
 const audiences = [
-  { id: 'professionals', title: 'For Professionals', copy: professionals, image: professionalsImage, benefitIndex: 3, to: '/professional-development', action: 'Explore Professional Development' },
-  { id: 'businesses', title: 'For Businesses', copy: businesses, image: businessesImage, benefitIndex: 3, to: '/services', action: 'Explore Business Solutions' },
+  { id: 'professionals', title: 'For Professionals', copy: professionals, image: creativeAssets.analyst, benefitIndex: 3, to: '/professional-development', action: 'Explore Professional Development' },
+  { id: 'businesses', title: 'For Businesses', copy: businesses, image: creativeAssets.operations, benefitIndex: 3, to: '/services', action: 'Explore Business Solutions' },
 ];
 
 export default function PartnersBand() {
   return (
-    <section aria-labelledby="partners-heading" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+    <section aria-labelledby="partners-heading" className="creative-audiences mx-auto max-w-7xl px-6 py-16 sm:py-24">
       <SectionHeading id="partners-heading">How We Can Help</SectionHeading>
       <div className="mt-9 space-y-12 sm:mt-12 sm:space-y-16">
         {audiences.map(({ id, title, copy, image, benefitIndex, to, action }, index) => (
-          <article key={id} id={id} className="grid items-start gap-6 border-t border-slate-300 pt-7 lg:grid-cols-2 lg:gap-12">
+          <article key={id} id={id} data-reveal="lift" className="grid items-start gap-6 border-t border-slate-300 pt-7 lg:grid-cols-2 lg:gap-12">
             <div className={index === 1 ? 'lg:order-2' : ''}>
               <img src={image} alt="" width={1200} height={675} loading="lazy" className="aspect-[16/10] w-full object-cover" />
             </div>

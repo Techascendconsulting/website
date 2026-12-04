@@ -6,9 +6,9 @@ import { companyIntroduction, professionals } from '../content/homepage';
 import { industries } from '../content/industries';
 import { servicePath, services } from '../content/services';
 import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '../components/BaWorkXpContent';
+import CreativeProduct from '../components/CreativeProduct';
+import { creativeAssets } from '../content/creativeAssets';
 import overview from '../assets/ba-workxp/overview.webp';
-import discussion from '../assets/workplace/strategy-discussion.webp';
-import analysis from '../assets/workplace/focused-analysis.webp';
 
 export function About() {
   const content = editorial.about;
@@ -21,7 +21,7 @@ export function About() {
   return (
     <main className="pt-20">
       <Breadcrumbs current="About Tech Ascend" />
-      <EditorialHero title="About Tech Ascend Consulting" image={discussion} layout="feature">
+      <EditorialHero title="About Tech Ascend Consulting" image={creativeAssets.operations} layout="feature">
         <p className="mt-4 max-w-2xl text-lg text-slate-200">{content?.introduction ?? companyIntroduction[1]}</p>
       </EditorialHero>
       <InteriorSection title="Why Tech Ascend exists" id="company-purpose">
@@ -59,7 +59,7 @@ export function Industries() {
   const content = editorial.industries;
 
   return (
-    <main className="pt-20">
+    <main className="pt-20" data-practice="industries">
       <Breadcrumbs current="Industries" parents={[{ label: 'Consulting services', to: '/services' }]} />
       <EditorialHero title="Industries" layout="editorial">
         <p className="mt-4 max-w-2xl text-xl font-semibold text-purple-800">Start with the service problem and the people it affects.</p>
@@ -69,7 +69,7 @@ export function Industries() {
         </nav>
       </EditorialHero>
       {industries.map(({ id, name, image, issue, application, measure, services: serviceSlugs }, index) => (
-        <section id={id} key={id} aria-labelledby={`${id}-heading`} className={index % 2 === 0 ? 'bg-white' : 'bg-[#eee8f7]'}>
+        <section id={id} key={id} className={`industry-story ${index % 2 === 0 ? 'bg-white' : 'bg-[#eee8f7]'}`} aria-labelledby={`${id}-heading`}>
           <div className="mx-auto grid max-w-7xl items-start gap-7 px-6 py-12 md:grid-cols-2 md:gap-12 sm:py-16">
             <img src={image} alt="" width={1200} height={675} loading="lazy" className={`aspect-[16/10] w-full object-cover ${index % 2 === 1 ? 'md:order-2' : ''}`} />
             <div>
@@ -99,7 +99,7 @@ export function ProfessionalDevelopment() {
   return (
     <main className="pt-20">
       <Breadcrumbs current="Professional Development" />
-      <EditorialHero title="Professional Development" image={analysis}>
+      <EditorialHero title="Professional Development" image={creativeAssets.analyst}>
         <p className="mt-4 text-xl font-semibold text-lime-300">Your career should not be limited by a lack of experience.</p>
         <p className="mt-4 max-w-2xl leading-relaxed text-slate-200">{content?.introduction ?? professionals.paragraphs[3]}</p>
         <EditorialAction to="/apply">Register your interest</EditorialAction>
@@ -137,9 +137,9 @@ export function ProfessionalDevelopment() {
 export function BaWorkXp() {
   const content = editorial.baWorkXp;
   return (
-    <main className="pt-20">
+    <main className="pt-20" data-practice="ba-workxp">
       <Breadcrumbs current="BA WorkXP" parents={[{ label: 'Professional Development', to: '/professional-development' }]} />
-      <EditorialHero title="BA WorkXP" layout="split" image={overview}>
+      <EditorialHero title="BA WorkXP" layout="split" visual={<CreativeProduct />}>
         <BaWorkXpIntroduction />
         <EditorialAction to="/apply?interest=ba-workxp">Register your interest</EditorialAction>
       </EditorialHero>

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { EditorialHero } from './Editorial';
 import { Breadcrumbs } from './InteriorEditorial';
 import { industries } from '../content/industries';
+import { creativeAssets } from '../content/creativeAssets';
 import { services } from '../content/services';
 import { enquiryProviders, type Enquiry, type EnquiryAttribution, type EnquiryJourney } from '../content/enquiries';
 
@@ -51,9 +52,9 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
   }
 
   return (
-    <main className="min-h-[65vh] pt-20">
+    <main className="min-h-[65vh] pt-20" data-practice={business ? 'business-enquiries' : 'professional-enquiries'}>
       <Breadcrumbs current={title} />
-      <EditorialHero title={title} layout="editorial">
+      <EditorialHero title={title} image={business ? creativeAssets.operations : creativeAssets.analyst}>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-700">
           {business
             ? 'Tell us what you want to improve, where delivery is getting stuck or which capability your team needs.'

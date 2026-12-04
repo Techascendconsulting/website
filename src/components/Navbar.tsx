@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { scopeByService } from '../content/serviceScope';
 import { servicePath, services } from '../content/services';
 import { editorial, hasEditorialContent } from '../content/editorial';
 
@@ -69,7 +70,7 @@ export default function Navbar() {
   }, [location.pathname, location.hash]);
 
   return (
-    <nav ref={navRef} aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-[#0B0F14] shadow-2xl">
+    <nav ref={navRef} aria-label="Main navigation" className="site-nav fixed top-0 left-0 right-0 z-50 bg-[#0B0F14] shadow-2xl">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:flex lg:justify-between lg:items-center">
         <div className="flex justify-between items-center h-20">
           <Link to="/" onClick={closeMenu} className="flex items-center space-x-3">
@@ -104,11 +105,17 @@ export default function Navbar() {
               >
                 {title} <ChevronDown aria-hidden="true" className="w-4 h-4" />
               </button>
-              <div id={`nav-group-${index}`} hidden={activeDropdown !== title} className="lg:absolute lg:right-6 lg:top-full lg:w-[31rem] rounded-xl lg:rounded-t-none bg-slate-800 lg:border lg:border-slate-700 lg:shadow-2xl">
+              <div id={`nav-group-${index}`} hidden={activeDropdown !== title} data-menu={index === 1 ? 'business' : 'other'} className="creative-menu lg:absolute lg:right-6 lg:top-full lg:w-[31rem] rounded-xl lg:rounded-t-none bg-slate-800 lg:border lg:border-slate-700 lg:shadow-2xl">
                 <ul className="grid lg:grid-cols-2 gap-1 p-3 lg:p-5">
                   {links.map(([label, href]) => (
                     <li key={label}>
-                      <Link to={href} onClick={closeMenu} className="block rounded-lg px-3 py-2.5 font-medium text-slate-100 hover:bg-slate-700 hover:text-lime-300">{label}</Link>
+                      <Link to={href} onClick={closeMenu} aria-current={location.pathname.replace(/\/$/, '') === href ? 'page' : undefined}
+                        className="block rounded-lg px-3 py-2.5 font-medium text-slate-100 hover:bg-slate-700 hover:text-lime-300">
+                        <span>{label}</span>
+                        {href.startsWith('/services/') && (
+                          <span className="menu-scope block text-xs leading-relaxed text-slate-300">{scopeByService[href.split('/').pop() ?? '']}</span>
+                        )}
+                      </Link>
                     </li>
                   ))}
                 </ul>

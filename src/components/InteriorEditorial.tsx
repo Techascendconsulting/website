@@ -34,7 +34,7 @@ export function InteriorSection({ title, id, variant = 'light', children }: {
     dark: 'bg-[#211432] text-white',
   };
   return (
-    <section aria-labelledby={id} className={backgrounds[variant]}>
+    <section aria-labelledby={id} className={`interior-section ${backgrounds[variant]}`} data-tone={variant}>
       <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
         <h2 id={id} className="max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
         {children}

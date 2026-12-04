@@ -7,7 +7,8 @@ import { editorial } from '../content/editorial';
 import { consultingDetails, type ConsultingDetail } from '../content/consulting';
 import { industryLink, industries } from '../content/industries';
 import { servicePath, services } from '../content/services';
-import workshop from '../assets/workplace/process-workshop.webp';
+import { creativeAssets } from '../content/creativeAssets';
+import ServiceVisual from '../components/ServiceVisual';
 
 const consulting = { label: 'Business & Technology Consulting', to: '/services' };
 
@@ -16,7 +17,7 @@ export function Consulting() {
   return (
     <main className="pt-20">
       <Breadcrumbs current={consulting.label} />
-      <EditorialHero title={consulting.label} image={workshop}>
+      <EditorialHero title={consulting.label} image={creativeAssets.operations}>
         <p className="mt-4 text-xl font-semibold text-lime-300">Strengthen delivery capacity and make technology work for the business.</p>
         <p className="mt-4 max-w-2xl leading-relaxed text-slate-200">{content?.introduction ?? 'The starting point may be a service that is slowing down, a platform that no longer fits or a team that needs specialist capability. We help clarify the decision, shape the work and support delivery.'}</p>
         <EditorialAction to="/contact">Discuss your business requirements</EditorialAction>
@@ -73,7 +74,10 @@ export function ConsultingService() {
   const service = services.find(({ slug }) => slug === serviceSlug);
   if (!service) return <Navigate to="/services" replace />;
 
-  const { name, slug, image, layout, related } = service;
+  const { name, slug, layout, related } = service;
+  const image = slug === 'business-analysis' ? creativeAssets.analyst
+    : slug === 'digital-transformation' || slug === 'ai-and-intelligent-automation' ? creativeAssets.lead
+    : creativeAssets.operations;
   const detail = consultingDetails[slug];
   const contextualEnquiry = `/contact?service=${slug}`;
   const relatedLinks = services.filter((item) => related.includes(item.slug)).map((item) => ({
@@ -82,7 +86,7 @@ export function ConsultingService() {
   }));
 
   return (
-    <main className="pt-20">
+    <main className="pt-20" data-practice={slug}>
       <Breadcrumbs current={name} parents={[consulting]} />
       <EditorialHero title={name} layout={layout} image={image}>
         <p className={`mt-4 max-w-3xl text-xl font-semibold sm:text-2xl ${layout === 'editorial' ? 'text-purple-800' : 'text-lime-300'}`}>{detail.headline}</p>
@@ -91,12 +95,10 @@ export function ConsultingService() {
       </EditorialHero>
 
       <InteriorSection title="The business context" id="service-context">
-        {layout === 'editorial' ? (
-          <div className="mt-5 grid items-center gap-6 md:grid-cols-2">
-            <p className="max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>
-            <img src={image} alt="" width={1200} height={675} loading="lazy" className="aspect-[16/8] w-full object-cover" />
-          </div>
-        ) : <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>}
+        <div className="service-context">
+          <p className="max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>
+          <ServiceVisual key={slug} slug={slug} />
+        </div>
       </InteriorSection>
 
       <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>

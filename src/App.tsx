@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import { CreativeMotion } from './components/CreativeMotion';
 import Footer from './components/Footer';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
@@ -32,6 +33,7 @@ export default function App() {
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="min-h-screen bg-white">
         <RouteEffects />
+        <CreativeMotion />
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />

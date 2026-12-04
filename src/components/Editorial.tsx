@@ -3,18 +3,19 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { EditorialContent } from '../content/editorial';
 
-export function EditorialHero({ title, image, parent, layout = 'split', children }: {
+export function EditorialHero({ title, image, parent, layout = 'split', visual, children }: {
   title: string;
   image?: string;
   parent?: { label: string; to: string };
   layout?: 'editorial' | 'feature' | 'split';
+  visual?: ReactNode;
   children?: ReactNode;
 }) {
   const feature = layout === 'feature' && image;
-  const split = layout === 'split' && image;
+  const split = layout === 'split' && (image || visual);
 
   return (
-    <header className={`relative isolate overflow-hidden ${layout === 'editorial' ? 'bg-slate-100 text-slate-950' : 'bg-[#0F172A] text-white'}`}>
+    <header data-layout={layout} className={`interior-masthead relative isolate overflow-hidden ${layout === 'editorial' ? 'bg-slate-100 text-slate-950' : 'bg-[#0F172A] text-white'}`}>
       {feature && (
         <>
           <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
@@ -22,12 +23,12 @@ export function EditorialHero({ title, image, parent, layout = 'split', children
         </>
       )}
       <div className={`mx-auto max-w-7xl px-6 py-16 sm:py-24 ${split ? 'grid gap-9 lg:grid-cols-2 lg:items-center' : ''}`}>
-        <div>
+        <div className="interior-masthead__copy">
           {parent && <Link to={parent.to} className={`inline-block font-semibold underline underline-offset-4 ${layout === 'editorial' ? 'text-purple-800' : 'text-lime-300'}`}>{parent.label}</Link>}
           <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
           {children}
         </div>
-        {split && <img src={image} alt="" width={1200} height={675} fetchPriority="high" className="w-full rounded-2xl object-cover" />}
+        {split && (visual || <img src={image} alt="" width={1440} height={960} fetchPriority="high" className="interior-masthead__photo w-full object-cover" />)}
       </div>
     </header>
   );
