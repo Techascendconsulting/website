@@ -138,7 +138,7 @@ export default function Navbar() {
               </button>
               <div id={`nav-group-${index}`} hidden={activeDropdown !== title} data-menu={index === 1 ? 'business' : 'other'} className="creative-menu lg:absolute lg:left-[var(--menu-left,1.5rem)] lg:top-full lg:w-[31rem] lg:max-h-[calc(100dvh-5rem)] lg:overflow-y-auto rounded-xl lg:rounded-t-none bg-white lg:border lg:border-blue-edge lg:shadow-2xl">
                 <ul className="grid lg:grid-cols-2 gap-1 p-3 lg:p-5">
-                  {(title === 'Our Company' && location.pathname !== '/' ? [...links, ['Reviews and Student Experiences', reviewsPath]] : links).map(([label, href]) => (
+                  {links.map(([label, href]) => (
                     <li key={label}>
                       <Link to={href} onClick={closeMenu} aria-current={location.pathname.replace(/\/$/, '') === href ? 'page' : undefined}
                         className="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">
@@ -153,6 +153,7 @@ export default function Navbar() {
               </div>
             </div>
           ))}
+          <Link to={reviewsPath} onClick={closeMenu} className="block rounded-lg px-4 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">Testimonials</Link>
           <Link to="/contact-us" onClick={closeMenu} className="block rounded-lg px-4 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">Contact</Link>
           <Link to="/apply" onClick={closeMenu} className="m-2 lg:m-0 lg:ml-2 block rounded-xl bg-cobalt px-5 py-3 text-center font-semibold text-white hover:brightness-95">Register your interest</Link>
         </div>
