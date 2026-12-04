@@ -103,15 +103,8 @@ main[data-practice="digital-transformation"] .interior-masthead,
 main[data-practice="business-enquiries"] .interior-masthead,
 main[data-practice="industries"] .interior-masthead { background: linear-gradient(115deg,var(--ta-ice),var(--ta-paper) 88%); color: var(--ta-navy); }
 main[data-practice="digital-transformation"] .interior-masthead .text-ice { color: #183D9F; }
-main[data-practice="ai-and-intelligent-automation"] .interior-section {
-  background: white;
-  color: var(--ta-navy);
-}
-main[data-practice="ai-and-intelligent-automation"] .interior-section[data-tone="dark"],
-main[data-practice="ai-and-intelligent-automation"] .interior-section[data-tone="lilac"] { background: #f7f4ef; }
+main[data-practice="ai-and-intelligent-automation"] .interior-section[data-tone="dark"] { background: #f7f4ef; color: var(--ta-navy); }
 main[data-practice="ai-and-intelligent-automation"] .interior-section h2 { color: var(--ta-navy); }
-main[data-practice="ai-and-intelligent-automation"] .interior-section article { border-color: #cfc6b9; }
-main[data-practice="ai-and-intelligent-automation"] [role="tab"][aria-selected="true"] { background: var(--ta-cobalt); }
 main[data-practice="product-and-delivery-consulting"] .interior-masthead { background: #E8F2FF; }
 main[data-practice="professional-enquiries"] .interior-masthead { background: #F3F6FA; color: var(--ta-navy); }
 

@@ -1,0 +1,39 @@
+.automation-detail { color: var(--ta-navy); }
+.automation-detail section { padding-block: clamp(3.4rem,7vw,7rem); }
+.automation-detail h2 { max-width: 21ch; margin-bottom: .65em; font-family: var(--ta-display); font-weight: 700; text-wrap: balance; scroll-margin-top: 6rem; }
+.automation-detail h3 { font: 700 clamp(1.35rem,2.35vw,2.25rem)/1.1 var(--ta-display); letter-spacing: -.04em; }
+.automation-detail p { line-height: 1.65; }
+.automation-detail h3 + p, .automation-detail h4 + p { margin-top: .5rem; }
+.automation-detail :focus-visible { outline: 3px solid var(--ta-cobalt); outline-offset: 4px; }
+.automation-friction, .automation-evidence { background: #f7f4ef; }
+.automation-friction__row { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1.2fr); gap: clamp(.8rem,4vw,3.5rem); padding-block: 1.35rem; border-top: 1px solid #cec5b8; }
+.automation-friction__row:last-child { border-bottom: 1px solid #cec5b8; }
+.automation-friction__label { display: flex; align-items: flex-start; gap: .55rem; font-weight: 800; }
+.automation-friction__label svg { flex: none; color: #254ab4; }
+.automation-friction h4, .automation-applications dt { color: #424c5b; font-weight: 800; }
+.automation-pilot__layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(1.4rem,7vw,6rem); align-items: start; }
+.automation-pilot__scope { margin-top: 1.4rem; }
+.automation-pilot__scope ul { list-style: disc; margin-top: .65rem; padding-left: 1.2rem; }
+.automation-pilot__scope li { margin-bottom: .35rem; }
+.automation-pilot ol { padding-left: 1.3rem; border-left: 2px solid #c9beaf; }
+.automation-pilot ol li { position: relative; padding-bottom: 1.4rem; }
+.automation-pilot ol li:last-child { padding-bottom: 0; }
+.automation-pilot ol li::before { content: ""; position: absolute; left: -1.75rem; top: .4rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--ta-cobalt); }
+.automation-evidence__layout, .automation-applications__layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,4vw,3rem); }
+.automation-evidence__layout > div { padding: clamp(1rem,3vw,2.1rem); background: white; border: 1px solid #d7d0c5; border-radius: .8rem; }
+.automation-evidence svg { margin-bottom: .7rem; color: #254ab4; }
+.automation-evidence ul { margin-top: .7rem; }
+.automation-evidence li { border-top: 1px solid #d7d0c5; padding-block: .65rem; }
+.automation-applications__layout { margin-top: 1.4rem; }
+.automation-applications article { border-top: 3px solid #a89d8d; padding-top: 1.15rem; }
+.automation-applications__sector { margin-bottom: .65rem; color: #495363; font-weight: 800; }
+.automation-applications dl { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: .65rem; margin-top: .95rem; background: #f7f4ef; padding: .85rem; border-radius: .6rem; font-size: .88rem; }
+.automation-applications dt { margin-bottom: .3rem; }
+.automation-applications a { display: inline-flex; gap: .4rem; align-items: center; margin-top: .95rem; color: #2149bb; font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 767px) {
+  .automation-friction__row, .automation-pilot__layout, .automation-evidence__layout, .automation-applications__layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .automation-applications dl { grid-template-columns: 1fr; }
+
+}
