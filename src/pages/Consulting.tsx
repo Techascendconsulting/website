@@ -14,6 +14,7 @@ import consultingSession from '../assets/workplace/consulting-meeting.webp';
 import processWorkshop from '../assets/workplace/process-workshop.webp';
 import './consulting-overview.css';
 import './business-transformation.css';
+import DigitalTransformationOpening from '../components/DigitalTransformationOpening';
 const TransformationStory = lazy(() => import('../components/TransformationStory'));
 
 const consulting = { label: 'Business & Technology Consulting', to: '/services' };
@@ -119,6 +120,7 @@ export function ConsultingService() {
 
   const { name, slug, layout, related } = service;
   const transformation = slug === 'business-transformation';
+  const digital = slug === 'digital-transformation';
   const image = slug === 'business-analysis' ? creativeAssets.analyst
     : slug === 'digital-transformation' || slug === 'ai-and-intelligent-automation' ? creativeAssets.lead
     : creativeAssets.operations;
@@ -132,46 +134,52 @@ export function ConsultingService() {
   return (
     <main className="pt-20" data-practice={slug}>
       <Breadcrumbs current={name} parents={[consulting]} />
-      {transformation ? (
-        <section className="bt-opening" aria-labelledby="bt-title">
-          <div className="creative-wrap">
-            <div className="bt-opening__copy">
-              <h1 id="bt-title">{name}</h1>
-              <p className="bt-opening__lead">{detail.headline}</p>
-              <p>{detail.introduction}</p>
-              <div className="bt-opening__actions">
-                <a href="#service-context">Explore the transition <ArrowDown size={18} aria-hidden="true" /></a>
-                <Link to={contextualEnquiry}>Make a business enquiry <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      {digital ? (
+        <DigitalTransformationOpening title={name} detail={detail} enquiry={contextualEnquiry} />
+      ) : (
+        <>
+          {transformation ? (
+            <section className="bt-opening" aria-labelledby="bt-title">
+              <div className="creative-wrap">
+                <div className="bt-opening__copy">
+                  <h1 id="bt-title">{name}</h1>
+                  <p className="bt-opening__lead">{detail.headline}</p>
+                  <p>{detail.introduction}</p>
+                  <div className="bt-opening__actions">
+                    <a href="#service-context">Explore the transition <ArrowDown size={18} aria-hidden="true" /></a>
+                    <Link to={contextualEnquiry}>Make a business enquiry <ArrowUpRight size={18} aria-hidden="true" /></Link>
+                  </div>
+                </div>
+                <figure className="bt-opening__visual">
+                  <img src={service.image} alt="Colleagues discussing a business change in a meeting" width={1200} height={675} fetchPriority="high" />
+                  <div className="bt-opening__signal" aria-hidden="true"><i /><i /><i /></div>
+                </figure>
               </div>
-            </div>
-            <figure className="bt-opening__visual">
-              <img src={service.image} alt="Colleagues discussing a business change in a meeting" width={1200} height={675} fetchPriority="high" />
-              <div className="bt-opening__signal" aria-hidden="true"><i /><i /><i /></div>
-            </figure>
-          </div>
-        </section>
-      ) : (
-        <EditorialHero title={name} layout={layout} image={image}>
-          <p className={`mt-4 max-w-3xl text-xl font-semibold sm:text-2xl ${layout === 'editorial' ? 'text-cobalt' : 'text-ice'}`}>{detail.headline}</p>
-          <p className="mt-3 max-w-2xl leading-relaxed">{detail.introduction}</p>
-          <EditorialAction to={contextualEnquiry}>Make a business enquiry</EditorialAction>
-        </EditorialHero>
-      )}
+            </section>
+          ) : (
+            <EditorialHero title={name} layout={layout} image={image}>
+              <p className={`mt-4 max-w-3xl text-xl font-semibold sm:text-2xl ${layout === 'editorial' ? 'text-cobalt' : 'text-ice'}`}>{detail.headline}</p>
+              <p className="mt-3 max-w-2xl leading-relaxed">{detail.introduction}</p>
+              <EditorialAction to={contextualEnquiry}>Make a business enquiry</EditorialAction>
+            </EditorialHero>
+          )}
 
-      {transformation ? (
-        <section className="bt-transition" id="service-context" aria-labelledby="bt-transition-title">
-          <div className="creative-wrap">
-            <header><h2 id="bt-transition-title">The business context</h2><p>{detail.context}</p></header>
-            <Suspense fallback={null}><TransformationStory approach={detail.approach} /></Suspense>
-          </div>
-        </section>
-      ) : (
-        <InteriorSection title="The business context" id="service-context">
-          <div className="service-context">
-            <p className="max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>
-            <ServiceVisual key={slug} slug={slug} />
-          </div>
-        </InteriorSection>
+          {transformation ? (
+            <section className="bt-transition" id="service-context" aria-labelledby="bt-transition-title">
+              <div className="creative-wrap">
+                <header><h2 id="bt-transition-title">The business context</h2><p>{detail.context}</p></header>
+                <Suspense fallback={null}><TransformationStory approach={detail.approach} /></Suspense>
+              </div>
+            </section>
+          ) : (
+            <InteriorSection title="The business context" id="service-context">
+              <div className="service-context">
+                <p className="max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>
+                <ServiceVisual key={slug} slug={slug} />
+              </div>
+            </InteriorSection>
+          )}
+        </>
       )}
 
       <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>
