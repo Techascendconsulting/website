@@ -8,6 +8,7 @@ import { industries } from '../content/industries';
 import { servicePath, services } from '../content/services';
 import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '../components/BaWorkXpContent';
 import MeetingPreviews from '../components/MeetingPreviews';
+import WorkplaceDemo from '../components/WorkplaceDemo';
 import './ba-workxp-page.css';
 import { creativeAssets } from '../content/creativeAssets';
 
@@ -106,7 +107,10 @@ export function BaWorkXp() {
             <p>Shadow an analyst. <span>Carry out your own analysis.</span></p>
           </div>
           <div className="workxp-stage__screen" id="workxp-meetings">
-            <MeetingPreviews className="workxp-meetings" />
+            <div className="workxp-stage__frame">
+              <span className="workxp-stage__trace" aria-hidden="true" />
+              <MeetingPreviews className="workxp-meetings" showContext />
+            </div>
             <div className="workxp-stage__aside">
               <h2>Inside a simulated workplace</h2>
               <BaWorkXpIntroduction />
@@ -122,17 +126,20 @@ export function BaWorkXp() {
         <div className="creative-wrap">
           <h2 id="workxp-gap-title">From business analysis training to workplace expectations</h2>
           <p>Knowing how to write a requirement is useful. In the workplace, you also need to work out whose problem matters, ask the questions that change the discussion and explain a decision when there is no single obvious answer. BA WorkXP gives you a realistic organisational context in which to practise that judgement.</p>
-          <div className="workxp-gap__paths">
-            <article>
-              <Headphones aria-hidden="true" />
-              <h3>Shadow an experienced analyst</h3>
-              <p>Observe how an analyst listens, handles ambiguity and brings stakeholders to a decision when priorities differ.</p>
-            </article>
-            <article>
-              <NotebookPen aria-hidden="true" />
-              <h3>Carry out your own analysis</h3>
-              <p>Independently investigate the business need, decide what to ask and produce work you can explain in your own words.</p>
-            </article>
+          <div className="workxp-gap__sequence">
+            <div className="workxp-gap__paths">
+              <article>
+                <Headphones aria-hidden="true" />
+                <h3>Shadow an experienced analyst</h3>
+                <p>Observe how an analyst listens, handles ambiguity and brings stakeholders to a decision when priorities differ.</p>
+              </article>
+              <article>
+                <NotebookPen aria-hidden="true" />
+                <h3>Carry out your own analysis</h3>
+                <p>Independently investigate the business need, decide what to ask and produce work you can explain in your own words.</p>
+              </article>
+            </div>
+            <WorkplaceDemo />
           </div>
         </div>
       </section>
