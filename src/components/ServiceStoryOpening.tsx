@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Images } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { ConsultingDetail } from '../content/consulting';
+import AutomationRobot from './AutomationRobot';
 import ScrumBoard from './ScrumBoard';
 import ServiceVisual from './ServiceVisual';
 import { serviceStories, type StorySlug } from '../content/serviceStories';
@@ -40,7 +41,7 @@ export default function ServiceStoryOpening({ slug, name, detail, enquiry }: {
       <section id="service-context" className="service-story-context" data-story={variant} aria-labelledby="story-context-title">
         <div className="creative-wrap">
           <header><h2 id="story-context-title">The business context</h2><p>{detail.context}</p></header>
-          {variant === 'delivery' ? <ScrumBoard showPhoto={false} /> : <ServiceVisual key={slug} slug={slug} />}
+          {variant === 'delivery' ? <ScrumBoard showPhoto={false} /> : variant === 'automation' ? <AutomationRobot /> : <ServiceVisual key={slug} slug={slug} />}
         </div>
       </section>
     </>

@@ -30,7 +30,7 @@ export const serviceStories = {
       { src: aiLead, alt: 'Operations colleagues examine an exception at an invoice review station' },
       { src: aiDetail, alt: 'An analyst checks an exception against a source document' },
     ],
-    visualLabel: 'See where human review fits',
+    visualLabel: 'Watch the automation robot',
   },
   'product-and-delivery-consulting': {
     variant: 'delivery',
