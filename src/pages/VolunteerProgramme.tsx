@@ -70,7 +70,7 @@ export default function VolunteerProgramme() {
 
       <section className="creative-wrap vp-benefits" aria-label="Potential benefits">
         <article><h2>For businesses</h2><p>Explore a defined business challenge and contribute to the development of aspiring analysts. Consider this for work your team can support without relying on participant availability or outputs.</p></article>
-        <article><h2>For aspiring analysts</h2><p>Develop practical capability by applying business analysis knowledge to a suitable workplace challenge. Programme participants take part as developing analysts.</p><Link to="/ba-workxp">Discover BA WorkXP <ArrowUpRight aria-hidden="true" size={17} /></Link></article>
+        <article><h2>For aspiring analysts</h2><p>Develop practical capability by applying business analysis knowledge to a suitable workplace challenge. Programme participants take part as developing analysts. These potential contributions to real organisational projects are separate from BA WorkXP’s simulated training and are subject to project suitability, availability and agreed participation arrangements.</p><Link to="/ba-workxp">Discover BA WorkXP <ArrowUpRight aria-hidden="true" size={17} /></Link></article>
       </section>
 
       <section className="vp-skills">

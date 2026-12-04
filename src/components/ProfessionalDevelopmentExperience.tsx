@@ -179,7 +179,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
             <>
               <p className="pd-kicker">BA WorkXP <span /> Business analysis training and workplace experience</p>
               <h1 id="pd-title">Experience the BA workplace <em>before you land your first BA job.</em></h1>
-              <p className="pd-intro">Through BA WorkXP, we provide practical business analysis training that goes beyond theory. Experience what it is like to work as a business analyst, develop your practical skills and build the confidence to perform the role independently.</p>
+              <p className="pd-intro">Through BA WorkXP, we provide practical business analysis training that goes beyond theory. Experience what it is like to work as a business analyst, develop your practical skills and build the confidence to perform the role independently. Prepare to pursue your first BA job and show what you can do in interviews.</p>
               <a className="pd-action" href="#pd-experience">Explore our BA training programme <ArrowDown size={18} aria-hidden="true" /></a>
             </>
           )}
@@ -209,17 +209,26 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
       </section>
       <section className="pd-training pd-audience" id={corporate ? undefined : "career-transition"} aria-labelledby="pd-audience-title">
         <h2 id="pd-audience-title">Who is our training designed for?</h2>
+        {!corporate && <p><strong>Your next career starts with the right experience.</strong> We help aspiring business analysts develop the practical experience, workplace understanding and confidence they need to pursue a business analyst career.</p>}
         <ul>
           <li>Aspiring business analysts who have completed traditional BA training but lack practical experience.</li>
           <li>Professionals struggling to translate their business analysis knowledge into workplace capabilities.</li>
           <li>Individuals attending interviews but struggling to demonstrate their practical understanding of the role.</li>
           <li>Aspiring business analysts who want to feel better prepared for the responsibilities of their first BA job.</li>
+          {!corporate && <li>Career changers who want to understand how their previous experience and transferable skills apply to business analysis.</li>}
         </ul>
-        {!corporate && <div className="pd-next"><Link to="/careers">Explore future career opportunities <ArrowUpRight size={16} aria-hidden="true" /></Link></div>}
+        {!corporate && <>
+          <p>You can start by identifying your skills gaps, exploring how your experience transfers, or building practical capability through BA WorkXP. Choose the support that fits where you are now.</p>
+          <div className="pd-next">
+            <Link to="/business-analysis-volunteer-programme#assess-your-skills">Identify your skills gaps <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <Link to="/careers">Explore future career opportunities <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </>}
       </section>
       <section className="pd-training pd-close" aria-labelledby="pd-close-title">
         <h2 id="pd-close-title">Prepare for more than just the interview.</h2>
         <p>Our aim is not simply to help you prepare for a business analyst interview. It is to help you develop the practical capabilities you will need when you get the job.</p>
+        {!corporate && <p>Career readiness means being able to explain your analysis in an interview and apply it at work. Separate volunteer opportunities may let suitable participants contribute to genuine organisational projects, subject to availability and agreed participation arrangements. Programme submissions are currently closed.</p>}
         <div className="pd-next">
           <Link className="pd-action" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
           <Link to="/business-analysis-volunteer-programme">Explore the Business Analysis Volunteer Programme <ArrowUpRight size={16} aria-hidden="true" /></Link>

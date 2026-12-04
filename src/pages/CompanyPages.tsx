@@ -102,6 +102,8 @@ export function BaWorkXp() {
             </div>
             <div className="workxp-stage__aside">
               <h2>Inside a simulated workplace</h2>
+              <p className="mt-3"><strong>Experience the BA workplace before you land your first BA job.</strong></p>
+              <p className="mt-2">BA WorkXP helps you bridge the gap between completing business analysis training and pursuing your first BA role. Practical training, structured workplace experience and expert guidance help you prepare for interviews and build the confidence to work independently.</p>
               <BaWorkXpIntroduction />
               <div className="workxp-stage__actions">
                 <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={18} aria-hidden="true" /></Link>
@@ -140,6 +142,7 @@ export function BaWorkXp() {
           <h2>Who the platform is designed for</h2>
           <div>
             <p>BA WorkXP is for aspiring analysts, people who have completed business analysis training and professionals moving into analysis responsibilities. It suits people who want a realistic way to practise before taking on the same kinds of decisions at work.</p>
+            <p className="mt-3">It can help if you are changing careers, struggling to secure a BA role or finding it difficult to explain your experience in interviews. BA WorkXP helps you prepare for employment. It does not guarantee a job.</p>
             <TextLink to="/professional-development">Explore Professional Development</TextLink>
             <TextLink to={volunteerProgrammePath}>Explore the Business Analysis Volunteer Programme</TextLink>
           </div>
