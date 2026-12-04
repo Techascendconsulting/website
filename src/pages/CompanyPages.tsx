@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUpRight, Headphones, NotebookPen } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Briefcase, GraduationCap, Headphones, Network, NotebookPen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
-import { Breadcrumbs, InteriorEndcap, InteriorSection, TextLink } from '../components/InteriorEditorial';
+import { Breadcrumbs, InteriorEndcap, TextLink } from '../components/InteriorEditorial';
 import { editorial, hasEditorialContent } from '../content/editorial';
 import { companyIntroduction } from '../content/homepage';
 import { industries } from '../content/industries';
@@ -10,7 +10,9 @@ import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '
 import MeetingPreviews from '../components/MeetingPreviews';
 import WorkplaceDemo from '../components/WorkplaceDemo';
 import './ba-workxp-page.css';
-import { creativeAssets } from '../content/creativeAssets';
+import './about-page.css';
+import aboutHero from '../assets/about/consultancy-workshop.webp';
+import aboutPurpose from '../assets/about/workplace-coaching.webp';
 
 export function About() {
   const content = editorial.about;
@@ -21,38 +23,60 @@ export function About() {
   ];
 
   return (
-    <main className="pt-20">
+    <main className="pt-20 about-page">
       <Breadcrumbs current="About Tech Ascend" />
-      <EditorialHero title="About Tech Ascend Consulting" image={creativeAssets.operations} layout="feature">
-        <p className="mt-4 max-w-2xl text-lg text-slate-200">{content?.introduction ?? companyIntroduction[1]}</p>
-      </EditorialHero>
-      <InteriorSection title="Why Tech Ascend exists" id="company-purpose">
-        <div className="mt-5 grid items-start gap-6 md:grid-cols-[2fr_3fr] md:gap-10">
-          <p className="border-l-4 border-cobalt pl-5 text-xl font-semibold leading-relaxed">{companyIntroduction[0]}</p>
-          <div className="space-y-4 leading-relaxed text-slate-700">
-            <p>{companyIntroduction[2]}</p>
-            <p>{companyIntroduction[3]}</p>
-            <p>The company operates as <strong>Tech Ascend Consultancy Limited</strong>.</p>
+      <header className="about-opening">
+        <div className="creative-wrap about-opening__layout">
+          <figure className="about-opening__image">
+            <img src={aboutHero} alt="An illustrative consultancy team discussing how work moves between teams" fetchPriority="high" width={1280} height={853} />
+          </figure>
+          <div className="about-opening__copy">
+            <h1>About <em>Tech Ascend Consulting</em></h1>
+            <p>{content?.introduction ?? companyIntroduction[1]}</p>
+            <a href="#company-purpose">Why we exist <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
         </div>
-      </InteriorSection>
-      <InteriorSection title="How the work fits together" id="company-capabilities" variant="lilac">
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <article className="border-t border-ice pt-4">
-            <h3 className="text-xl font-bold">Professional development</h3>
-            <p className="mb-4 mt-3 leading-relaxed text-slate-700">BA WorkXP gives professionals structured workplace exposure and a chance to practise independent business analysis. The focus is on what someone can do with their knowledge and how they explain their decisions.</p>
-            <TextLink to="/professional-development">Explore professional development</TextLink>
-          </article>
-          <article className="border-t border-ice pt-4">
-            <h3 className="text-xl font-bold">Business and technology consulting</h3>
-            <p className="mb-4 mt-3 leading-relaxed text-slate-700">We help organisations clarify the work, identify the capability they need and decide where changes to processes, people or technology would make the most difference.</p>
-            <TextLink to="/services">Explore consulting services</TextLink>
-          </article>
+      </header>
+      <section className="about-purpose" id="company-purpose" aria-labelledby="about-purpose-title">
+        <div className="creative-wrap">
+          <h2 id="about-purpose-title">Why Tech Ascend exists</h2>
+          <div className="about-purpose__layout">
+            <figure className="about-purpose__image">
+              <img src={aboutPurpose} alt="An illustrative workplace coaching session around a process map" width={1280} height={853} loading="lazy" />
+            </figure>
+            <div className="about-purpose__content">
+              <p className="about-purpose__lead">{companyIntroduction[0]}</p>
+              <p>{companyIntroduction[2]}</p>
+              <p>{companyIntroduction[3]}</p>
+              <p>The company operates as <strong>Tech Ascend Consultancy Limited</strong>.</p>
+            </div>
+          </div>
         </div>
-        <p className="mt-6 max-w-3xl leading-relaxed text-slate-700">
-          <strong>Talent and specialist expertise</strong> connects these two areas. We help organisations identify which skills they need for day-to-day operations or a particular project, then discuss how they could access that expertise alongside their existing team.
-        </p>
-      </InteriorSection>
+      </section>
+      <section className="about-capabilities" id="company-capabilities" aria-labelledby="about-capabilities-title">
+        <div className="creative-wrap">
+          <h2 id="about-capabilities-title">How the work fits together</h2>
+          <div className="about-capabilities__network">
+            <article>
+              <GraduationCap aria-hidden="true" />
+              <h3>Professional development</h3>
+              <p>BA WorkXP gives professionals structured workplace exposure and a chance to practise independent business analysis. The focus is on what someone can do with their knowledge and how they explain their decisions.</p>
+              <TextLink to="/professional-development">Explore professional development</TextLink>
+            </article>
+            <article>
+              <Network aria-hidden="true" />
+              <h3>Talent and specialist expertise</h3>
+              <p>Talent and specialist expertise connects these two areas. We help organisations identify which skills they need for day-to-day operations or a particular project, then discuss how they could access that expertise alongside their existing team.</p>
+            </article>
+            <article>
+              <Briefcase aria-hidden="true" />
+              <h3>Business and technology consulting</h3>
+              <p>We help organisations clarify the work, identify the capability they need and decide where changes to processes, people or technology would make the most difference.</p>
+              <TextLink to="/services">Explore consulting services</TextLink>
+            </article>
+          </div>
+        </div>
+      </section>
       <EditorialBody content={content} />
       <EditorialLinks heading="Company resources" links={evidenceLinks} />
       <InteriorEndcap title="Talk to Tech Ascend" to="/contact" label="Contact us about your business" />

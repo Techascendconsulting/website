@@ -1,0 +1,53 @@
+.about-page { color: var(--ta-navy); }
+.about-page :is(#company-purpose,#company-capabilities) { scroll-margin-top: 5rem; }
+.about-page a:focus-visible { outline: 3px solid var(--ta-cobalt); outline-offset: 4px; }
+.about-opening { background: linear-gradient(155deg,white 48%, #e4effe); padding-block: clamp(2.5rem,6.4vw,6rem); overflow: hidden; }
+.about-opening__layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.3fr); align-items: center; isolation: isolate; }
+.about-opening__copy { grid-area: 1 / 1; position: relative; padding-block: 1.5rem; z-index: 1; }
+.about-opening h1 { font: 730 clamp(2.7rem,6.8vw,7rem)/.94 var(--ta-display); letter-spacing: -.07em; }
+.about-opening h1 em { display: block; color: var(--ta-cobalt); font-style: normal; }
+.about-opening__copy p { max-width: 37ch; line-height: 1.64; margin-top: 1.15rem; color: #40516c; }
+.about-opening__copy a { min-height: 44px; margin-top: .7rem; display: inline-flex; gap: .45rem; align-items: center; text-decoration: underline; text-underline-offset: .2em; font-weight: 800; color: #1740ae; }
+.about-opening__image { margin: 0 0 0 1rem; overflow: hidden; position: relative; grid-area: 1 / 2; aspect-ratio: 1.25; border-radius: 4rem .55rem .55rem .55rem; background: var(--ta-ice); }
+.about-opening__image img, .about-purpose__image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.about-purpose, .about-capabilities { padding-block: clamp(3rem,7vw,7rem); }
+.about-purpose h2, .about-capabilities h2 { font: 710 clamp(2.5rem, 6.6vw, 6rem)/.95 var(--ta-display); letter-spacing: -.07em; max-width: 16ch; }
+.about-purpose__layout { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: clamp(1.3rem,5vw,4.5rem); margin-top: 1.9rem; }
+.about-purpose__image { margin: 0; aspect-ratio: 4 / 3; border-radius: .6rem .6rem 3rem .6rem; overflow: hidden; background: var(--ta-ice); }
+.about-purpose__content p { font-size: 1rem; line-height: 1.65; color: #40516c; }
+.about-purpose__content p + p { margin-top: .75rem; }
+.about-purpose__content .about-purpose__lead { font: 660 clamp(1.35rem,3vw,2.45rem)/1.14 var(--ta-display); letter-spacing: -.04em; color: var(--ta-navy); }
+.about-capabilities { background: radial-gradient(ellipse at right top,#2a4877,transparent 67%),var(--ta-navy); color: white; }
+.about-capabilities__network { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,3.4vw,2.5rem); margin-top: 2rem; }
+.about-capabilities__network::before { position: absolute; content: ''; inset: 1.38rem 4% auto .5rem; height: 2px; background: #a5c8ff; transform-origin: left; }
+.about-capabilities__network article { position: relative; padding-top: .17rem; }
+.about-capabilities__network article > svg { box-sizing: content-box; display: block; width: 22px; height: 22px; padding: .55rem; border: 1px solid #9bb9e7; border-radius: .8rem; background: var(--ta-navy); color: var(--ta-ice); }
+.about-capabilities__network h3 { font: 700 clamp(1.3rem,2.6vw,2.4rem)/1.1 var(--ta-display); letter-spacing: -.04em; margin: .8rem 0 .5rem; }
+.about-capabilities__network p { color: #e7f0fc; line-height: 1.65; }
+.about-capabilities__network a { color: var(--ta-ice); display: inline-flex; margin-top: .7rem; }
+.about-capabilities__network a:focus-visible { outline-color: var(--ta-ice); }
+@media (prefers-reduced-motion: no-preference) {
+  .about-opening__image img { animation: about-hero-image 1.15s var(--ta-ease) both; }
+  @supports (animation-timeline: view()) {
+    .about-purpose__image img { animation: about-purpose-image linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    .about-capabilities__network::before { animation: about-connect linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes about-hero-image { from { clip-path: inset(0 0 0 25% round 2rem); transform: scale(1.08); } to { clip-path: inset(0); transform: scale(1); } }
+@keyframes about-purpose-image { from { transform: scale(1.16) translateX(-3%); clip-path: inset(8% 8% 3% 6%); } to { transform: scale(1); clip-path: inset(0); } }
+@keyframes about-connect { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes about-connect-vertical { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (max-width: 780px) {
+  .about-opening__layout, .about-purpose__layout, .about-capabilities__network { grid-template-columns: minmax(0,1fr); }
+  .about-opening__copy, .about-opening__image { grid-area: auto; }
+  .about-opening__copy { grid-row: 1; padding-top: 0; }
+  .about-opening__image { margin: 0; aspect-ratio: 1.58; border-radius: 2rem .5rem .5rem .5rem; }
+  .about-capabilities__network { gap: 1.25rem; }
+  .about-capabilities__network::before { inset: .3rem auto 1rem 1.25rem; width: 2px; height: auto; transform-origin: top; }
+  .about-capabilities__network article { padding-left: 3.25rem; }
+  .about-capabilities__network article > svg { position: absolute; left: 0; top: .1rem; }
+  .about-capabilities__network h3 { margin-top: .35rem; }
+}
+@media (max-width: 780px) and (prefers-reduced-motion: no-preference) {
+  .about-capabilities__network::before { animation-name: about-connect-vertical; }
+}
