@@ -48,8 +48,8 @@ export default function ContactUs() {
         <h1>Contact Us</h1>
         <p>Have a question for Tech Ascend Consulting? Send us a message and we’ll direct it to the right team.</p>
         <address>
-          <a href="mailto:support@baworkxp.com"><Mail aria-hidden="true" size={20} /> support@baworkxp.com</a>
-          <a href="tel:+441617104998"><Phone aria-hidden="true" size={20} /> +44 161 710 4998</a>
+          <a href="mailto:admin@techascendconsulting.com"><Mail aria-hidden="true" size={20} /> admin@techascendconsulting.com</a>
+          <a href="tel:+447359835250"><Phone aria-hidden="true" size={20} /> 07359 835250</a>
         </address>
         <nav aria-label="Specialist enquiries">
           <Link to="/contact">Business enquiries <ArrowUpRight aria-hidden="true" size={18} /></Link>
@@ -60,7 +60,7 @@ export default function ContactUs() {
       <section aria-labelledby="contact-message-title">
         <h2 id="contact-message-title">Send us a message</h2>
         {status === 'sent' ? <p role="status">Thanks. Your message has been sent.</p> : <form onSubmit={submit}>
-          {!enabled && <p>Online sending is currently unavailable. You can email <a href="mailto:support@baworkxp.com">support@baworkxp.com</a> directly.</p>}
+          {!enabled && <p>Online sending is currently unavailable. You can email <a href="mailto:admin@techascendconsulting.com">admin@techascendconsulting.com</a> directly.</p>}
           <fieldset disabled={status === 'sending'}>
             <label>Full name<input name="name" autoComplete="name" required maxLength={120} /></label>
             <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
