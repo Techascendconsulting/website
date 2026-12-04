@@ -1,11 +1,9 @@
 import { ArrowDown, ArrowUpRight, Briefcase, GraduationCap, Headphones, Network, NotebookPen } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
+import { EditorialBody, EditorialLinks } from '../components/Editorial';
 import { Breadcrumbs, InteriorEndcap, TextLink } from '../components/InteriorEditorial';
 import { editorial, hasEditorialContent } from '../content/editorial';
 import { companyIntroduction } from '../content/homepage';
-import { industries } from '../content/industries';
-import { servicePath, services } from '../content/services';
 import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '../components/BaWorkXpContent';
 import MeetingPreviews from '../components/MeetingPreviews';
 import WorkplaceDemo from '../components/WorkplaceDemo';
@@ -82,44 +80,6 @@ export function About() {
       <EditorialBody content={content} />
       <EditorialLinks heading="Company resources" links={evidenceLinks} />
       <InteriorEndcap title="Talk to Tech Ascend" to="/contact" label="Contact us about your business" />
-    </main>
-  );
-}
-
-export function Industries() {
-  const content = editorial.industries;
-
-  return (
-    <main className="pt-20" data-practice="industries">
-      <Breadcrumbs current="Industries" parents={[{ label: 'Consulting services', to: '/services' }]} />
-      <EditorialHero title="Industries" layout="editorial">
-        <p className="mt-4 max-w-2xl text-xl font-semibold text-cobalt">Start with the service problem and the people it affects.</p>
-        <p className="mt-3 max-w-2xl leading-relaxed text-slate-700">{content?.introduction ?? 'Explore illustrative examples of how our consulting capabilities could apply in different sectors. These examples do not describe completed client engagements.'}</p>
-        <nav aria-label="Industry examples" className="mt-6 flex flex-wrap gap-3">
-          {industries.map(({ id, name }) => <a key={id} href={`#${id}`} className="border border-ice px-3 py-2 text-sm font-semibold text-cobalt hover:bg-neutral-blue">{name}</a>)}
-        </nav>
-      </EditorialHero>
-      {industries.map(({ id, name, image, issue, application, measure, services: serviceSlugs }, index) => (
-        <section id={id} key={id} className={`industry-story ${index % 2 === 0 ? 'bg-white' : 'bg-[#F3F6FA]'}`} aria-labelledby={`${id}-heading`}>
-          <div className="mx-auto grid max-w-7xl items-start gap-7 px-6 py-12 md:grid-cols-2 md:gap-12 sm:py-16">
-            <img src={image} alt="" width={1200} height={675} loading="lazy" className={`aspect-[16/10] w-full object-cover ${index % 2 === 1 ? 'md:order-2' : ''}`} />
-            <div>
-              <h2 id={`${id}-heading`} className="text-3xl font-bold tracking-tight">{name}</h2>
-              <p className="mt-3 leading-relaxed text-slate-700">{issue}</p>
-              <h3 className="mt-5 text-lg font-bold">Potential application</h3>
-              <p className="mt-2 leading-relaxed text-slate-700">{application}</p>
-              <p className="mt-4 leading-relaxed text-slate-700"><strong>What to measure:</strong> {measure}</p>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                {services.filter(({ slug }) => serviceSlugs.includes(slug)).map(({ slug, name: serviceName }) => (
-                  <li key={slug}><TextLink to={servicePath(slug)}>{serviceName}</TextLink></li>
-                ))}
-              </ul>
-              <EditorialAction to={`/contact?industry=${id}`}>Discuss your industry requirements</EditorialAction>
-            </div>
-          </div>
-        </section>
-      ))}
-      <EditorialBody content={content} />
     </main>
   );
 }
