@@ -1,3 +1,4 @@
+import LearnerReviewSection from './LearnerReviewSection';
 import { careerTransitionPath } from '../content/careerTransition';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { useRef, useState } from 'react';
@@ -229,6 +230,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
           </div>
         </>}
       </section>
+    {!corporate && <LearnerReviewSection title="What learners say about the support they received" themeId="mentorship" />}
       <section className="pd-training pd-close" aria-labelledby="pd-close-title">
         <h2 id="pd-close-title">Prepare for more than just the interview.</h2>
         <p>Our aim is not simply to help you prepare for a business analyst interview. It is to help you develop the practical capabilities you will need when you get the job.</p>

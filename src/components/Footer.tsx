@@ -1,3 +1,4 @@
+import { reviewsPath } from '../content/reviews';
 import { ArrowRight, ArrowUpRight, Linkedin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { services, servicePath } from '../content/services';
@@ -76,7 +77,7 @@ export default function Footer() {
                   <ul>
                     {(title === 'For Professionals' && pathname !== '/'
                       ? [...links, ['Skills Gap Assessment', skillsAssessmentPath], ['Career Transition', careerTransitionPath]]
-                      : links).map(([label, to]) => <li key={label}><Link to={to}>{label}</Link></li>)}
+                      : title === 'Our Company' && pathname !== '/' ? [...links, ['Reviews and Student Experiences', reviewsPath]] : links).map(([label, to]) => <li key={label}><Link to={to}>{label}</Link></li>)}
                   </ul>
                 </div>
               ))}

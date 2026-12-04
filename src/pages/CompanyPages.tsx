@@ -1,3 +1,4 @@
+import LearnerReviewSection from '../components/LearnerReviewSection';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { ArrowDown, ArrowUpRight, Briefcase, GraduationCap, Headphones, Network, NotebookPen } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -150,6 +151,7 @@ export function BaWorkXp() {
           </div>
         </div>
       </div>
+    <LearnerReviewSection title="What learners say about putting theory to work" themeId="practical-training" />
       <BaWorkXpPublicPreviews />
       <EditorialBody content={content} />
       <InteriorEndcap title="Interested in BA WorkXP?" to="/apply?interest=ba-workxp" label="Register your interest" />

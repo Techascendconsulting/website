@@ -1,3 +1,4 @@
+import LearnerReviewSection from '../components/LearnerReviewSection';
 import { ArrowDown, ArrowRight, ArrowUpRight, Briefcase, Compass, GitBranch } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
@@ -87,6 +88,7 @@ export default function CareerTransition() {
         }))} />
       </div>
     </section>
+    <LearnerReviewSection title="How learners describe preparing for their next step" themeId="confidence" />
     <section className="ct-block ct-close">
       <div className="creative-wrap ct-split">
         <h2>Don’t just change your career. Prepare to succeed in it.</h2>

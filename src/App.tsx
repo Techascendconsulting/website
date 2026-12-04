@@ -19,6 +19,9 @@ const VolunteerProgramme = lazy(() => import('./pages/VolunteerProgramme'));
 import { careerTransitionPath } from './content/careerTransition';
 import { skillsAssessmentPath } from './content/skillsAssessment';
 
+import { reviewsPath, reviewsPreviewPath } from './content/reviews';
+
+const Reviews = lazy(() => import('./pages/Reviews'));
 const CareerTransition = lazy(() => import('./pages/CareerTransition'));
 const SkillsAssessment = lazy(() => import('./pages/SkillsAssessment').then((module) => ({ default: module.SkillsAssessment })));
 const SkillsAssessmentPreview = lazy(() => import('./pages/SkillsAssessment').then((module) => ({ default: module.SkillsAssessmentPreview })));
@@ -64,7 +67,8 @@ export default function App() {
           <Route path={volunteerProgrammePath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><VolunteerProgramme /></Suspense>} />
           <Route path="/about" element={<About />} />
           <Route path="/case-studies" element={<OptionalEditorialPage title="Case studies" content={editorial.caseStudies} fallback="/about" />} />
-          <Route path="/reviews" element={<OptionalEditorialPage title="Reviews" content={editorial.reviews} fallback="/about" />} />
+          <Route path={reviewsPath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><Reviews /></Suspense>} />
+          <Route path={reviewsPreviewPath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><Reviews preview /></Suspense>} />
           <Route path="/insights" element={<OptionalEditorialPage title="Insights" content={editorial.insights} fallback="/about" />} />
           {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
           <Route path="/contact-us" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ContactUs /></Suspense>} />

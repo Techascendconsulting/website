@@ -1,3 +1,4 @@
+import { reviewsPath } from '../content/reviews';
 import CorporateLogo from './CorporateLogo';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -37,7 +38,6 @@ const groups = [
       ['About Tech Ascend', '/about'],
       ['Careers', '/careers'],
       ...(hasEditorialContent(editorial.caseStudies) ? [['Case studies', '/case-studies']] : []),
-      ...(hasEditorialContent(editorial.reviews) ? [['Reviews', '/reviews']] : []),
       ...(hasEditorialContent(editorial.insights) ? [['Insights', '/insights']] : []),
     ],
   },
@@ -139,7 +139,7 @@ export default function Navbar() {
                 <ul className="grid lg:grid-cols-2 gap-1 p-3 lg:p-5">
                   {(title === 'For Professionals' && location.pathname !== '/'
                     ? [...links, ['Career Transition', careerTransitionPath]]
-                    : links).map(([label, href]) => (
+                    : title === 'Our Company' && location.pathname !== '/' ? [...links, ['Reviews and Student Experiences', reviewsPath]] : links).map(([label, href]) => (
                     <li key={label}>
                       <Link to={href} onClick={closeMenu} aria-current={location.pathname.replace(/\/$/, '') === href ? 'page' : undefined}
                         className="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">

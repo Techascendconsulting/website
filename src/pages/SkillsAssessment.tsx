@@ -1,3 +1,4 @@
+import LearnerReviewSection from '../components/LearnerReviewSection';
 import { useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Compass, ListChecks, Route, Target, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -110,6 +111,7 @@ export function SkillsAssessment() {
       </div>
     </section>}
 
+    <LearnerReviewSection title="How learners describe building practical understanding" themeId="practical-training" />
     <section className="creative-wrap skills-block skills-split" id="skills-help">
       <h2>Identifying the gap is only the beginning.</h2>
       <div>

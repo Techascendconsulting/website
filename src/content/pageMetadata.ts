@@ -8,7 +8,10 @@ import { volunteerProgrammeName, volunteerProgrammePath } from './volunteerProgr
 import { careerTransitionPath } from './careerTransition';
 import { skillsAssessmentPath } from './skillsAssessment';
 
+import { reviewsPath, reviewsPreviewPath } from './reviews';
+
 const assessmentPreviews = [skillsAssessmentPath + '/preview', skillsAssessmentPath + '/results-preview'];
+const unlistedPreviews = [...assessmentPreviews, reviewsPreviewPath];
 const titles = new Map([
   ['/', 'Professional Development and Business Consulting'],
   ['/services', 'Business & Technology Consulting'],
@@ -27,7 +30,8 @@ const titles = new Map([
   ['/contact', 'Business enquiries'],
   ['/contact-us', 'Contact Us'],
   ['/case-studies', 'Case studies'],
-  ['/reviews', 'Reviews'],
+  [reviewsPath, 'Reviews and Student Experiences'],
+  [reviewsPreviewPath, 'Homepage Reviews Preview'],
   ['/insights', 'Insights'],
   ...Object.entries(serviceNames).map(([slug, name]): [string, string] => [servicePath(slug), name]),
 ]);
@@ -50,21 +54,21 @@ const descriptions = new Map([
   ['/contact-us', 'Contact Tech Ascend Consulting for general enquiries and BA WorkXP support.'],
   ['/contact', 'Explore the business enquiry route for consulting, delivery and technology-enabled change.'],
   ['/case-studies', 'Read approved examples of Tech Ascend Consulting engagements.'],
-  ['/reviews', 'Explore verified feedback about Tech Ascend Consulting.'],
+  [reviewsPath, 'Explore public learner feedback about Tech Ascend and BA WorkXP and read the original accounts on Trustpilot.'],
+  [reviewsPreviewPath, 'An isolated review of a proposed student experiences section.'],
   ['/insights', 'Read approved perspectives on business consulting and professional development.'],
   ...Object.keys(serviceNames).map((slug): [string, string] => [servicePath(slug), consultingDetails[slug].introduction]),
 ]);
 
 const optional = new Map([
   ['/case-studies', editorial.caseStudies],
-  ['/reviews', editorial.reviews],
   ['/insights', editorial.insights],
 ]);
 
 export function getPageMetadata(pathname: string) {
   const route = pathname.replace(/\/$/, '') || '/';
   const name = titles.get(route);
-  const indexable = Boolean(name && !assessmentPreviews.includes(route) && (!optional.has(route) || hasEditorialContent(optional.get(route))));
+  const indexable = Boolean(name && !unlistedPreviews.includes(route) && (!optional.has(route) || hasEditorialContent(optional.get(route))));
   const title = `${name ?? 'Page not found'} | Tech Ascend Consulting`;
   const description = descriptions.get(route) ?? 'Find the right Tech Ascend Consulting page.';
   return {
@@ -80,7 +84,7 @@ export function getPageMetadata(pathname: string) {
 
 export const publicRoutes = [...titles.keys()].filter((path) => getPageMetadata(path).indexable);
 
-export const staticRoutes = [...publicRoutes, ...assessmentPreviews];
+export const staticRoutes = [...publicRoutes, ...unlistedPreviews];
 
 export function canonicalUrl(origin: string, base: string, route: string) {
   const path = route.replace(/^\//, '').replace(/\/$/, '');
