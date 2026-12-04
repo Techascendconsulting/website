@@ -4,7 +4,7 @@ The corporate palette uses midnight navy `#111C33` for headings and dark section
 
 ## Logo, homepage and motion
 
-The current homepage opens on the Scrum-board photograph. A browser animation adds a slow camera push, with pause and reduced-motion support. The earlier logo mockups, before-and-after comparisons and motion recordings below show the previous hero from the brand review.
+The current homepage opens on an analyst reviewing a process map. The wider hero cycles through three business analysis scenes, with pause and reduced-motion support. The audience imagery and BA WorkXP preview reveal on scroll, and the consulting and results previews animate when selected. Review the updated motion on [desktop](recordings/home-desktop.mp4) and [mobile](recordings/home-mobile.mp4). The logo mockups, before-and-after comparisons and original walkthroughs below show the earlier corporate brand review.
 
 The four treatments retain the TA mark and company name. The preview defaults to the restrained cobalt treatment in the light header and white in the dark footer.
 

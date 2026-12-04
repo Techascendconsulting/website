@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Pause, Play } from 'lucide-react';
-import { creativeAssets } from '../content/creativeAssets';
+import { analysisScenes } from '../content/creativeAssets';
 
 export function CreativeMotion() {
   const { pathname } = useLocation();
@@ -16,7 +16,7 @@ export function CreativeMotion() {
         }
       }
     }, { threshold: 0.13 });
-    document.querySelectorAll('main [data-reveal], main > section > div, main > section > header').forEach((element) => observer.observe(element));
+    document.querySelectorAll('main [data-reveal], main > section > div, main > section > header, .creative-home .creative-audiences img, .creative-home .creative-product-band .product-window, .creative-home #results-heading').forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [pathname]);
 
@@ -28,8 +28,10 @@ export function HeroMotion() {
 
   return (
     <div className="signal-film" data-paused={paused}>
-      <img className="signal-film__image" src={creativeAssets.scrum} alt="A development team planning work at a Scrum board"
-        width={1440} height={960} fetchPriority="high" />
+      {analysisScenes.map(({ src, alt }, index) => (
+        <img key={src} className="signal-film__image" src={src} alt={alt}
+          width={1200} height={675} fetchPriority={index === 0 ? 'high' : 'auto'} />
+      ))}
       <div className="signal-film__edge" aria-hidden="true" />
       <div className="signal-film__signals" aria-hidden="true"><i /><i /><i /></div>
       <div className="signal-film__coordinates" aria-hidden="true"><span /><span /><span /></div>

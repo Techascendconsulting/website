@@ -1,17 +1,17 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, ArrowUpRight, BookOpen, Compass, MessagesSquare, Target } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, BookOpen, Compass, MessagesSquare, Pause, Play, Target } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import CreativeProduct from '../components/CreativeProduct';
-import { EditorialBody } from '../components/Editorial';
-import { editorial, programmes } from '../content/editorial';
+import { analysisScenes } from '../content/creativeAssets';
+import { programmes } from '../content/editorial';
 import './professional-development.css';
 
 const stages = [
-  { label: 'Training', title: 'You know the tools.', detail: 'You’ve learned to map a process, gather requirements and assess options. In training, the problem is often already defined.', tags: ['Process maps', 'Requirements', 'Options'], Icon: BookOpen },
-  { label: 'Workplace expectations', title: 'The brief is incomplete.', detail: 'At work, people describe the same problem differently. You have to decide what to ask, whose input you need and which assumptions to test.', tags: ['Different priorities', 'Missing evidence', 'Unclear scope'], Icon: MessagesSquare },
-  { label: 'Practical capability', title: 'You decide what to do next.', detail: 'Investigate the business need, compare possible responses and explain your reasoning to the people who will act on it.', tags: ['Investigate', 'Evaluate', 'Explain'], Icon: Compass },
-  { label: 'Confidence', title: 'You can explain your judgement.', detail: 'Drawing on practical experience gives you something concrete to discuss in interviews and a stronger basis for making decisions at work.', tags: ['Own a decision', 'Explain a trade-off', 'Handle change'], Icon: Target },
+  { label: 'Training', title: 'Build on your existing training', detail: 'Develop a deeper understanding of business analysis and learn how to apply the knowledge you have already acquired.', tags: ['Process maps', 'Requirements', 'Options'], Icon: BookOpen },
+  { label: 'Workplace expectations', title: 'Experience the working environment', detail: 'Gain exposure to realistic organisational challenges, stakeholder expectations and the complexities of delivering business change.', tags: ['Different priorities', 'Missing evidence', 'Unclear scope'], Icon: MessagesSquare },
+  { label: 'Practical capability', title: 'Develop practical business analysis skills', detail: 'Learn how to investigate problems, facilitate stakeholder conversations, analyse business needs and contribute to project delivery.', tags: ['Investigate', 'Evaluate', 'Explain'], Icon: Compass },
+  { label: 'Confidence', title: 'Become more confident in your abilities', detail: 'Develop the practical understanding and confidence to discuss your work during interviews and perform the role when you secure a position.', tags: ['Own a decision', 'Explain a trade-off', 'Handle change'], Icon: Target },
 ];
 
 const examples = [
@@ -41,7 +41,7 @@ function StudioStory() {
   const sweep = useTransform(scrollYProgress, [0, 1], [0.07, 1]);
   const [stage, setStage] = useState(0);
   return (
-    <section className="pd-studio" id="pd-experience" aria-label="From training to workplace judgement">
+    <section className="pd-studio" aria-label="From training to workplace judgement">
       <div className="pd-story" ref={story}>
         <div className="pd-sticky" aria-hidden="true">
           <motion.div className="pd-orbit" style={{ rotate: reduced ? 0 : angle }}>
@@ -78,7 +78,7 @@ function BriefingStory() {
   const reduced = useReducedMotion();
   const brief = examples[example];
   return (
-    <section className="pd-briefing" id="pd-experience" aria-labelledby="pd-brief-title">
+    <section className="pd-briefing" aria-labelledby="pd-brief-title">
       <div className="pd-brief-intro">
         <div className="pd-kicker"><MessagesSquare size={18} aria-hidden="true" /> Illustrative workplace exercise</div>
         <h2 id="pd-brief-title">What would you ask first?</h2>
@@ -115,6 +115,7 @@ function BriefingStory() {
 
 export default function ProfessionalDevelopment() {
   const [params] = useSearchParams();
+  const [photosPaused, setPhotosPaused] = useState(false);
   const briefing = params.get('concept') === 'briefing';
   return (
     <main className="pd-page pt-20" data-concept={briefing ? 'briefing' : 'studio'}>
@@ -126,26 +127,57 @@ export default function ProfessionalDevelopment() {
       <section className="pd-opening" aria-labelledby="pd-title">
         <div className="pd-opening-art" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="pd-opening-content">
-          <p className="pd-kicker">BA WorkXP <span /> Workplace experience for aspiring business analysts</p>
-          <h1 id="pd-title">{briefing ? <>The brief<br />is <em>never final.</em></> : <>Training complete.<br /><em>What happens next?</em></>}</h1>
-          <p className="pd-intro">BA WorkXP is Tech Ascend’s flagship workplace experience platform. Build the judgement to investigate business problems, work with stakeholders and carry out analysis independently.</p>
-          <a className="pd-action" href="#pd-experience">{briefing ? 'Try a workplace scenario' : 'See what changes at work'} <ArrowDown size={18} aria-hidden="true" /></a>
+          <p className="pd-kicker">BA WorkXP <span /> Business analysis training and workplace experience</p>
+          <h1 id="pd-title">We train business analysts <em>for the workplace.</em></h1>
+          <p className="pd-intro">Completing business analysis training is one thing. Knowing how to perform the role in a real working environment is another.</p>
+          <p className="pd-intro">Through BA WorkXP, our flagship professional development platform, we provide practical business analysis training, structured workplace experience and expert guidance to help aspiring business analysts develop the capabilities employers expect.</p>
+          <a className="pd-action" href="#pd-experience">Explore our BA training programme <ArrowDown size={18} aria-hidden="true" /></a>
+        </div>
+        <div className="pd-photo-stack" data-paused={photosPaused}>
+          {analysisScenes.map(({ src, alt }, index) => <img key={src} src={src} alt={alt} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
+          <button className="pd-photo-control" type="button"
+            aria-label={photosPaused ? 'Play hero images' : 'Pause hero images'} onClick={() => setPhotosPaused(!photosPaused)}>
+            {photosPaused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+          </button>
         </div>
         <div className="pd-floating-note" aria-hidden="true"><MessagesSquare size={19} /><span>{briefing ? '“Can we agree what problem we’re solving?”' : '“What would you recommend, and why?”'}</span></div>
       </section>
+      <section className="pd-training" id="pd-experience" aria-labelledby="pd-training-title">
+        <h2 id="pd-training-title">Going beyond traditional business analysis training</h2>
+        <p>Knowing how to create a process map, document requirements or write user stories does not necessarily mean you know how to perform the role of a business analyst.</p>
+        <p>Our training goes beyond teaching individual techniques and concepts. We help you understand how to apply your knowledge throughout a business change project, work with stakeholders, investigate business problems and independently carry out business analysis activities.</p>
+        <h3>From knowledge to practical capability</h3>
+      </section>
       {briefing ? <BriefingStory /> : <StudioStory />}
       <section className="pd-discover" aria-labelledby="pd-discover-title">
-        <div className="pd-kicker">Tech Ascend’s flagship platform</div>
-        <h2 id="pd-discover-title">Discover BA WorkXP.</h2>
-        <p>Shadow an experienced business analyst in a realistic organisational project while carrying out your own analysis. Develop the confidence to explain your decisions and put your skills to work.</p>
+        <h2 id="pd-discover-title">Introducing BA WorkXP</h2>
+        <h3>A different way to train as a business analyst.</h3>
+        <p>BA WorkXP is Tech Ascend’s flagship business analysis training and workplace experience platform, designed to bridge the gap between traditional training and professional practice.</p>
+        <p>Rather than simply completing assigned tasks or participating in group projects, you shadow an experienced business analyst and independently carry out your own business analysis activities within a realistic organisational project.</p>
+        <p>With structured training, practical exposure and expert guidance, you develop an understanding of what business analysts do, why they do it and how to perform the role yourself.</p>
         <CreativeProduct />
         <div className="pd-next">
-          <Link className="pd-action" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link className="pd-action" to="/ba-workxp">Discover BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
           {programmes.filter(({ to }) => to !== '/ba-workxp').map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
         </div>
       </section>
-      <EditorialBody content={editorial.professionalDevelopment} />
+      <section className="pd-training pd-audience" aria-labelledby="pd-audience-title">
+        <h2 id="pd-audience-title">Who is our training designed for?</h2>
+        <ul>
+          <li>Aspiring business analysts who have completed traditional BA training but lack practical experience.</li>
+          <li>Professionals struggling to translate their business analysis knowledge into workplace capabilities.</li>
+          <li>Individuals attending interviews but struggling to demonstrate their practical understanding of the role.</li>
+          <li>Aspiring business analysts who want to feel better prepared for the responsibilities of their first BA job.</li>
+        </ul>
+      </section>
+      <section className="pd-training pd-close" aria-labelledby="pd-close-title">
+        <h2 id="pd-close-title">Prepare for more than just the interview.</h2>
+        <p>Our aim is not simply to help you prepare for a business analyst interview. It is to help you develop the practical capabilities you will need when you get the job.</p>
+        <div className="pd-next">
+          <Link className="pd-action" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+      </section>
     </main>
   );
 }

@@ -30,7 +30,7 @@ export default function FeatureBand() {
           </div>
           <article className="capability-console__panel" aria-live="polite">
             <img key={active.slug} src={previews[selected]} width={1440} height={960} alt="" loading="lazy" />
-            <div>
+            <div key={active.slug}>
               <h3>{active.name}</h3>
               <p>{scopeByService[active.slug]}</p>
               <Link to={servicePath(active.slug)}>Explore {active.name}<ArrowUpRight size={17} aria-hidden="true" /></Link>

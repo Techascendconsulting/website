@@ -1,6 +1,6 @@
 # Professional Development concept review
 
-Both concepts lead with BA WorkXP and the gap between business analysis training and making decisions independently at work. The concept links at the top of the page switch the experience on the same route. The scroll story is the default for this development preview.
+Both concepts open with “We train business analysts for the workplace.” The approved copy explains the practical business analysis training, structured workplace experience and expert guidance provided through BA WorkXP. Three business analysis photographs rotate through one large frame and two lower positions. The composition sits to the right on desktop and below the copy on mobile. The hero has a pause control and shows static images when reduced motion is enabled. The concept links at the top of the page switch the experience on the same route. The scroll story is the default for this development preview.
 
 | Concept | Desktop screenshots | Mobile screenshots | Desktop recording | Mobile recording |
 | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ Oversized typography opens a light, layered editorial composition. The page move
 
 ## Interactive briefing
 
-A dark, centre-aligned opening leads to an illustrative workplace situation. Visitors choose between conflicting priorities and an unclear brief, then select a response to see how it could affect the analysis. The console exchanges the brief, choices and feedback, followed by a readable overview of the same capabilities.
+A dark, layered opening leads to an illustrative workplace situation. Visitors choose between conflicting priorities and an unclear brief, then select a response to see how it could affect the analysis. The console exchanges the brief, choices and feedback, followed by a readable overview of the same capabilities.
 
 Both concepts close with the existing public BA WorkXP previews and links to learn more or register interest. The exercise uses generic workplace situations. It contains no internal projects or programme methods.
 
@@ -23,4 +23,4 @@ Both concepts close with the existing public BA WorkXP previews and links to lea
 - Manychat’s own site presented a browser challenge. The public visual archive provided the homepage composition and scroll-effects reference. [Manychat visual archive](https://www.details.so/inspo/site/manychat-com)
 - The production build, lint and app TypeScript checks passed. Chromium checks exercised both concepts at 1440, 390 and 320 px, including reverse scroll, scenario selection and keyboard response, product preview switching, image loading and CTA targets. The mobile axe scan reported zero violations for the WCAG A/AA rules run.
 - Reduced-motion mode keeps the content and interactions available with static decorative graphics and instantaneous exchanges. The full-page stills use this setting. The recordings use standard motion.
-- The decision outstanding is which concept to develop further. This branch updates Professional Development only.
+- The decision outstanding is which concept to develop further. This review covers Professional Development. The homepage motion follow-up is documented in the [corporate brand review](corporate-brand.md).
