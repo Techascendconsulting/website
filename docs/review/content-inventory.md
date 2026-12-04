@@ -1,6 +1,6 @@
 # Tech Ascend website content inventory
 
-Supply approved copy against the sections below. Headings and route labels are structural. The new pages contain the approved names and the BA WorkXP ownership statement. Optional editorial content renders only when supplied. Illustrative workplace photography is already available and is separate from proof of work or participant experience.
+Supply approved copy against the sections below. Headings and route labels are structural. The new pages contain the approved names and ownership statement. The homepage and the BA WorkXP page share the supplied BA WorkXP introduction, eight outcomes and closing paragraph. Optional editorial content renders only when supplied. Illustrative workplace photography is already available and is separate from proof of work or participant experience.
 
 Paths below are logical routes. The GitHub Pages base path is `/website/`.
 
@@ -27,7 +27,7 @@ Paths below are logical routes. The GitHub Pages base path is `/website/`.
 | `/services/product-and-delivery-consulting` | Complete the service template. Define product discovery, prioritisation, delivery coordination, change readiness and handover responsibilities. |
 | `/industries` | Introduction. Per-sector challenge, relevant regulation or operational constraints, example application, related service links and validated sector evidence where available. Business enquiry CTA. |
 | `/professional-development` | Capability introduction and workplace competence gap. Pathways for new, previously trained and practising professionals. Approved programme catalogue entries with availability. Practical development and support. Reviews if approved. Enquiry CTA. |
-| `/ba-workxp` | Product ownership and purpose. Who it supports and suitability. What participants can expect, capabilities, support and boundaries. Approved media. Verified reviews. FAQs and enquiry CTA. Exclude internal sequences, methodology and project structure. |
+| `/ba-workxp` | Product ownership and purpose. Who it supports and suitability. What participants can expect, capabilities, support and boundaries. The introduction and eight outcomes use the supplied copy. Current images are cropped previews of the public BA WorkXP demonstration, How it works and Who it’s for pages. Authenticated product imagery requires separate approval. Verified reviews. FAQs and enquiry CTA. Exclude internal sequences, methodology and project structure. |
 | `/about` | Company introduction and legal identity. Purpose, vision and values. Consulting and professional development relationship. Company experience. Leadership profiles and individually attributed past experience. Evidence links. |
 | `/case-studies` | Intro and approved entries. Each needs challenge, scope, Tech Ascend's role, work undertaken, outcome, measurement basis, client disclosure approval and related service. Held from navigation until content is supplied. |
 | `/reviews` | Approved Trustpilot and Google profile URLs and disclosure. Participant and client feedback grouped separately with genuine attribution, source and permissions. Held from navigation until content is supplied. |

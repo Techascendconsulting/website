@@ -1,6 +1,6 @@
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
 import { editorial, hasEditorialContent, programmes } from '../content/editorial';
-import analysis from '../assets/workplace/focused-analysis.webp';
+import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '../components/BaWorkXpContent';
 import discussion from '../assets/workplace/strategy-discussion.webp';
 import team from '../assets/workplace/team-meeting.webp';
 import workshop from '../assets/workplace/process-workshop.webp';
@@ -60,10 +60,14 @@ export function BaWorkXp() {
   const content = editorial.baWorkXp;
   return (
     <main className="pt-20">
-      <EditorialHero title="BA WorkXP" image={analysis} layout="feature" parent={{ label: 'Professional Development', to: '/professional-development' }}>
-        <p className="mt-4 max-w-2xl text-lg">{content?.introduction ?? 'Tech Ascend Consulting’s flagship workplace experience platform'}</p>
+      <EditorialHero title="BA WorkXP" layout="editorial" parent={{ label: 'Professional Development', to: '/professional-development' }}>
+        <BaWorkXpIntroduction />
         <EditorialAction to="/apply">Register your interest</EditorialAction>
       </EditorialHero>
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <BaWorkXpOutcomes id="ba-workxp-capabilities" />
+      </div>
+      <BaWorkXpPublicPreviews />
       <EditorialBody content={content} />
       <EditorialLinks heading="Related pages" links={[{ label: 'Professional Development', to: '/professional-development' }]} />
     </main>

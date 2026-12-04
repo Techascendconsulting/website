@@ -1,38 +1,18 @@
-import analysisImage from '../assets/workplace/focused-analysis.webp';
-import React from 'react';
 import { Link } from 'react-router-dom';
+import { BaWorkXpIntroduction, BaWorkXpOutcomes } from './BaWorkXpContent';
+import overviewImage from '../assets/ba-workxp/overview.webp';
 
-const ImpactIntro: React.FC = () => {
+export default function ImpactIntro() {
   return (
-    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
-          {/* Left: Authentic image */}
-          <figure className="order-1 lg:order-none relative w-full overflow-hidden rounded-2xl shadow-xl border border-slate-200">
-            <img
-              src={analysisImage}
-              alt="Professional reviewing a process diagram on a laptop"
-              className="h-full w-full object-cover"
-              loading="lazy"
-              width={1200}
-              height={675}
-            />
+    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="bg-white py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+            <img src={overviewImage} alt="Public BA WorkXP demonstration page headed ‘See BA WorkXP in action’" width={1280} height={385} loading="lazy" className="h-auto w-full" />
           </figure>
-
-          {/* Right: Content */}
-          <div className="order-2 lg:order-none">
-            <h2 id="ba-workxp-heading" className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
-              BA WorkXP
-            </h2>
-            <p className="mt-4 text-lg text-slate-700">
-              BA WorkXP is Tech Ascend’s flagship professional development platform for business analysis.
-              It bridges the gap between knowing the concepts and applying them confidently at work.
-            </p>
-            <div id="ba-workxp-experience" className="mt-6 space-y-4 text-slate-700">
-              <h3 className="text-xl font-semibold text-slate-900">What you’ll practise</h3>
-              <p>Observe how analysts work through realistic organisational challenges, then develop your own work alongside guided examples.</p>
-              <p>Practise asking stakeholders better questions, weighing options and explaining your decisions so you can apply what you learn independently.</p>
-            </div>
+          <div className="text-slate-700">
+            <h2 id="ba-workxp-heading" className="text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">BA WorkXP</h2>
+            <BaWorkXpIntroduction />
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/ba-workxp" className="inline-flex items-center rounded-xl border border-purple-700 px-5 py-3 font-semibold text-purple-800 hover:bg-purple-50">
                 Discover BA WorkXP
@@ -43,9 +23,10 @@ const ImpactIntro: React.FC = () => {
             </div>
           </div>
         </div>
+        <div className="mt-12 border-t border-slate-200 pt-8">
+          <BaWorkXpOutcomes id="ba-workxp-experience" headingLevel="h3" />
+        </div>
       </div>
     </section>
   );
-};
-
-export default ImpactIntro;
+}
