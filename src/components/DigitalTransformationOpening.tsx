@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Cable, Database, ListChecks, PanelsTopLeft } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Cable, Database, ListChecks, PanelsTopLeft, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { analysisScenes } from '../content/creativeAssets';
 import type { ConsultingDetail } from '../content/consulting';
 import './digital-transformation-opening.css';
 
@@ -10,6 +11,23 @@ const stages = [
   { label: 'Operational readiness', nodes: ['Service request', 'Validated records', 'Ready for cutover'], activeNodes: 3 },
 ];
 const icons = [PanelsTopLeft, Database, ListChecks];
+
+function DigitalPhotoDeck() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <figure className="dt-photo-deck" data-paused={paused}>
+      {analysisScenes.map(({ src, alt }, index) => (
+        <div className="dt-photo-deck__frame" key={src}>
+          <img src={src} alt={alt} width={1200} height={675} fetchPriority={index === 0 ? 'high' : 'auto'} />
+        </div>
+      ))}
+      <button type="button" className="dt-photo-deck__control" onClick={() => setPaused(!paused)}
+        aria-label={paused ? 'Play photo rotation' : 'Pause photo rotation'}>
+        {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+      </button>
+    </figure>
+  );
+}
 
 function SystemsExplorer({ approach }: { approach: ConsultingDetail['approach'] }) {
   const [active, setActive] = useState(0);
@@ -50,7 +68,6 @@ export default function DigitalTransformationOpening({ title, detail, enquiry }:
         <div className="creative-wrap">
           <div className="dt-opening__circuit" aria-hidden="true">
             <i /><i /><i />
-            <span><PanelsTopLeft /></span><span><Database /></span><span><ListChecks /></span>
           </div>
           <div className="dt-opening__copy">
             <h1 id="dt-title">{title}</h1>
@@ -61,6 +78,7 @@ export default function DigitalTransformationOpening({ title, detail, enquiry }:
               <Link to={enquiry}>Make a business enquiry <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
+          <DigitalPhotoDeck />
         </div>
       </section>
       <section className="dt-context" id="service-context" aria-labelledby="dt-context-title">

@@ -15,6 +15,7 @@ import processWorkshop from '../assets/workplace/process-workshop.webp';
 import './consulting-overview.css';
 import './business-transformation.css';
 import DigitalTransformationOpening from '../components/DigitalTransformationOpening';
+import DigitalTransformationDetails from '../components/DigitalTransformationDetails';
 const TransformationStory = lazy(() => import('../components/TransformationStory'));
 
 const consulting = { label: 'Business & Technology Consulting', to: '/services' };
@@ -182,49 +183,53 @@ export function ConsultingService() {
         </>
       )}
 
-      <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>
-        <div className={`mt-6 grid gap-5 ${layout === 'feature' ? 'lg:grid-cols-3' : ''}`}>
-          {detail.challenges.map(({ title, impact, response }) => (
-            <article key={title} className={`border-t py-4 ${layout === 'feature' ? 'border-ice/40' : 'border-ice md:grid md:grid-cols-[1fr_2fr] md:gap-6'}`}>
-              <h3 className="text-xl font-bold leading-tight">{title}</h3>
-              <div className={`mt-3 space-y-3 leading-relaxed ${layout === 'feature' ? '' : 'md:mt-0'}`}>
-                <p>{impact}</p>
-                <p><strong>How we can help:</strong> {response}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </InteriorSection>
+      {digital ? <DigitalTransformationDetails detail={detail} /> : (
+        <>
+          <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>
+            <div className={`mt-6 grid gap-5 ${layout === 'feature' ? 'lg:grid-cols-3' : ''}`}>
+              {detail.challenges.map(({ title, impact, response }) => (
+                <article key={title} className={`border-t py-4 ${layout === 'feature' ? 'border-ice/40' : 'border-ice md:grid md:grid-cols-[1fr_2fr] md:gap-6'}`}>
+                  <h3 className="text-xl font-bold leading-tight">{title}</h3>
+                  <div className={`mt-3 space-y-3 leading-relaxed ${layout === 'feature' ? '' : 'md:mt-0'}`}>
+                    <p>{impact}</p>
+                    <p><strong>How we can help:</strong> {response}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </InteriorSection>
 
-      <InteriorSection title={transformation ? "Capabilities" : "Capabilities and approach"} id="service-approach">
-        <div className={layout === 'split' ? 'grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12' : ''}>
-          <ul className={`mt-6 list-disc space-y-2 pl-5 text-slate-700 marker:text-cobalt ${layout === 'split' ? '' : 'sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:space-y-0'}`}>
-            {detail.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
-          </ul>
-          {!transformation && <EngagementApproach approach={detail.approach} vertical={layout === 'split'} />}
-        </div>
-      </InteriorSection>
+          <InteriorSection title={transformation ? "Capabilities" : "Capabilities and approach"} id="service-approach">
+            <div className={layout === 'split' ? 'grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12' : ''}>
+              <ul className={`mt-6 list-disc space-y-2 pl-5 text-slate-700 marker:text-cobalt ${layout === 'split' ? '' : 'sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:space-y-0'}`}>
+                {detail.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+              </ul>
+              {!transformation && <EngagementApproach approach={detail.approach} vertical={layout === 'split'} />}
+            </div>
+          </InteriorSection>
 
-      <InteriorSection title="What the work can produce" id="service-outputs" variant="lilac">
-        <div className="mt-6 grid gap-8 md:grid-cols-2">
-          <ServiceOutput title="Potential deliverables" items={detail.deliverables} />
-          <ServiceOutput title="Potential business outcomes" items={detail.outcomes} />
-        </div>
-      </InteriorSection>
+          <InteriorSection title="What the work can produce" id="service-outputs" variant="lilac">
+            <div className="mt-6 grid gap-8 md:grid-cols-2">
+              <ServiceOutput title="Potential deliverables" items={detail.deliverables} />
+              <ServiceOutput title="Potential business outcomes" items={detail.outcomes} />
+            </div>
+          </InteriorSection>
 
-      <InteriorSection title="Illustrative industry applications" id="service-examples">
-        <p className="mb-6 mt-3 max-w-2xl text-slate-700">These scenarios show how the service can be applied. They are examples, not client case studies.</p>
-        <EditorialTabs labelledBy="service-examples" items={detail.examples.map((example) => ({
-          label: industries.find(({ id }) => id === example.industry)?.name ?? example.industry,
-          content: (
-            <article className="border-l-4 border-cobalt bg-white p-5 sm:p-7">
-              <h3 className="text-xl font-bold">{example.title}</h3>
-              <p className="mt-3 leading-relaxed text-slate-700">{example.detail}</p>
-              <div className="mt-4"><TextLink to={industryLink(example.industry)}>Explore this industry</TextLink></div>
-            </article>
-          ),
-        }))} />
-      </InteriorSection>
+          <InteriorSection title="Illustrative industry applications" id="service-examples">
+            <p className="mb-6 mt-3 max-w-2xl text-slate-700">These scenarios show how the service can be applied. They are examples, not client case studies.</p>
+            <EditorialTabs labelledBy="service-examples" items={detail.examples.map((example) => ({
+              label: industries.find(({ id }) => id === example.industry)?.name ?? example.industry,
+              content: (
+                <article className="border-l-4 border-cobalt bg-white p-5 sm:p-7">
+                  <h3 className="text-xl font-bold">{example.title}</h3>
+                  <p className="mt-3 leading-relaxed text-slate-700">{example.detail}</p>
+                  <div className="mt-4"><TextLink to={industryLink(example.industry)}>Explore this industry</TextLink></div>
+                </article>
+              ),
+            }))} />
+          </InteriorSection>
+        </>
+      )}
       <EditorialLinks heading="Related consulting services" links={relatedLinks} />
       <InteriorEndcap title={`Discuss your ${name.toLowerCase()} needs`} to={contextualEnquiry} label="Make a business enquiry" />
     </main>
