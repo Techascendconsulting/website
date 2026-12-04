@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
 import ContactChallenge from '../components/ContactChallenge';
@@ -50,6 +50,7 @@ export default function ContactUs() {
         <address>
           <a href="mailto:admin@techascendconsulting.com"><Mail aria-hidden="true" size={20} /> admin@techascendconsulting.com</a>
           <a href="tel:+447359835250"><Phone aria-hidden="true" size={20} /> 07359 835250</a>
+          <a href="https://wa.me/447359835250"><MessageCircle aria-hidden="true" size={20} /> Chat on WhatsApp</a>
         </address>
         <nav aria-label="Specialist enquiries">
           <Link to="/contact">Business enquiries <ArrowUpRight aria-hidden="true" size={18} /></Link>
