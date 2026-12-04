@@ -1,35 +1,94 @@
-import CorporateLogo from './CorporateLogo';
+import { ArrowRight, ArrowUpRight, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { services, servicePath } from '../content/services';
+import CorporateLogo from './CorporateLogo';
+import './site-footer.css';
 
-const footerLinks = [
-  ['For Professionals', '/professional-development'],
-  ['BA WorkXP', '/ba-workxp'],
-  ['For Businesses', '/services'],
-  ['Our Company', '/about'],
-  ['Contact', '/contact'],
+const footerGroups = [
+  {
+    title: 'For Businesses',
+    links: [
+      ['Business and Technology Consulting', '/services'],
+      ...services.map(({ name, slug }) => [name, servicePath(slug)]),
+      ['Industries', '/industries'],
+    ],
+  },
+  {
+    title: 'For Professionals',
+    links: [
+      ['Professional Development', '/professional-development'],
+      ['Business Analysis Training', '/professional-development?concept=studio#pd-experience'],
+      ['BA WorkXP', '/ba-workxp'],
+      ['Register Your Interest', '/apply?interest=ba-workxp'],
+    ],
+  },
+  {
+    title: 'Our Company',
+    links: [
+      ['About Tech Ascend', '/about'],
+      ['Contact Us', '/contact'],
+      ['Work With Us', '/services'],
+    ],
+  },
 ];
+
+function PreFooter() {
+  return (
+    <section className="pre-footer" aria-labelledby="pre-footer-title">
+      <div className="creative-wrap pre-footer__layout">
+        <div className="pre-footer__copy">
+          <h2 id="pre-footer-title">Let's build what's next.</h2>
+          <p>Whether you are looking to develop your professional capabilities or bring specialist expertise into your business, Tech Ascend can help.</p>
+        </div>
+        <div className="pre-footer__actions">
+          <Link to="/services">Work with us <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link to="/professional-development">Explore our training <ArrowRight size={18} aria-hidden="true" /></Link>
+        </div>
+        <div className="pre-footer__pattern" aria-hidden="true"><i /><i /><i /></div>
+      </div>
+    </section>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111C33] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div>
-            <div className="mb-4"><CorporateLogo surface="dark" /></div>
-            <p className="text-slate-300 max-w-md">Professional development and business consulting.</p>
-          </div>
-          <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap gap-x-6 gap-y-3">
-              {footerLinks.map(([label, href]) => (
-                <li key={label}><Link to={href} className="text-slate-300 hover:text-ice">{label}</Link></li>
+    <div className="site-closing">
+      <PreFooter />
+      <footer className="site-footer">
+        <div className="creative-wrap site-footer__layout">
+          <div className="site-footer__main">
+            <div className="site-footer__intro">
+              <CorporateLogo surface="dark" />
+              <h2>Developing talent. Accelerating business growth.</h2>
+              <p>Tech Ascend is a talent development and business technology consultancy. We develop workplace-ready professionals and help businesses access specialist expertise, improve operational efficiency and deliver technology-enabled transformation.</p>
+            </div>
+            <nav className="site-footer__nav" aria-label="Footer navigation">
+              {footerGroups.map(({ title, links }) => (
+                <div key={title}>
+                  <h2>{title}</h2>
+                  <ul>
+                    {links.map(([label, to]) => <li key={label}><Link to={to}>{label}</Link></li>)}
+                  </ul>
+                </div>
               ))}
-            </ul>
-          </nav>
+            </nav>
+          </div>
+          <div className="site-footer__contact">
+            <h2>Get in touch</h2>
+            <address>
+              <a href="mailto:admin@techascendconsulting.com">admin@techascendconsulting.com</a>
+              <a href="tel:+441617104998">+44 161 710 4998</a>
+              <a href="https://uk.linkedin.com/company/tech-ascend-consulting"><Linkedin size={17} aria-hidden="true" /> LinkedIn</a>
+            </address>
+          </div>
+          <div className="site-footer__wordmark" aria-hidden="true">Tech Ascend</div>
+          <div className="site-footer__legal">
+            <p>© {new Date().getFullYear()} Tech Ascend Consultancy Ltd. All rights reserved.</p>
+            <p>Registered in England and Wales. Company number <a href="https://find-and-update.company-information.service.gov.uk/company/15404695">15404695</a>.</p>
+            <p>Registered office: 71–75 Shelton Street, Covent Garden, London, United Kingdom, WC2H 9JQ.</p>
+          </div>
         </div>
-        <p className="border-t border-slate-800 mt-10 pt-6 text-slate-400 text-sm">
-          © {new Date().getFullYear()} Tech Ascend Consultancy Limited. All rights reserved.
-        </p>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
