@@ -4,6 +4,8 @@ import { CreativeMotion } from './components/CreativeMotion';
 import Footer from './components/Footer';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
+import LegalPage from './pages/LegalPage';
+import { legalPages } from './content/legal';
 import { lazy, Suspense, useState } from 'react';
 import { readEnquiryAttribution } from './content/enquiries';
 import { Consulting, ConsultingService } from './pages/Consulting';
@@ -54,6 +56,7 @@ export default function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          {legalPages.map((policy) => <Route key={policy[1]} path={policy[1]} element={<LegalPage policy={policy} />} />)}
           <Route path="/services" element={<Consulting />} />
           <Route path="/services/:serviceSlug" element={<ConsultingService />} />
           <Route path="/industries" element={<Industries />} />

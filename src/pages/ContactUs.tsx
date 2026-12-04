@@ -1,3 +1,4 @@
+import { privacyPath } from '../content/legal';
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -62,7 +63,8 @@ export default function ContactUs() {
         <h2 id="contact-message-title">Send us a message</h2>
         {status === 'sent' ? <p role="status">Thanks. Your message has been sent.</p> : <form onSubmit={submit}>
           {!enabled && <p>Online sending is currently unavailable. You can email <a href="mailto:admin@techascendconsulting.com">admin@techascendconsulting.com</a> directly.</p>}
-          <fieldset disabled={status === 'sending'}>
+          <p>Read our <Link className="font-semibold underline" to={privacyPath}>Privacy Policy</Link> before sharing personal information.</p>
+          <fieldset disabled={!enabled || status === 'sending'}>
             <label>Full name<input name="name" autoComplete="name" required maxLength={120} /></label>
             <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
             <label>Subject<input name="subject" required maxLength={150} /></label>

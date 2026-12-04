@@ -8,11 +8,13 @@ import { volunteerProgrammeName, volunteerProgrammePath } from './volunteerProgr
 import { careerTransitionPath } from './careerTransition';
 import { skillsAssessmentPath } from './skillsAssessment';
 
+import { legalEffectiveDate, legalPages } from './legal';
 import { reviewsPath, reviewsPreviewPath } from './reviews';
 
 const assessmentPreviews = [skillsAssessmentPath + '/preview', skillsAssessmentPath + '/results-preview'];
-const unlistedPreviews = [...assessmentPreviews, reviewsPreviewPath];
+const unlistedPreviews = [...assessmentPreviews, reviewsPreviewPath, ...(!legalEffectiveDate ? legalPages.map(([, path]) => path) : [])];
 const titles = new Map([
+  ...legalPages.map(([title, path]): [string, string] => [path, title]),
   ['/', 'Professional Development and Business Consulting'],
   ['/services', 'Business & Technology Consulting'],
   ['/industries', 'Industries'],
@@ -37,6 +39,7 @@ const titles = new Map([
 ]);
 
 const descriptions = new Map([
+  ...legalPages.map(([, path, description]): [string, string] => [path, description]),
   [careerTransitionPath, 'Explore how your transferable skills and practical business analysis training can help you prepare for a career change.'],
   [skillsAssessmentPath, 'Explore the practical capabilities that can help you prepare for your first business analyst role.'],
   [assessmentPreviews[0], 'Preview the planned business analysis assessment journey.'],

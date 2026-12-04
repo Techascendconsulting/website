@@ -1,3 +1,4 @@
+import { legalEmail, privacyPath } from '../content/legal';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { getCountries, getCountryCallingCode, isSupportedCountry, type CountryCode } from 'libphonenumber-js';
@@ -66,6 +67,8 @@ export default function ProfessionalInterestForm({ status, onSubmit, privacyNoti
               </ol>
               <form noValidate onSubmit={advance}>
                 <h2 className="interest-card__title" ref={heading} tabIndex={-1}>{steps[step]}</h2>
+                {!privacyNoticeUrl && <p>This form is a preview. It does not send your answers. To enquire, email <a className="font-semibold underline" href={`mailto:${legalEmail}`}>{legalEmail}</a>.</p>}
+                <p>Read our <Link className="font-semibold underline" to={privacyPath}>Privacy Policy</Link> before sharing personal information.</p>
                 <fieldset hidden={step !== 0} disabled={status === 'sending'} className="interest-fields">
                   <label>Full name<input name="name" autoComplete="name" maxLength={120} required /></label>
                   <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>

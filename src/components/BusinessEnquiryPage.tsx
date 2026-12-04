@@ -1,6 +1,7 @@
+import { legalEmail, privacyPath } from '../content/legal';
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, Plus } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { EditorialHero } from './Editorial';
 import { Breadcrumbs } from './InteriorEditorial';
 import { businessCategories, contactQuestions, projectCategories, projectQuestions, serviceCategory, talentQuestions, type BusinessCategory, type BusinessQuestion } from '../content/businessEnquiries';
@@ -122,6 +123,8 @@ function BusinessEnquiry({ attribution, search }: { attribution: EnquiryAttribut
         <p>Every business has different challenges, priorities and resource requirements. Share your requirements with us so we can explore the most appropriate way to support your organisation.</p>
         {(existingService || existingIndustry) && <p className="business-enquiry__context">{[existingService?.name, existingIndustry?.name].filter(Boolean).join(' · ')}</p>}
         <p className="business-enquiry__notice" role="status">{gated ? 'Live enquiries for the selected service are pending approval. You can try the form here. Your answers stay on this page and are cleared when you leave.' : !provider ? 'You can try the form here. Your answers stay on this page and are cleared when you leave. Online submissions will open after the enquiry service is configured and tested.' : 'Choose all the types of support that apply to your organisation.'}</p>
+        {!provider && <p>To enquire directly, email <a className="font-semibold underline" href={`mailto:${legalEmail}`}>{legalEmail}</a>.</p>}
+        <p>Read our <Link className="font-semibold underline" to={privacyPath}>Privacy Policy</Link> before sharing personal information.</p>
       </aside>
       <div className="business-enquiry__panel">
         {status === 'accepted' ? <p role="status">Your enquiry has been received.</p> : <>

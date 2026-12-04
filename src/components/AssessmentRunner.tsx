@@ -1,3 +1,4 @@
+import { privacyPath } from '../content/legal';
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -55,6 +56,7 @@ export default function AssessmentRunner() {
       <span style={{ width: `${(step + 1) / questions.length * 100}%` }} />
     </div>
     <p aria-live="polite">Question {step + 1} of {questions.length}</p>
+    <p>Read our <Link className="font-semibold underline" to={privacyPath}>Privacy Policy</Link> before answering.</p>
     <fieldset className="skills-approved-question" key={question.id} disabled={state === 'evaluating'}>
       <legend>{question.prompt}</legend>
       {question.response === 'text'
