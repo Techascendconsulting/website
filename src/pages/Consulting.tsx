@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Blocks, Bot, Boxes, ClipboardList, GitBranch, Workflow } from 'lucide-react';
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
 import { Breadcrumbs, InteriorEndcap, InteriorSection, TextLink } from '../components/InteriorEditorial';
 import EditorialTabs from '../components/EditorialTabs';
@@ -9,36 +9,76 @@ import { industryLink, industries } from '../content/industries';
 import { servicePath, services } from '../content/services';
 import { creativeAssets } from '../content/creativeAssets';
 import ServiceVisual from '../components/ServiceVisual';
+import consultingSession from '../assets/workplace/consulting-meeting.webp';
+import processWorkshop from '../assets/workplace/process-workshop.webp';
+import './consulting-overview.css';
 
 const consulting = { label: 'Business & Technology Consulting', to: '/services' };
 
+const serviceIcons = {
+  'business-analysis': ClipboardList,
+  'business-transformation': GitBranch,
+  'business-process-improvement': Workflow,
+  'digital-transformation': Blocks,
+  'ai-and-intelligent-automation': Bot,
+  'product-and-delivery-consulting': Boxes,
+};
+
 export function Consulting() {
   const content = editorial.consulting;
+
   return (
-    <main className="pt-20">
+    <main className="consulting-overview pt-20">
       <Breadcrumbs current={consulting.label} />
-      <EditorialHero title={consulting.label} image={creativeAssets.operations}>
-        <p className="mt-4 text-xl font-semibold text-ice">Strengthen delivery capacity and make technology work for the business.</p>
-        <p className="mt-4 max-w-2xl leading-relaxed text-slate-200">{content?.introduction ?? 'The starting point may be a service that is slowing down, a platform that no longer fits or a team that needs specialist capability. We help clarify the decision, shape the work and support delivery.'}</p>
-        <EditorialAction to="/contact">Discuss your business requirements</EditorialAction>
-      </EditorialHero>
-      <InteriorSection title="Choose the support that fits your challenge" id="service-directory">
-        <ul className="mt-6 divide-y divide-blue-edge border-y border-blue-edge">
-          {services.map(({ slug, name }) => (
-            <li key={slug}>
-              <Link to={servicePath(slug)} className="group grid items-center gap-2 py-5 hover:text-cobalt sm:grid-cols-[2fr_3fr_auto] sm:gap-6">
-                <span className="flex items-start justify-between gap-3 text-xl font-bold">{name}<ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-cobalt sm:hidden" /></span>
-                <span className="leading-relaxed text-slate-700">{consultingDetails[slug].introduction}</span>
-                <ArrowUpRight aria-hidden="true" className="hidden h-5 w-5 text-cobalt sm:block" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </InteriorSection>
-      <InteriorSection title="Bring the right capabilities together" id="combined-support" variant="lilac">
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed">A new system may also need clearer requirements, a simpler process and a team ready to take ownership. A process problem may call for better hand-offs before it calls for technology. Start with the business outcome and agree which disciplines are needed for the work.</p>
-        <div className="mt-5"><TextLink to="/industries">See illustrative industry applications</TextLink></div>
-      </InteriorSection>
+      <section className="consulting-opening" aria-labelledby="consulting-title">
+        <div className="creative-wrap">
+          <h1 id="consulting-title">Business &amp; Technology <em>Consulting</em></h1>
+          <figure className="consulting-opening__image">
+            <img src={consultingSession} alt="Colleagues discussing business requirements around a conference table"
+              width={1200} height={675} fetchPriority="high" />
+          </figure>
+          <div className="consulting-opening__brief">
+            <p className="consulting-opening__lead">Strengthen delivery capacity and make technology work for the business.</p>
+            <div>
+              <p>{content?.introduction ?? 'The starting point may be a service that is slowing down, a platform that no longer fits or a team that needs specialist capability. We help clarify the decision, shape the work and support delivery.'}</p>
+              <div className="consulting-overview__actions">
+                <a href="#service-directory">Explore consulting services <ArrowDown aria-hidden="true" size={17} /></a>
+                <Link to="/contact">Discuss your business requirements <ArrowUpRight aria-hidden="true" size={17} /></Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="consulting-directory" id="service-directory" aria-labelledby="consulting-directory-title">
+        <div className="creative-wrap">
+          <h2 id="consulting-directory-title">Choose the support that fits your challenge</h2>
+          <ul>
+            {services.map(({ slug, name }) => {
+              const Icon = serviceIcons[slug as keyof typeof serviceIcons];
+              return (
+                <li key={slug}>
+                  <Link className="consulting-directory__link" to={servicePath(slug)}>
+                    <Icon className="consulting-directory__icon" aria-hidden="true" />
+                    <span className="consulting-directory__name">{name}</span>
+                    <span className="consulting-directory__detail">{consultingDetails[slug].introduction}</span>
+                    <ArrowUpRight className="consulting-directory__arrow" aria-hidden="true" size={21} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+      <section className="consulting-combined" id="combined-support" aria-labelledby="consulting-combined-title">
+        <div className="creative-wrap">
+          <div className="consulting-combined__body">
+            <h2 id="consulting-combined-title">Bring the right capabilities together</h2>
+            <p>A new system may also need clearer requirements, a simpler process and a team ready to take ownership. A process problem may call for better hand-offs before it calls for technology. Start with the business outcome and agree which disciplines are needed for the work.</p>
+            <Link to="/industries">See illustrative industry applications <ArrowUpRight aria-hidden="true" size={17} /></Link>
+          </div>
+          <img src={processWorkshop} alt="Colleagues reviewing a process map together" width={1200} height={675} loading="lazy" />
+        </div>
+      </section>
       <EditorialBody content={content} />
       <InteriorEndcap title="What would you like to change?" to="/contact" label="Make a business enquiry" />
     </main>
