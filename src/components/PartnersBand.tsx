@@ -1,83 +1,36 @@
-import professionalsImage from '../assets/workplace/strategy-discussion.webp';
-import businessesImage from '../assets/workplace/consulting-meeting.webp';
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import professionalsImage from '../assets/workplace/focused-analysis.webp';
+import businessesImage from '../assets/workplace/strategy-discussion.webp';
 import { businesses, professionals } from '../content/homepage';
+import { HomeAction, Paragraphs, SectionHeading, SupportingDetail } from './HomepageEditorial';
 
-type Card = {
-  id: string;
-  title: string;
-  lead: string;
-  paragraphs: string[];
-  image: string;
-  ctaText: string;
-  ctaHref: string;
-};
-
-const CARDS: Card[] = [
-  {
-    id: 'professionals',
-    title: 'For Professionals',
-    ...professionals,
-    image: professionalsImage,
-    ctaText: 'Explore Professional Development',
-    ctaHref: '/professional-development',
-  },
-  {
-    id: 'businesses',
-    title: 'For Businesses',
-    ...businesses,
-    image: businessesImage,
-    ctaText: 'Explore Business Solutions',
-    ctaHref: '/services',
-  },
+const audiences = [
+  { id: 'professionals', title: 'For Professionals', copy: professionals, image: professionalsImage, to: '/professional-development', action: 'Explore Professional Development' },
+  { id: 'businesses', title: 'For Businesses', copy: businesses, image: businessesImage, to: '/services', action: 'Explore Business Solutions' },
 ];
 
 export default function PartnersBand() {
   return (
-    <section aria-labelledby="partners-heading" className="py-20 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 id="partners-heading" className="text-4xl md:text-5xl font-semibold tracking-tight text-slate-900">
-          How We Can Help
-        </h2>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {CARDS.map((card) => (
-            <article
-              key={card.id}
-              id={card.id}
-              className="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200"
-            >
-              <figure className="relative overflow-hidden">
-                <img
-                  src={card.image}
-                  alt=""
-                  className="w-full h-56 lg:h-72 object-cover"
-                  loading="lazy"
-                  width={1200}
-                  height={675}
-                />
-              </figure>
-
-              <div className="flex flex-1 flex-col p-6 lg:p-8">
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900">{card.title}</h3>
-                <p className="mt-3 font-semibold leading-relaxed text-slate-950">{card.lead}</p>
-                <div className="mt-4 space-y-4 leading-relaxed text-slate-700">
-                  {card.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                </div>
-                <div className="mt-auto pt-6">
-                  <Link
-                    to={card.ctaHref}
-                    className="inline-flex items-center gap-2 text-purple-800 font-semibold relative after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-current after:transition-all hover:after:w-full hover:text-purple-950"
-                  >
-                    <span>{card.ctaText}</span>
-                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                  </Link>
-                </div>
+    <section aria-labelledby="partners-heading" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      <SectionHeading id="partners-heading">How We Can Help</SectionHeading>
+      <div className="mt-9 space-y-12 sm:mt-12 sm:space-y-16">
+        {audiences.map(({ id, title, copy, image, to, action }, index) => (
+          <article key={id} id={id} className="grid items-start gap-6 border-t border-slate-300 pt-7 lg:grid-cols-2 lg:gap-12">
+            <div className={index === 1 ? 'lg:order-2' : ''}>
+              <img src={image} alt="" width={1200} height={675} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            </div>
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wider text-purple-800">{title}</p>
+              <h3 className="mt-3 max-w-xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{copy.lead}</h3>
+              <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">{copy.paragraphs[0]}</p>
+              <div className="mt-4"><HomeAction to={to} tone="text">{action}</HomeAction></div>
+              <div className="mt-3 text-slate-700">
+                <SupportingDetail title={index === 0 ? 'How we develop workplace capability' : 'How we support growing businesses'}>
+                  <Paragraphs items={id === 'businesses' ? copy.paragraphs.slice(1, -1) : copy.paragraphs.slice(1)} />
+                </SupportingDetail>
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

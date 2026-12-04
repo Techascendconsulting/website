@@ -1,39 +1,21 @@
-import discussionImage from '../assets/workplace/strategy-discussion.webp';
-import React from 'react';
 import { companyIntroduction } from '../content/homepage';
+import { HomeAction, Paragraphs, SectionHeading, SupportingDetail } from './HomepageEditorial';
 
-const TrustBand: React.FC = () => {
+export default function TrustBand() {
   return (
-    <section id="our-approach" className="w-full bg-gradient-to-br from-purple-700 to-purple-800">
-      <div className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-stretch">
-          {/* Left: Text content */}
-          <div className="text-white">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Connecting Talent, Technology and Business Growth
-            </h2>
-            <div className="mt-5 space-y-5 text-purple-50">
-              {companyIntroduction.map((paragraph) => (
-                <p key={paragraph} className="text-base md:text-lg leading-relaxed">{paragraph}</p>
-              ))}
-            </div>
+    <section id="our-approach" aria-labelledby="company-approach" className="bg-white">
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 py-14 sm:py-20 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <SectionHeading id="company-approach">Our approach</SectionHeading>
+        <div className="text-slate-700">
+          <p className="max-w-2xl text-lg leading-relaxed">{companyIntroduction[0]}</p>
+          <div className="mt-4 max-w-2xl">
+            <SupportingDetail title="Why we bring talent and consulting together">
+              <Paragraphs items={companyIntroduction.slice(2)} />
+            </SupportingDetail>
           </div>
-
-          {/* Right: Image, matched height to left on desktop */}
-          <figure className="relative overflow-hidden rounded-2xl shadow-xl border border-white/10 h-64 lg:h-auto">
-            <img
-              src={discussionImage}
-              alt="Colleagues listening as a professional leads a workplace discussion"
-              className="w-full h-full object-cover"
-              loading="lazy"
-              width={1200}
-              height={675}
-            />
-          </figure>
+          <div className="mt-3"><HomeAction to="/about" tone="text">About Tech Ascend</HomeAction></div>
         </div>
       </div>
     </section>
   );
-};
-
-export default TrustBand;
+}
