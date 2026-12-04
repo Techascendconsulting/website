@@ -50,7 +50,7 @@ export function About() {
               <p className="about-purpose__lead">{companyIntroduction[0]}</p>
               <p>{companyIntroduction[2]}</p>
               <p>{companyIntroduction[3]}</p>
-              <p>The company operates as <strong>Tech Ascend Consultancy Limited</strong>.</p>
+              <p>We operate under the <strong>Tech Ascend Consulting</strong> brand.</p>
             </div>
           </div>
         </div>

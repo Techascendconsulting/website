@@ -15,7 +15,7 @@ export default function CorporateLogo({ surface = 'light', onClick, previewOnly 
   if (!preview) {
     return (
       <Link to="/" data-surface={surface} className="corporate-logo corporate-logo--artwork"
-        aria-label="Tech Ascend Consultancy Limited — home" onClick={onClick}>
+        aria-label="Tech Ascend Consulting — home" onClick={onClick}>
         <img className="corporate-logo__asset" src={logo} alt="" width={261} height={201} />
       </Link>
     );
@@ -23,11 +23,11 @@ export default function CorporateLogo({ surface = 'light', onClick, previewOnly 
 
   return (
     <Link to={`/?logo=${preview}`} data-logo={preview} data-surface={surface}
-      className="corporate-logo" aria-label="Tech Ascend Consultancy Limited — home" onClick={onClick}>
+      className="corporate-logo" aria-label="Tech Ascend Consulting — home" onClick={onClick}>
       <span className="corporate-logo__mark" aria-hidden="true">TA</span>
       <span className="corporate-logo__type" aria-hidden="true">
         <strong>Tech Ascend</strong>
-        <small>Consultancy Limited</small>
+        <small>Consulting</small>
       </span>
     </Link>
   );

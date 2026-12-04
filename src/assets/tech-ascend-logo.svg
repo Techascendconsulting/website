@@ -8,8 +8,8 @@
 	.st2{opacity:0.3;fill:#FFFFFF;enable-background:new    ;}
 	.st3{fill:url(#SVGID_3_);}
 	.st4{fill:url(#SVGID_4_);}
-	.st5{fill:none;stroke:#4E12AD;stroke-width:2;stroke-miterlimit:10;}
-	.st6{enable-background:new    ;}
+	.st5{fill:none;stroke:#2457E6;stroke-width:2;stroke-miterlimit:10;}
+	.st6{fill:#111C33;}
 </style>
 <g>
 	<g>
@@ -21,27 +21,27 @@
 							<g>
 
 									<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="-6298.5078" y1="156.6357" x2="-6302.9243" y2="238.0828" gradientTransform="matrix(-1 0 0 1 -6066.4429 -123.82)">
-									<stop  offset="0" style="stop-color:#4E12AD"/>
-									<stop  offset="0.1674" style="stop-color:#6A478E"/>
-									<stop  offset="0.3901" style="stop-color:#8B8868"/>
-									<stop  offset="0.5928" style="stop-color:#A6BB4A"/>
-									<stop  offset="0.7684" style="stop-color:#B9E035"/>
-									<stop  offset="0.91" style="stop-color:#C5F728"/>
-									<stop  offset="1" style="stop-color:#C9FF23"/>
+									<stop  offset="0" style="stop-color:#2457E6"/>
+									<stop  offset="0.1674" style="stop-color:#3F6DEC"/>
+									<stop  offset="0.3901" style="stop-color:#6891F2"/>
+									<stop  offset="0.5928" style="stop-color:#9DBAF8"/>
+									<stop  offset="0.7684" style="stop-color:#C6D8FC"/>
+									<stop  offset="0.91" style="stop-color:#E8F0FF"/>
+									<stop  offset="1" style="stop-color:#FFFFFF"/>
 								</linearGradient>
 								<path class="st0" d="M247.67,37.6l0.01,56.34c0,7.13-3.4,13.67-8.8,16.92l-17.36,10.45l-0.02-81.09l-4.36-2.62L247.67,37.6
 									L247.67,37.6z"/>
 							</g>
 
 								<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="-6319.9829" y1="185.3131" x2="-6231.9985" y2="133.0173" gradientTransform="matrix(-1 0 0 1 -6066.4429 -123.82)">
-								<stop  offset="0" style="stop-color:#4E12AD"/>
-								<stop  offset="0.1538" style="stop-color:#6C4C8B"/>
-								<stop  offset="0.3151" style="stop-color:#88826C"/>
-								<stop  offset="0.4731" style="stop-color:#9FAF52"/>
-								<stop  offset="0.6239" style="stop-color:#B2D23D"/>
-								<stop  offset="0.7656" style="stop-color:#BEEB2F"/>
-								<stop  offset="0.8948" style="stop-color:#C6FA26"/>
-								<stop  offset="1" style="stop-color:#C9FF23"/>
+								<stop  offset="0" style="stop-color:#2457E6"/>
+								<stop  offset="0.1538" style="stop-color:#426FED"/>
+								<stop  offset="0.3151" style="stop-color:#5F89F1"/>
+								<stop  offset="0.4731" style="stop-color:#89ACF6"/>
+								<stop  offset="0.6239" style="stop-color:#B3CCFA"/>
+								<stop  offset="0.7656" style="stop-color:#D3E2FD"/>
+								<stop  offset="0.8948" style="stop-color:#ECF2FF"/>
+								<stop  offset="1" style="stop-color:#FFFFFF"/>
 							</linearGradient>
 							<path class="st1" d="M157.33,16.66c0,0,89.64,24.28,90.34,70.94V33.53c0-9.99-39.39-26.21-54.15-31.92
 								c-2.23-0.87-4.71-0.8-6.9,0.16c-9.63,4.26-18.05,8.65-23.35,11.56C159.53,15.36,157.33,16.66,157.33,16.66z"/>
@@ -53,27 +53,27 @@
 							<g>
 
 									<linearGradient id="SVGID_3_" gradientUnits="userSpaceOnUse" x1="270.7453" y1="156.6365" x2="266.3285" y2="238.0836" gradientTransform="matrix(1 0 0 1 0 -123.82)">
-									<stop  offset="0" style="stop-color:#4E12AD"/>
-									<stop  offset="0.1674" style="stop-color:#6A478E"/>
-									<stop  offset="0.3901" style="stop-color:#8B8868"/>
-									<stop  offset="0.5928" style="stop-color:#A6BB4A"/>
-									<stop  offset="0.7684" style="stop-color:#B9E035"/>
-									<stop  offset="0.91" style="stop-color:#C5F728"/>
-									<stop  offset="1" style="stop-color:#C9FF23"/>
+									<stop  offset="0" style="stop-color:#2457E6"/>
+									<stop  offset="0.1674" style="stop-color:#3F6DEC"/>
+									<stop  offset="0.3901" style="stop-color:#6891F2"/>
+									<stop  offset="0.5928" style="stop-color:#9DBAF8"/>
+									<stop  offset="0.7684" style="stop-color:#C6D8FC"/>
+									<stop  offset="0.91" style="stop-color:#E8F0FF"/>
+									<stop  offset="1" style="stop-color:#FFFFFF"/>
 								</linearGradient>
 								<path class="st3" d="M255.14,37.6l-0.01,56.34c0,7.13,3.4,13.67,8.8,16.92l17.36,10.45l0.02-81.09l4.36-2.62L255.14,37.6
 									L255.14,37.6z"/>
 							</g>
 
 								<linearGradient id="SVGID_4_" gradientUnits="userSpaceOnUse" x1="249.2576" y1="185.3145" x2="337.2417" y2="133.0187" gradientTransform="matrix(1 0 0 1 0 -123.82)">
-								<stop  offset="0" style="stop-color:#4E12AD"/>
-								<stop  offset="0.1538" style="stop-color:#6C4C8B"/>
-								<stop  offset="0.3151" style="stop-color:#88826C"/>
-								<stop  offset="0.4731" style="stop-color:#9FAF52"/>
-								<stop  offset="0.6239" style="stop-color:#B2D23D"/>
-								<stop  offset="0.7656" style="stop-color:#BEEB2F"/>
-								<stop  offset="0.8948" style="stop-color:#C6FA26"/>
-								<stop  offset="1" style="stop-color:#C9FF23"/>
+								<stop  offset="0" style="stop-color:#2457E6"/>
+								<stop  offset="0.1538" style="stop-color:#426FED"/>
+								<stop  offset="0.3151" style="stop-color:#5F89F1"/>
+								<stop  offset="0.4731" style="stop-color:#89ACF6"/>
+								<stop  offset="0.6239" style="stop-color:#B3CCFA"/>
+								<stop  offset="0.7656" style="stop-color:#D3E2FD"/>
+								<stop  offset="0.8948" style="stop-color:#ECF2FF"/>
+								<stop  offset="1" style="stop-color:#FFFFFF"/>
 							</linearGradient>
 							<path class="st4" d="M345.47,16.66c0,0-89.64,24.28-90.34,70.94V33.53c0-9.99,39.39-26.21,54.15-31.92
 								c2.23-0.87,4.71-0.8,6.9,0.16c9.63,4.26,18.05,8.65,23.35,11.56C343.27,15.36,345.47,16.66,345.47,16.66z"/>
