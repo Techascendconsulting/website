@@ -1,3 +1,4 @@
+import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, GitBranch, MessagesSquare, Workflow } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -111,6 +112,7 @@ export default function VolunteerProgramme() {
             <p>Understanding your skills gaps is the first step towards addressing them.</p>
             <p>Identify your development priorities and discover how Tech Ascend's practical training and workplace experience programmes can help you become better prepared for your next career opportunity.</p>
             <a className="vp-button" href="#assess-your-skills">Start your skills gap assessment <ArrowUpRight aria-hidden="true" /></a>
+            <p><Link to={skillsAssessmentPath} className="underline font-semibold">Explore the dedicated Skills Gap Assessment</Link></p>
           </div>
         </div>
       </section>

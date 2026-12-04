@@ -4,6 +4,7 @@ import { services, servicePath } from '../content/services';
 import CorporateLogo from './CorporateLogo';
 import './site-footer.css';
 
+import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { volunteerProgrammeName, volunteerProgrammePath } from '../content/volunteerProgramme';
 
 const footerGroups = [
@@ -72,7 +73,9 @@ export default function Footer() {
                 <div key={title}>
                   <h2>{title}</h2>
                   <ul>
-                    {links.map(([label, to]) => <li key={label}><Link to={to}>{label}</Link></li>)}
+                    {(title === 'For Professionals' && pathname !== '/'
+                      ? [...links, ['Skills Gap Assessment', skillsAssessmentPath]]
+                      : links).map(([label, to]) => <li key={label}><Link to={to}>{label}</Link></li>)}
                   </ul>
                 </div>
               ))}

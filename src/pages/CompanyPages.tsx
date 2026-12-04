@@ -1,3 +1,4 @@
+import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { ArrowDown, ArrowUpRight, Briefcase, GraduationCap, Headphones, Network, NotebookPen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EditorialBody, EditorialLinks } from '../components/Editorial';
@@ -144,6 +145,7 @@ export function BaWorkXp() {
             <p>BA WorkXP is for aspiring analysts, people who have completed business analysis training and professionals moving into analysis responsibilities. It suits people who want a realistic way to practise before taking on the same kinds of decisions at work.</p>
             <p className="mt-3">It can help if you are changing careers, struggling to secure a BA role or finding it difficult to explain your experience in interviews. BA WorkXP helps you prepare for employment. It does not guarantee a job.</p>
             <TextLink to="/professional-development">Explore Professional Development</TextLink>
+            <TextLink to={skillsAssessmentPath}>Identify your skills gaps</TextLink>
             <TextLink to={volunteerProgrammePath}>Explore the Business Analysis Volunteer Programme</TextLink>
           </div>
         </div>

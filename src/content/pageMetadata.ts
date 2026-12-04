@@ -5,12 +5,18 @@ import { serviceNames, servicePath } from './serviceNames';
 import { publishedRoles, rolePath } from './careers';
 import { volunteerProgrammeName, volunteerProgrammePath } from './volunteerProgramme';
 
+import { skillsAssessmentPath } from './skillsAssessment';
+
+const assessmentPreviews = [skillsAssessmentPath + '/preview', skillsAssessmentPath + '/results-preview'];
 const titles = new Map([
   ['/', 'Professional Development and Business Consulting'],
   ['/services', 'Business & Technology Consulting'],
   ['/industries', 'Industries'],
   ['/about', 'Our Company'],
   ['/careers', 'Careers'],
+  [skillsAssessmentPath, 'Skills Gap Assessment'],
+  [assessmentPreviews[0], 'Skills Gap Assessment Journey Preview'],
+  [assessmentPreviews[1], 'Skills Gap Assessment Results Preview'],
   ...publishedRoles.map(({ slug, title }): [string, string] => [rolePath(slug), title]),
   [volunteerProgrammePath, volunteerProgrammeName],
   ['/professional-development', 'Professional Development'],
@@ -25,6 +31,9 @@ const titles = new Map([
 ]);
 
 const descriptions = new Map([
+  [skillsAssessmentPath, 'Explore the practical capabilities that can help you prepare for your first business analyst role.'],
+  [assessmentPreviews[0], 'Preview the planned business analysis assessment journey.'],
+  [assessmentPreviews[1], 'Preview the planned development profile and recommendations layout.'],
   [volunteerProgrammePath, 'Explore how a suitable business project could provide workplace experience for aspiring business analysts through BA WorkXP.'],
   ['/', 'Build practical business analysis skills with BA WorkXP or get consulting support for business and technology change.'],
   ['/services', 'Explore six consulting capabilities spanning business analysis, transformation, process improvement, digital, AI and delivery.'],
@@ -52,7 +61,7 @@ const optional = new Map([
 export function getPageMetadata(pathname: string) {
   const route = pathname.replace(/\/$/, '') || '/';
   const name = titles.get(route);
-  const indexable = Boolean(name && (!optional.has(route) || hasEditorialContent(optional.get(route))));
+  const indexable = Boolean(name && !assessmentPreviews.includes(route) && (!optional.has(route) || hasEditorialContent(optional.get(route))));
   const title = `${name ?? 'Page not found'} | Tech Ascend Consulting`;
   const description = descriptions.get(route) ?? 'Find the right Tech Ascend Consulting page.';
   return {
@@ -67,6 +76,8 @@ export function getPageMetadata(pathname: string) {
 }
 
 export const publicRoutes = [...titles.keys()].filter((path) => getPageMetadata(path).indexable);
+
+export const staticRoutes = [...publicRoutes, ...assessmentPreviews];
 
 export function canonicalUrl(origin: string, base: string, route: string) {
   const path = route.replace(/^\//, '').replace(/\/$/, '');

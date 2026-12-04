@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite';
 import { legacyIndustryIds } from '../src/content/industryData';
-import { canonicalUrl, getPageMetadata, publicRoutes } from '../src/content/pageMetadata';
+import { canonicalUrl, getPageMetadata, publicRoutes, staticRoutes } from '../src/content/pageMetadata';
 
 function escapeMarkup(value: string) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -38,9 +38,9 @@ export function publicPages({ base, origin: configuredOrigin }: { base: string; 
           asset.type === 'asset' && /\/team-meeting-small-[^/]+\.webp$/.test(asset.fileName),
         );
 
-        for (const route of publicRoutes) {
+        for (const route of staticRoutes) {
           const page = getPageMetadata(route);
-          const url = origin ? escapeMarkup(canonicalUrl(origin, base, route)) : undefined;
+          const url = origin && page.indexable ? escapeMarkup(canonicalUrl(origin, base, route)) : undefined;
           const image = origin && imageAsset ? escapeMarkup(new URL(base + imageAsset.fileName, origin).href) : undefined;
           const extra = [
             url && `<link rel="canonical" href="${url}" />`,
@@ -50,6 +50,7 @@ export function publicPages({ base, origin: configuredOrigin }: { base: string; 
             `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}" />`,
           ].filter(Boolean).join('\n    ');
           const html = template
+            .replace(/<meta name="robots" content="[^"]*"/, () => `<meta name="robots" content="${page.indexable ? 'index, follow' : 'noindex, follow'}"`)
             .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeMarkup(page.title)}</title>`)
             .replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${escapeMarkup(page.description)}"`)
             .replace(/<meta property="og:title" content="[^"]*"/, () => `<meta property="og:title" content="${escapeMarkup(page.socialTitle)}"`)

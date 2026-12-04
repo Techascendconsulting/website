@@ -6,6 +6,7 @@ import { scopeByService } from '../content/serviceScope';
 import { servicePath, services } from '../content/services';
 import { editorial, hasEditorialContent } from '../content/editorial';
 
+import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { volunteerProgrammeName, volunteerProgrammePath } from '../content/volunteerProgramme';
 
 const groups = [
@@ -134,7 +135,9 @@ export default function Navbar() {
               </button>
               <div id={`nav-group-${index}`} hidden={activeDropdown !== title} data-menu={index === 1 ? 'business' : 'other'} className="creative-menu lg:absolute lg:left-[var(--menu-left,1.5rem)] lg:top-full lg:w-[31rem] lg:max-h-[calc(100dvh-5rem)] lg:overflow-y-auto rounded-xl lg:rounded-t-none bg-white lg:border lg:border-blue-edge lg:shadow-2xl">
                 <ul className="grid lg:grid-cols-2 gap-1 p-3 lg:p-5">
-                  {links.map(([label, href]) => (
+                  {(title === 'For Professionals' && location.pathname !== '/'
+                    ? [...links, ['Skills Gap Assessment', skillsAssessmentPath]]
+                    : links).map(([label, href]) => (
                     <li key={label}>
                       <Link to={href} onClick={closeMenu} aria-current={location.pathname.replace(/\/$/, '') === href ? 'page' : undefined}
                         className="block rounded-lg px-3 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">

@@ -1,3 +1,4 @@
+import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
@@ -10,7 +11,7 @@ type Role = typeof publishedRoles[number];
 const closedLabel = 'Applications currently closed';
 const links = [
   ['Career Transition', '/professional-development?concept=studio#career-transition'],
-  ['Skills Gap Assessment', '/business-analysis-volunteer-programme#assess-your-skills'],
+  ['Skills Gap Assessment', skillsAssessmentPath],
   ['Professional Development', '/professional-development'],
   ['BA WorkXP', '/ba-workxp'],
 ];
