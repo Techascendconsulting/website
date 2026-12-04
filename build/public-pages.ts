@@ -1,4 +1,5 @@
 import type { Plugin } from 'vite';
+import { legacyIndustryIds } from '../src/content/industryData';
 import { canonicalUrl, getPageMetadata, publicRoutes } from '../src/content/pageMetadata';
 
 function escapeMarkup(value: string) {
@@ -57,6 +58,16 @@ export function publicPages({ base, origin: configuredOrigin }: { base: string; 
 
           if (route === '/') index.source = html;
           else this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: html });
+        }
+
+        for (const id of legacyIndustryIds) {
+          const target = escapeMarkup(`${base}industries/#${id}`);
+          const canonical = escapeMarkup(origin ? canonicalUrl(origin, base, '/industries') : `${base}industries/`);
+          this.emitFile({
+            type: 'asset',
+            fileName: `industries/${id}/index.html`,
+            source: `<!doctype html><html lang="en"><meta charset="utf-8"><title>Industries</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0; url=${target}"><a href="${target}">Continue to Industries</a></html>`,
+          });
         }
 
         if (origin) {

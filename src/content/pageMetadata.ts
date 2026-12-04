@@ -2,14 +2,12 @@ import { consultingDetails } from './consulting';
 import { editorial, hasEditorialContent } from './editorial';
 import { serviceNames, servicePath } from './serviceNames';
 
-import { industryData, industryLink } from './industryData';
 import { volunteerProgrammeName, volunteerProgrammePath } from './volunteerProgramme';
 
 const titles = new Map([
   ['/', 'Professional Development and Business Consulting'],
   ['/services', 'Business & Technology Consulting'],
   ['/industries', 'Industries'],
-  ...industryData.map(({ id, name }): [string, string] => [industryLink(id), name]),
   ['/about', 'Our Company'],
   ['/careers', 'Careers'],
   [volunteerProgrammePath, volunteerProgrammeName],
@@ -27,8 +25,7 @@ const descriptions = new Map([
   [volunteerProgrammePath, 'Explore how a suitable business project could provide workplace experience for aspiring business analysts through BA WorkXP.'],
   ['/', 'Build practical business analysis skills with BA WorkXP or get consulting support for business and technology change.'],
   ['/services', 'Explore six consulting capabilities spanning business analysis, transformation, process improvement, digital, AI and delivery.'],
-  ['/industries', 'Explore ten illustrative applications of business and technology consulting across industries.'],
-  ...industryData.map(({ id, headline }): [string, string] => [industryLink(id), headline]),
+  ['/industries', 'Explore sectors where Tech Ascend can discuss business consulting, talent and technology-enabled change.'],
   ['/careers', 'Contact Tech Ascend Consulting about working with our team.'],
   ['/about', 'Learn why Tech Ascend Consulting brings together professional development, talent and business and technology consulting.'],
   ['/professional-development', 'Build practical workplace capability through Tech Ascend Consulting’s professional development offering and BA WorkXP.'],

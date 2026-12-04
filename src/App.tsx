@@ -8,7 +8,7 @@ import { lazy, Suspense, useState } from 'react';
 import { readEnquiryAttribution } from './content/enquiries';
 import { Consulting, ConsultingService } from './pages/Consulting';
 import { About, BaWorkXp } from './pages/CompanyPages';
-import { Industries, IndustryPage } from './pages/Industries';
+import { Industries, IndustryRedirect } from './pages/Industries';
 import OptionalEditorialPage from './pages/OptionalEditorialPage';
 import { editorial } from './content/editorial';
 
@@ -46,7 +46,7 @@ export default function App() {
           <Route path="/services" element={<Consulting />} />
           <Route path="/services/:serviceSlug" element={<ConsultingService />} />
           <Route path="/industries" element={<Industries />} />
-          <Route path="/industries/:industryId" element={<IndustryPage />} />
+          <Route path="/industries/:industryId" element={<IndustryRedirect />} />
           <Route path="/professional-development" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ProfessionalDevelopment /></Suspense>} />
           <Route path="/ba-workxp" element={<BaWorkXp />} />
           <Route path={volunteerProgrammePath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><VolunteerProgramme /></Suspense>} />
