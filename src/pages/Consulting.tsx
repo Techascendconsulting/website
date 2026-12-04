@@ -16,6 +16,7 @@ import './consulting-overview.css';
 import './business-transformation.css';
 import DigitalTransformationOpening from '../components/DigitalTransformationOpening';
 import BusinessAnalysisDetails from '../components/BusinessAnalysisDetails';
+import ProcessImprovementDetails from '../components/ProcessImprovementDetails';
 import ProductDeliveryDetails from '../components/ProductDeliveryDetails';
 import DigitalTransformationDetails from '../components/DigitalTransformationDetails';
 import ServiceStoryOpening from '../components/ServiceStoryOpening';
@@ -194,7 +195,7 @@ export function ConsultingService() {
         </>
       )}
 
-      {slug === 'business-analysis' ? <BusinessAnalysisDetails detail={detail} /> : digital ? <DigitalTransformationDetails detail={detail} /> : slug === 'product-and-delivery-consulting' ? <ProductDeliveryDetails detail={detail} /> : (
+      {slug === 'business-analysis' ? <BusinessAnalysisDetails detail={detail} /> : slug === 'business-process-improvement' ? <ProcessImprovementDetails detail={detail} /> : digital ? <DigitalTransformationDetails detail={detail} /> : slug === 'product-and-delivery-consulting' ? <ProductDeliveryDetails detail={detail} /> : (
         <>
           <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>
             <div className={`mt-6 grid gap-5 ${layout === 'feature' ? 'lg:grid-cols-3' : ''}`}>
