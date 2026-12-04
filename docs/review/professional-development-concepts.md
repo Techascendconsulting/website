@@ -1,6 +1,6 @@
 # Professional Development concept review
 
-Both concepts open with “We train business analysts for the workplace.” The approved copy explains the practical business analysis training, structured workplace experience and expert guidance provided through BA WorkXP. Three business analysis photographs rotate through one large frame and two lower positions. The composition sits to the right on desktop and below the copy on mobile. The hero has a pause control and shows static images when reduced motion is enabled. The concept links at the top of the page switch the experience on the same route. The scroll story is the default for this development preview.
+Both concepts open with “Experience the BA workplace before you land your first BA job.” The approved copy explains the practical business analysis training, structured workplace experience and expert guidance provided through BA WorkXP. Three business analysis photographs rotate through one large frame and two lower positions. The composition sits to the right on desktop and below the copy on mobile. The hero has a pause control and shows static images when reduced motion is enabled. The concept links at the top of the page switch the experience on the same route. The scroll story is the default for this development preview.
 
 | Concept | Desktop screenshots | Mobile screenshots | Desktop recording | Mobile recording |
 | --- | --- | --- | --- | --- |
@@ -24,5 +24,5 @@ Both concepts close with the existing public BA WorkXP previews and links to lea
 - Framer was opened and scrolled in Chrome. Its contrast between large typography and staged interface demonstrations informed the use of scale and layered visual explanation. [Framer](https://www.framer.com/)
 - Manychat’s own site presented a browser challenge. The public visual archive provided the homepage composition and scroll-effects reference. [Manychat visual archive](https://www.details.so/inspo/site/manychat-com)
 - The production build, lint and app TypeScript checks passed. Chromium checks exercised both concepts at 1440, 390 and 320 px, including reverse scroll, scenario selection and keyboard response, product preview switching, image loading and CTA targets. The mobile axe scan reported zero violations for the WCAG A/AA rules run.
-- Reduced-motion mode keeps the content and interactions available with static decorative graphics and instantaneous exchanges. The full-page stills use this setting. The recordings use standard motion.
+- Reduced-motion mode keeps the content and interactions available with static decorative graphics and instantaneous exchanges. The full-page stills use this setting. The recordings use standard motion and show the earlier hero wording.
 - The decision outstanding is which concept to develop further. This review covers Professional Development. The homepage motion follow-up is documented in the [corporate brand review](corporate-brand.md).

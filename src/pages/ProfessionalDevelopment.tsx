@@ -165,9 +165,8 @@ export default function ProfessionalDevelopment() {
         <div className="pd-opening-art" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="pd-opening-content">
           <p className="pd-kicker">BA WorkXP <span /> Business analysis training and workplace experience</p>
-          <h1 id="pd-title">We train business analysts <em>for the workplace.</em></h1>
-          <p className="pd-intro">Completing business analysis training is one thing. Knowing how to perform the role in a real working environment is another.</p>
-          <p className="pd-intro">Through BA WorkXP, our flagship professional development platform, we provide practical business analysis training, structured workplace experience and expert guidance to help aspiring business analysts develop the capabilities employers expect.</p>
+          <h1 id="pd-title">Experience the BA workplace <em>before you land your first BA job.</em></h1>
+          <p className="pd-intro">Through BA WorkXP, we provide practical business analysis training that goes beyond theory. Experience what it is like to work as a business analyst, develop your practical skills and build the confidence to perform the role independently.</p>
           <a className="pd-action" href="#pd-experience">Explore our BA training programme <ArrowDown size={18} aria-hidden="true" /></a>
         </div>
         <div className="pd-photo-stack" data-paused={photosPaused}>
