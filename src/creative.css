@@ -185,6 +185,9 @@ main[data-practice="professional-enquiries"] .interior-masthead { background: #F
 
 /* Keep the existing TA monogram and wordmark. Apply the reviewed treatments to the same geometry. */
 .corporate-logo { display: inline-flex; align-items: center; gap: .66rem; color: var(--ta-navy); text-decoration: none; white-space: nowrap; }
+.corporate-logo__asset { display: block; width: auto; height: 4.3rem; }
+.corporate-logo--artwork[data-surface="dark"]:not([data-logo]) { background: white; padding: .45rem .7rem; border-radius: .7rem; }
+.corporate-logo--artwork[data-surface="dark"] .corporate-logo__asset { height: 5rem; }
 .corporate-logo__mark { display: grid; place-items: center; flex-shrink: 0; width: 2.85rem; height: 2.85rem; border-radius: .7rem; background: var(--ta-navy); color: #fff; font-size: 1.13rem; font-weight: 850; letter-spacing: -.06em; }
 .corporate-logo__type { display: flex; flex-direction: column; gap: .15rem; line-height: 1.05; }
 .corporate-logo__type strong { font-size: 1.06rem; font-weight: 820; }
@@ -195,7 +198,7 @@ main[data-practice="professional-enquiries"] .interior-masthead { background: #F
 .corporate-logo[data-logo="white"][data-surface="light"] { color: white; background: var(--ta-navy); padding: .32rem .7rem .32rem .36rem; border-radius: .8rem; }
 .corporate-logo[data-logo="cobalt"] .corporate-logo__mark { box-shadow: inset 0 -4px var(--ta-cobalt); }
 .corporate-logo[data-surface="dark"] { color: white; }
-.corporate-logo[data-surface="dark"]:not([data-logo="white"]) { color: var(--ta-navy); background: var(--ta-neutral); padding: .36rem .7rem .36rem .36rem; border-radius: .82rem; }
+.corporate-logo[data-surface="dark"][data-logo]:not([data-logo="white"]) { color: var(--ta-navy); background: var(--ta-neutral); padding: .36rem .7rem .36rem .36rem; border-radius: .82rem; }
 .site-nav a[aria-current="page"] { outline: 1px solid var(--ta-ice); }
 .creative-menu { box-shadow: 0 18px 44px #111c3321; }
 footer :focus-visible { outline-color: var(--ta-ice); }
@@ -235,8 +238,8 @@ footer :focus-visible { outline-color: var(--ta-ice); }
 @media (prefers-reduced-motion: no-preference) {
   .service-flow__track::before { transition: transform .45s var(--ta-ease); }
   .service-flow button { transition: color .24s, background .24s, border-color .24s; }
-  .site-nav .corporate-logo__mark { transition: transform .26s var(--ta-ease); }
-  .site-nav .corporate-logo:hover .corporate-logo__mark { transform: translateY(-2px); }
+  .site-nav .corporate-logo :is(.corporate-logo__mark, .corporate-logo__asset) { transition: transform .26s var(--ta-ease); }
+  .site-nav .corporate-logo:hover :is(.corporate-logo__mark, .corporate-logo__asset) { transform: translateY(-2px); }
   @supports (animation-timeline: view()) {
     .industry-story img { animation: industry-depth linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
   }
