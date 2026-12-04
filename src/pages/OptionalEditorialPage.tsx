@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { EditorialBody, EditorialHero } from '../components/Editorial';
 import { hasEditorialContent } from '../content/editorial';
-import type { EditorialContent } from '../content/services';
+import type { EditorialContent } from '../content/editorial';
 
 export default function OptionalEditorialPage({ title, content, fallback }: {
   title: string;

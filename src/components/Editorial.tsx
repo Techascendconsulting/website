@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { EditorialContent } from '../content/services';
+import type { EditorialContent } from '../content/editorial';
 
 export function EditorialHero({ title, image, parent, layout = 'split', children }: {
   title: string;

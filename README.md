@@ -27,3 +27,7 @@ Run `npm ci` and `npm run dev`. Vite serves the app under `/website/` to match t
 See the [content inventory](docs/review/content-inventory.md) for the approved route structure, legacy redirects, outstanding copy and evidence, and enquiry activation requirements.
 
 The business and professional enquiry adapters in `src/content/enquiries.ts` are deliberately unconfigured. No information is collected on either enquiry route. The site remains on the development branch for review.
+
+See the [commercial and launch-readiness review](docs/review/launch-readiness.md) for business approvals and launch conditions.
+
+Set the GitHub Actions repository variable `SITE_ORIGIN` to the approved HTTPS origin (no path). For local output checks, set it on the build command. Once set, the build writes absolute canonical and social URLs and a sitemap for the configured `/website/` mount. Hosting at the domain root requires a separate base-path decision. The workflow rejects non-main deployment runs.

@@ -1,4 +1,15 @@
-import type { EditorialContent } from './services';
+export type EditorialSection = {
+  heading: string;
+  paragraphs?: string[];
+  items?: string[];
+  links?: { label: string; href: string }[];
+};
+
+export type EditorialContent = {
+  introduction?: string;
+  sections?: EditorialSection[];
+  faqs?: { question: string; answer: string }[];
+};
 
 export const programmes = [{ label: 'BA WorkXP', to: '/ba-workxp' }];
 

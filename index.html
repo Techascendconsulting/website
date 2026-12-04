@@ -2,6 +2,7 @@
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tech Ascend Consulting | Professional Development and Business Consulting</title>
     <meta name="description" content="Build practical business analysis skills with BA WorkXP or get consulting support for business and technology change." />
@@ -13,9 +14,13 @@
       const url = new URL(window.location.href);
       const page = url.searchParams.get('__pages_route');
       if (page) {
-        const target = new URL(page, url.origin);
-        if (target.origin === url.origin && target.pathname.startsWith(base)) {
-          history.replaceState(null, '', target.pathname + target.search + target.hash);
+        try {
+          const target = new URL(page, url.origin);
+          if (target.origin === url.origin && target.pathname.startsWith(base)) {
+            history.replaceState(null, '', target.pathname + target.search + target.hash);
+          }
+        } catch {
+          // Ignore malformed deep-link parameters.
         }
       }
     </script>
