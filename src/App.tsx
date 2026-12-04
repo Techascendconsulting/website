@@ -2,6 +2,7 @@ import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react
 import Navbar from './components/Navbar';
 import { CreativeMotion } from './components/CreativeMotion';
 import Footer from './components/Footer';
+import CookieConsent from './consent/CookieConsent';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
 import LegalPage from './pages/LegalPage';
@@ -50,6 +51,7 @@ export default function App() {
   const [attribution] = useState(() => readEnquiryAttribution(window.location));
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <CookieConsent>
       <div className="min-h-screen bg-white">
         <RouteEffects />
         <CreativeMotion />
@@ -88,6 +90,7 @@ export default function App() {
         </Routes>
         <Footer />
       </div>
+      </CookieConsent>
     </BrowserRouter>
   );
 }

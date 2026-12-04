@@ -1,3 +1,4 @@
+import { CookiePreferencesButton } from '../consent/CookieConsent';
 import { legalPages } from '../content/legal';
 import { reviewsPath } from '../content/reviews';
 import { ArrowRight, ArrowUpRight, Linkedin } from 'lucide-react';
@@ -94,9 +95,10 @@ export default function Footer() {
           </div>
           <div className="site-footer__wordmark" aria-hidden="true">Tech Ascend</div>
           <div className="site-footer__legal">
-            <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
               {legalPages.map(([title, to]) => <Link className="py-2" key={to} to={to}>{title}</Link>)}
-            </nav>
+              <CookiePreferencesButton />
+            </div>
             <p>© {new Date().getFullYear()} Tech Ascend Consultancy Ltd. All rights reserved.</p>
             <p>Registered in England and Wales. Company number <a href="https://find-and-update.company-information.service.gov.uk/company/15404695">15404695</a>.</p>
             <p>Registered office: 71–75 Shelton Street, Covent Garden, London, United Kingdom, WC2H 9JQ.</p>

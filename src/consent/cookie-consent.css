@@ -1,0 +1,55 @@
+.site-footer__legal .cookie-preferences-link {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.cookie-banner,
+.cookie-dialog {
+  color: #111c33;
+  border: 1px solid #d6e1ef;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 1rem 3rem #111c3326;
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 65;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: 50dvh;
+  overflow: auto;
+  padding: 1.15rem;
+  border-top: .25rem solid #2457e6;
+}
+
+.cookie-dialog {
+  margin: auto;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1.1rem, 4vw, 1.75rem);
+}
+
+.cookie-dialog::backdrop { background: #111c3380; }
+.cookie-dialog header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.cookie-banner h2, .cookie-dialog h2 { font-size: clamp(1.2rem, 4vw, 1.5rem); font-weight: 800; line-height: 1.15; }
+.cookie-banner p, .cookie-dialog p { margin-top: .55rem; line-height: 1.55; font-size: .92rem; }
+.cookie-policy-links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.cookie-policy-links a, .cookie-text-button { color: #1943c5; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.cookie-policy-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.cookie-text-button { min-height: 44px; text-align: left; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
+.cookie-actions button { flex: 1 1 8rem; min-height: 44px; padding: .5rem .65rem; border-radius: .6rem; background: #1943c5; color: white; font-size: .88rem; font-weight: 750; }
+.cookie-actions button:hover { background: #111c33; }
+.cookie-category { padding: .85rem 0; border-bottom: 1px solid #d6e1ef; }
+.cookie-category p { margin-top: .2rem; }
+.cookie-toggle { display: flex; align-items: center; gap: 1rem; justify-content: space-between; cursor: pointer; }
+.cookie-toggle > span > span { display: block; font-size: .9rem; }
+.cookie-toggle input { flex: none; width: 1.2rem; height: 1.2rem; accent-color: #1943c5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-banner { animation: cookie-enter .24s ease-out both; }
+  @keyframes cookie-enter { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
+}
