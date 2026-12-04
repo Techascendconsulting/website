@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Blocks, Bot, Boxes, ClipboardList, GitBranch, Workflow } from 'lucide-react';
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
@@ -12,6 +13,8 @@ import ServiceVisual from '../components/ServiceVisual';
 import consultingSession from '../assets/workplace/consulting-meeting.webp';
 import processWorkshop from '../assets/workplace/process-workshop.webp';
 import './consulting-overview.css';
+import './business-transformation.css';
+const TransformationStory = lazy(() => import('../components/TransformationStory'));
 
 const consulting = { label: 'Business & Technology Consulting', to: '/services' };
 
@@ -115,6 +118,7 @@ export function ConsultingService() {
   if (!service) return <Navigate to="/services" replace />;
 
   const { name, slug, layout, related } = service;
+  const transformation = slug === 'business-transformation';
   const image = slug === 'business-analysis' ? creativeAssets.analyst
     : slug === 'digital-transformation' || slug === 'ai-and-intelligent-automation' ? creativeAssets.lead
     : creativeAssets.operations;
@@ -128,18 +132,47 @@ export function ConsultingService() {
   return (
     <main className="pt-20" data-practice={slug}>
       <Breadcrumbs current={name} parents={[consulting]} />
-      <EditorialHero title={name} layout={layout} image={image}>
-        <p className={`mt-4 max-w-3xl text-xl font-semibold sm:text-2xl ${layout === 'editorial' ? 'text-cobalt' : 'text-ice'}`}>{detail.headline}</p>
-        <p className="mt-3 max-w-2xl leading-relaxed">{detail.introduction}</p>
-        <EditorialAction to={contextualEnquiry}>Make a business enquiry</EditorialAction>
-      </EditorialHero>
+      {transformation ? (
+        <section className="bt-opening" aria-labelledby="bt-title">
+          <div className="creative-wrap">
+            <div className="bt-opening__copy">
+              <h1 id="bt-title">{name}</h1>
+              <p className="bt-opening__lead">{detail.headline}</p>
+              <p>{detail.introduction}</p>
+              <div className="bt-opening__actions">
+                <a href="#service-context">Explore the transition <ArrowDown size={18} aria-hidden="true" /></a>
+                <Link to={contextualEnquiry}>Make a business enquiry <ArrowUpRight size={18} aria-hidden="true" /></Link>
+              </div>
+            </div>
+            <figure className="bt-opening__visual">
+              <img src={service.image} alt="Colleagues discussing a business change in a meeting" width={1200} height={675} fetchPriority="high" />
+              <div className="bt-opening__signal" aria-hidden="true"><i /><i /><i /></div>
+            </figure>
+          </div>
+        </section>
+      ) : (
+        <EditorialHero title={name} layout={layout} image={image}>
+          <p className={`mt-4 max-w-3xl text-xl font-semibold sm:text-2xl ${layout === 'editorial' ? 'text-cobalt' : 'text-ice'}`}>{detail.headline}</p>
+          <p className="mt-3 max-w-2xl leading-relaxed">{detail.introduction}</p>
+          <EditorialAction to={contextualEnquiry}>Make a business enquiry</EditorialAction>
+        </EditorialHero>
+      )}
 
-      <InteriorSection title="The business context" id="service-context">
-        <div className="service-context">
-          <p className="max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>
-          <ServiceVisual key={slug} slug={slug} />
-        </div>
-      </InteriorSection>
+      {transformation ? (
+        <section className="bt-transition" id="service-context" aria-labelledby="bt-transition-title">
+          <div className="creative-wrap">
+            <header><h2 id="bt-transition-title">The business context</h2><p>{detail.context}</p></header>
+            <Suspense fallback={null}><TransformationStory approach={detail.approach} /></Suspense>
+          </div>
+        </section>
+      ) : (
+        <InteriorSection title="The business context" id="service-context">
+          <div className="service-context">
+            <p className="max-w-3xl text-lg leading-relaxed text-slate-700">{detail.context}</p>
+            <ServiceVisual key={slug} slug={slug} />
+          </div>
+        </InteriorSection>
+      )}
 
       <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>
         <div className={`mt-6 grid gap-5 ${layout === 'feature' ? 'lg:grid-cols-3' : ''}`}>
@@ -155,12 +188,12 @@ export function ConsultingService() {
         </div>
       </InteriorSection>
 
-      <InteriorSection title="Capabilities and approach" id="service-approach">
+      <InteriorSection title={transformation ? "Capabilities" : "Capabilities and approach"} id="service-approach">
         <div className={layout === 'split' ? 'grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12' : ''}>
           <ul className={`mt-6 list-disc space-y-2 pl-5 text-slate-700 marker:text-cobalt ${layout === 'split' ? '' : 'sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:space-y-0'}`}>
             {detail.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
           </ul>
-          <EngagementApproach approach={detail.approach} vertical={layout === 'split'} />
+          {!transformation && <EngagementApproach approach={detail.approach} vertical={layout === 'split'} />}
         </div>
       </InteriorSection>
 
