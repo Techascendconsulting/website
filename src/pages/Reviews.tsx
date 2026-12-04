@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
 import { LearnerThemeExplorer, TrustpilotProfileLink } from '../components/LearnerReviewSection';
 import TrustBox from '../components/TrustBox';
-import { reviewsPath } from '../content/reviews';
+import { learnerAccounts, reviewsPath } from '../content/reviews';
 import { careerTransitionPath } from '../content/careerTransition';
 
 export default function Reviews({ preview = false }: { preview?: boolean }) {
@@ -17,7 +17,7 @@ export default function Reviews({ preview = false }: { preview?: boolean }) {
           <p>{preview ? 'An isolated preview for review and approval.' : 'Discover what our learners say about their experience with Tech Ascend and BA WorkXP, from developing practical business analysis skills to gaining a deeper understanding of the workplace.'}</p>
           <div className="learner-reviews__actions">
             <TrustpilotProfileLink className="learner-reviews__button" label="View reviews and rating on Trustpilot" />
-            <a className="learner-reviews__link" href="#learner-themes">Explore the themes <ArrowDown size={18} aria-hidden="true" /></a>
+            <a className="learner-reviews__link" href={preview ? "#learner-themes" : "#student-review-summaries"}>{preview ? "Explore the themes" : "Read student experiences"} <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
         </div>
         <aside className="learner-reviews__source" aria-label="Independent review source">
@@ -29,6 +29,20 @@ export default function Reviews({ preview = false }: { preview?: boolean }) {
         </aside>
       </div>
     </section>
+    {!preview && <section className="learner-reviews__accounts" id="student-review-summaries" aria-labelledby="review-accounts-title">
+      <div className="creative-wrap">
+        <h2 id="review-accounts-title">Student experiences, in brief</h2>
+        <p>These are our summaries of individual reviews. You can find the full wording and ratings on Trustpilot.</p>
+        <ul className="learner-reviews__accounts-list">
+          {learnerAccounts.map(({ reviewer, heading, summary }) => <li key={reviewer}>
+            <h3>{heading}</h3>
+            <p>{summary}</p>
+            <p className="learner-reviews__byline">Review by {reviewer}</p>
+          </li>)}
+        </ul>
+        <TrustpilotProfileLink className="learner-reviews__button" label="Read more on Trustpilot" />
+      </div>
+    </section>}
     <section className="creative-wrap learner-reviews__block learner-reviews__split" id="learner-themes">
       <header>
         <h2>What learners highlight</h2>

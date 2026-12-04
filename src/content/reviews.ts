@@ -57,3 +57,19 @@ export const learnerThemes = [
 ] as const;
 
 export type LearnerThemeId = typeof learnerThemes[number]['id'];
+
+// Editorial summaries of individual public accounts, in our own words.
+export const learnerAccounts = [
+  { reviewer: 'Kelechi Olekanma', heading: 'Practical examples to draw on in interviews', summary: 'Kelechi valued learning and shadowing together, and felt this gave them practical experience to discuss in an interview rather than relying on remembered theory.' },
+  { reviewer: 'Alex', heading: 'Clearer expectations for the first day', summary: 'After finding earlier training too theoretical, Alex valued the workplace preparation and shadowing, along with support for interviews and CV preparation.' },
+  { reviewer: 'S. Black.', heading: 'More confidence applying for BA roles', summary: 'Initially unsure whether another course would offer enough practical depth, this learner found the taster and simulated workplace convincing. They felt better prepared to apply for roles and participate in stakeholder meetings.' },
+  { reviewer: 'AYOBAMI REBECCA IBUKUNOLU AD', heading: 'Understanding the expectations of a BA', summary: 'This reviewer highlighted the combination of theory and practical sessions, which helped them understand what is expected of a business analyst at work.' },
+  { reviewer: 'Sam', heading: 'A project that felt like work', summary: 'Sam found the classes insightful and said the hands-on project felt like working in an organisation. They recommended the training to people considering a career transition.' },
+  { reviewer: 'S Abdul', heading: 'A clearer view of the day-to-day role', summary: 'This reviewer found the hands-on exercises helped them understand what a business analyst actually does each day. They also valued the coach’s personal interest in their progress.' },
+  { reviewer: 'Rachael Essumai', heading: 'Patient teaching and mentorship', summary: 'Rachael emphasised the coach’s patience and ongoing support, describing the mentoring as an important part of the learning experience.' },
+  { reviewer: 'SEGUN LAWAL', heading: 'Seeing how analysis fits across a project', summary: 'Segun highlighted the project shadowing and guidance from experienced trainers, particularly for understanding how analysts manage challenges across a project.' },
+  { reviewer: 'Pedzisai Mavhurere', heading: 'More confidence investigating business problems', summary: 'Pedzisai valued realistic scenarios and practical applications of BA techniques. They described feeling more confident approaching problems and working towards solutions.' },
+  { reviewer: 'Belinda Ikunnah', heading: 'Taking ownership of learning', summary: 'Belinda appreciated the practical guidance and the emphasis on taking responsibility for her own development. She reported a stronger understanding of business analysis.' },
+  { reviewer: 'Nneji Durugo', heading: 'Bridging knowledge and practice', summary: 'Nneji described the training as addressing gaps new analysts can face as they move from theory to work, and felt better prepared before finishing the programme.' },
+  { reviewer: 'Faith', heading: 'Structured training and approachable support', summary: 'Faith described the training as organised and structured, and found the tutor supportive, approachable and flexible.' },
+];

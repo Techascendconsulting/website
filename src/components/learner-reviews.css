@@ -38,3 +38,13 @@
 @media (max-width: 767px) {
   .learner-reviews__split { grid-template-columns: 1fr; }
 }
+
+.learner-reviews__accounts { padding-block: clamp(2.7rem,6.5vw,6.3rem); scroll-margin-top: 5rem; }
+.learner-reviews__accounts-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1.4rem; }
+.learner-reviews__accounts-list li { padding: clamp(1rem,2.5vw,1.8rem); border-top: 2px solid #d5cab9; background: #f7f4ec; }
+.learner-reviews__accounts-list li:first-child { border-color: var(--ta-cobalt); }
+.learner-reviews__accounts-list h3 { font-size: clamp(1.35rem,2.5vw,2.15rem); }
+.learner-reviews__byline { margin-top: .8rem; color: #564531; font-weight: 750; font-size: .85rem; }
+@media (max-width: 767px) {
+  .learner-reviews__accounts-list { grid-template-columns: 1fr; }
+}
