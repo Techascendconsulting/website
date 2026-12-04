@@ -207,7 +207,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
           {programmes.filter(({ to }) => to !== '/ba-workxp').map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
         </div>
       </section>
-      <section className="pd-training pd-audience" aria-labelledby="pd-audience-title">
+      <section className="pd-training pd-audience" id={corporate ? undefined : "career-transition"} aria-labelledby="pd-audience-title">
         <h2 id="pd-audience-title">Who is our training designed for?</h2>
         <ul>
           <li>Aspiring business analysts who have completed traditional BA training but lack practical experience.</li>
@@ -215,6 +215,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
           <li>Individuals attending interviews but struggling to demonstrate their practical understanding of the role.</li>
           <li>Aspiring business analysts who want to feel better prepared for the responsibilities of their first BA job.</li>
         </ul>
+        {!corporate && <div className="pd-next"><Link to="/careers">Explore future career opportunities <ArrowUpRight size={16} aria-hidden="true" /></Link></div>}
       </section>
       <section className="pd-training pd-close" aria-labelledby="pd-close-title">
         <h2 id="pd-close-title">Prepare for more than just the interview.</h2>

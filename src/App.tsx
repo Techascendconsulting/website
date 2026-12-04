@@ -9,6 +9,7 @@ import { readEnquiryAttribution } from './content/enquiries';
 import { Consulting, ConsultingService } from './pages/Consulting';
 import { About, BaWorkXp } from './pages/CompanyPages';
 import { Industries, IndustryRedirect } from './pages/Industries';
+import { Careers, CareerRole } from './pages/Careers';
 import OptionalEditorialPage from './pages/OptionalEditorialPage';
 import { editorial } from './content/editorial';
 
@@ -58,13 +59,8 @@ export default function App() {
           {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
           <Route path="/contact-us" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ContactUs /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><BusinessEnquiryPage attribution={attribution} /></Suspense>} />
-          <Route path="/careers" element={
-            <main className="mx-auto min-h-[65vh] max-w-7xl px-6 pb-20 pt-36">
-              <h1 className="text-4xl font-bold tracking-tight text-navy sm:text-6xl">Careers at Tech Ascend</h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed">For enquiries about working at Tech Ascend Consulting, email our team with a short introduction and the kind of work you are interested in.</p>
-              <a className="mt-5 inline-block font-semibold text-cobalt underline" href="mailto:admin@techascendconsulting.com?subject=Careers%20enquiry">Email a careers enquiry</a>
-            </main>
-          } />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/careers/:roleSlug" element={<CareerRole />} />
           <Route path="/apply" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><EnquiryPage attribution={attribution} /></Suspense>} />
           <Route path="*" element={
             <main className="min-h-[65vh] max-w-7xl mx-auto px-6 pt-36 pb-20">

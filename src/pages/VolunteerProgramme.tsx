@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, GitBranch, MessagesSquare, Workflow } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { volunteerEnquiryPath, volunteerProgrammeName } from '../content/volunteerProgramme';
 import workshop from '../assets/volunteer-workshop.webp';
 import './volunteer-programme.css';
@@ -14,6 +14,10 @@ const examples = [
 const skills = ['Business analysis knowledge and practical application', 'Stakeholder engagement and communication', 'Business problem investigation', 'Analytical and critical thinking', 'Understanding of project delivery', 'Independent decision-making', 'Workplace readiness', 'Interview readiness'];
 
 export default function VolunteerProgramme() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === '#assess-your-skills') document.getElementById('assess-your-skills')?.scrollIntoView();
+  }, [hash]);
   const [active, setActive] = useState(0);
   const example = examples[active];
 

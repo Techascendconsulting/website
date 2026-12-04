@@ -6,7 +6,7 @@ export default function ProfessionalDevelopment() {
   const { hash } = useLocation();
 
   useEffect(() => {
-    if (hash === '#pd-experience') document.getElementById('pd-experience')?.scrollIntoView();
+    if (hash === '#pd-experience' || hash === '#career-transition') document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 
   return <ProfessionalDevelopmentExperience />;
