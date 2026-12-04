@@ -10,7 +10,6 @@ import HomeReviews from '../components/HomeReviews';
 import HomePathways from '../components/HomePathways';
 import { HomeAction } from '../components/HomepageEditorial';
 import { HeroMotion } from '../components/CreativeMotion';
-import { companyIntroduction } from '../content/homepage';
 
 export default function Home() {
 
@@ -20,11 +19,12 @@ export default function Home() {
         <div className="signal-hero__layout creative-wrap">
           <div className="signal-hero__copy">
             <CorporateLogo previewOnly />
-            <h1>Connecting talent, technology <em>and business growth.</em></h1>
-            <p>{companyIntroduction[1]}</p>
+            <span className="mb-3 block text-sm font-bold text-cobalt">Talent. Consulting. Technology.</span>
+            <h1>Building talent. <em>Accelerating business growth.</em></h1>
+            <p>Tech Ascend is a talent development and business technology consultancy. We develop workplace-ready professionals and help businesses access specialist expertise, improve operational efficiency and deliver technology-enabled transformation.</p>
             <div className="signal-hero__actions">
-              <HomeAction to="/services">For Businesses</HomeAction>
-              <HomeAction to="/professional-development" tone="outline">For Professionals</HomeAction>
+              <HomeAction to="/services">Work with us</HomeAction>
+              <HomeAction to="/professional-development" tone="outline">Explore our training</HomeAction>
             </div>
           </div>
           <HeroMotion />
