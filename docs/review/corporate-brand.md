@@ -4,7 +4,7 @@ The corporate palette uses midnight navy `#111C33` for headings and dark section
 
 ## Logo, homepage and motion
 
-The current homepage opens on an analyst reviewing a process map. The wider hero cycles through three business analysis scenes, with pause and reduced-motion support. The audience imagery and BA WorkXP preview reveal on scroll, and the consulting and results previews animate when selected. Review the updated motion on [desktop](recordings/home-desktop.mp4) and [mobile](recordings/home-mobile.mp4). The logo mockups, before-and-after comparisons and original walkthroughs below show the earlier corporate brand review.
+The current homepage uses the approved scroll-story design originally reviewed on Professional Development. It opens with corporate wording and the rotating three-photo composition, followed by the workshop visual and the pinned training story. The existing consulting, audience and results sections follow the studio content. Review the current motion on [desktop](recordings/home-desktop.mp4) and [mobile](recordings/home-mobile.mp4). The logo mockups, comparisons and original walkthroughs below show the earlier brand review.
 
 The four treatments retain the TA mark and company name. The preview defaults to the restrained cobalt treatment in the light header and white in the dark footer.
 
@@ -23,7 +23,7 @@ The four treatments retain the TA mark and company name. The preview defaults to
 
 | Page | Brand and motion changes | Desktop | Mobile |
 | --- | --- | --- | --- |
-| Home | Light editorial hero with an animated Scrum-board photo, cobalt headline emphasis, and a distinct BA WorkXP showcase. | [Desktop](screenshots/home-desktop.png) | [Mobile](screenshots/home-mobile.png) |
+| Home | Approved studio hero with three rotating photos, an animated workshop, the training scroll story and the existing corporate sections. | [Desktop](screenshots/home-desktop.png) | [Mobile](screenshots/home-mobile.png) |
 | Consulting | Navy headings and cobalt service navigation on light and ice-blue surfaces. | [Desktop](screenshots/consulting-desktop.png) | [Mobile](screenshots/consulting-mobile.png) |
 | Business Analysis | Cobalt workflow progression and updated consulting imagery treatment. | [Desktop](screenshots/business-analysis-desktop.png) | [Mobile](screenshots/business-analysis-mobile.png) |
 | Business Transformation | Cobalt workflow progression and updated consulting imagery treatment. | [Desktop](screenshots/business-transformation-desktop.png) | [Mobile](screenshots/business-transformation-mobile.png) |

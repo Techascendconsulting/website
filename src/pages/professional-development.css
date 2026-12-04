@@ -171,3 +171,7 @@
 
 .pd-discover .pd-meeting-preview { max-width: 58rem; }
 .pd-meeting-preview .product-window__viewport { aspect-ratio: 520 / 268; background: var(--ta-navy); }
+
+.pd-corporate-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
+.pd-opening .pd-corporate-actions .pd-action { margin-top: 0; }
+.pd-corporate-actions .pd-action--outline { background: white; color: var(--ink); border: 1px solid #a6bedf; }
