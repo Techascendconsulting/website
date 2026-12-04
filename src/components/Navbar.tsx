@@ -1,34 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { servicePath, services } from '../content/services';
+import { editorial, hasEditorialContent } from '../content/editorial';
 
 const groups = [
   {
     title: 'For Professionals',
     links: [
-      ['Overview', '/#professionals'],
-      ['BA WorkXP', '/#ba-workxp'],
-      ['Practical workplace experience', '/#ba-workxp-experience'],
+      ['Professional Development', '/professional-development'],
+      ['BA WorkXP', '/ba-workxp'],
       ['Register your interest', '/apply'],
     ],
   },
   {
     title: 'For Businesses',
     links: [
-      ['Consulting services', '/#consulting-expertise'],
-      ['Business analysis', '/#business-analysis'],
-      ['Digital transformation', '/#digital-transformation'],
-      ['Process improvement', '/#process-improvement'],
-      ['Product and project delivery', '/#product-and-project-delivery'],
+      ['Consulting services', '/services'],
+      ...services.map(({ name, slug }) => [name, servicePath(slug)]),
+      ['Industries', '/industries'],
       ['Business enquiries', '/contact'],
     ],
   },
   {
     title: 'Our Company',
     links: [
-      ['About Tech Ascend', '/#our-approach'],
-      ['Our approach', '/#results-heading'],
-      ['Our expertise', '/#consulting-expertise'],
+      ['About Tech Ascend', '/about'],
+      ...(hasEditorialContent(editorial.caseStudies) ? [['Case studies', '/case-studies']] : []),
+      ...(hasEditorialContent(editorial.reviews) ? [['Reviews', '/reviews']] : []),
+      ...(hasEditorialContent(editorial.insights) ? [['Insights', '/insights']] : []),
     ],
   },
 ];

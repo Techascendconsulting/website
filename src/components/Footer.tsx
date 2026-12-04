@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 
 const footerLinks = [
-  ['For Professionals', '/#professionals'],
-  ['BA WorkXP', '/#ba-workxp'],
-  ['For Businesses', '/#businesses'],
-  ['Our Company', '/#our-approach'],
+  ['For Professionals', '/professional-development'],
+  ['BA WorkXP', '/ba-workxp'],
+  ['For Businesses', '/services'],
+  ['Our Company', '/about'],
   ['Contact', '/contact'],
 ];
 

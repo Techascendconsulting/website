@@ -1,0 +1,44 @@
+export type EnquiryJourney = 'business' | 'professional';
+
+const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'] as const;
+type CampaignAttribution = Partial<Record<typeof campaignKeys[number], string>>;
+
+export type EnquiryAttribution = {
+  landingPath: string;
+  campaign: CampaignAttribution;
+};
+
+export type Enquiry = {
+  name: string;
+  email: string;
+  interest?: string;
+  marketingConsent: boolean;
+  privacyNoticeVersion: string;
+  attribution: EnquiryAttribution;
+} & (
+  | { journey: 'business'; organisation: string; requirement: string }
+  | { journey: 'professional' }
+);
+
+type SubmissionResult =
+  | { accepted: true }
+  | { accepted: false };
+
+type EnquiryProvider = {
+  privacyNoticeUrl: string;
+  privacyNoticeVersion: string;
+  submit: (enquiry: Enquiry) => Promise<SubmissionResult>;
+};
+
+// Each journey can be connected independently once an approved provider and notice exist.
+export const enquiryProviders: Partial<Record<EnquiryJourney, EnquiryProvider>> = {};
+
+export function readEnquiryAttribution(location: Pick<Location, 'pathname' | 'search'>): EnquiryAttribution {
+  const params = new URLSearchParams(location.search);
+  const campaign: CampaignAttribution = {};
+  for (const key of campaignKeys) {
+    const value = params.get(key)?.trim();
+    if (value) campaign[key] = value.slice(0, 150);
+  }
+  return { landingPath: location.pathname, campaign };
+}

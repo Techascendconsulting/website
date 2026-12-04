@@ -20,7 +20,7 @@ const CARDS: Card[] = [
     description: 'Build professional knowledge, practise workplace skills and plan your next career step. Whether you are starting out or building on training and experience, explore professional development through BA WorkXP.',
     image: professionalsImage,
     ctaText: 'Explore professional development',
-    ctaHref: '/#ba-workxp',
+    ctaHref: '/professional-development',
   },
   {
     id: 'businesses',
@@ -28,7 +28,7 @@ const CARDS: Card[] = [
     description: 'Understand business challenges, improve operations and deliver technology-enabled change with support in business analysis, transformation, process improvement and project delivery.',
     image: businessesImage,
     ctaText: 'Explore consulting services',
-    ctaHref: '/#consulting-expertise',
+    ctaHref: '/services',
   },
 ];
 

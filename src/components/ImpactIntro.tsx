@@ -34,7 +34,7 @@ const ImpactIntro: React.FC = () => {
               <p>Practise asking stakeholders better questions, weighing options and explaining your decisions so you can apply what you learn independently.</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link to="/#ba-workxp-experience" className="inline-flex items-center rounded-xl border border-purple-700 px-5 py-3 font-semibold text-purple-800 hover:bg-purple-50">
+              <Link to="/ba-workxp" className="inline-flex items-center rounded-xl border border-purple-700 px-5 py-3 font-semibold text-purple-800 hover:bg-purple-50">
                 Discover BA WorkXP
               </Link>
               <Link to="/apply" className="inline-flex items-center rounded-xl bg-[#CBEA00] px-5 py-3 font-semibold text-slate-950 hover:brightness-95">

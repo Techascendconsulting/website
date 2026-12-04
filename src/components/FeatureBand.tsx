@@ -1,13 +1,7 @@
 import workshopImage from '../assets/workplace/process-workshop.webp';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-
-const capabilities = [
-  { id: 'business-analysis', title: 'Business analysis', description: 'Understand the problem, involve stakeholders and turn their needs into clear requirements.' },
-  { id: 'digital-transformation', title: 'Digital transformation', description: 'Understand what needs to improve and define how technology could support better services and ways of working.' },
-  { id: 'process-improvement', title: 'Process improvement', description: 'Map how work happens today, identify delays and manual effort, and help teams assess practical improvements.' },
-  { id: 'product-and-project-delivery', title: 'Product and project delivery', description: 'Clarify scope, agree priorities and support teams with discovery, delivery coordination and business readiness.' },
-];
+import { servicePath, services } from '../content/services';
 
 export default function FeatureBand() {
   return (
@@ -19,16 +13,15 @@ export default function FeatureBand() {
             <h2 id="consulting-heading" className="text-white text-4xl md:text-5xl font-semibold tracking-tight">
               Consulting expertise
             </h2>
-            <dl className="mt-5 divide-y divide-white/15">
-              {capabilities.map(({ id, title, description }) => (
-                <div key={id} id={id} className="py-4">
-                  <dt className="font-semibold text-lime-300">{title}</dt>
-                  <dd className="mt-1 text-slate-300">{description}</dd>
-                </div>
+            <ul className="mt-5 divide-y divide-white/15">
+              {services.map(({ slug, name }) => (
+                <li key={slug} className="py-3">
+                  <Link to={servicePath(slug)} className="font-semibold text-lime-300 underline-offset-4 hover:underline">{name}</Link>
+                </li>
               ))}
-            </dl>
-            <Link to="/contact" className="mt-5 inline-flex items-center gap-2 rounded-xl border border-lime-400 px-5 py-3 font-semibold text-lime-300 hover:bg-lime-400 hover:text-slate-950">
-              Make a business enquiry <ArrowRight aria-hidden="true" className="w-4 h-4" />
+            </ul>
+            <Link to="/services" className="mt-5 inline-flex items-center gap-2 rounded-xl border border-lime-400 px-5 py-3 font-semibold text-lime-300 hover:bg-lime-400 hover:text-slate-950">
+              Explore consulting services <ArrowRight aria-hidden="true" className="w-4 h-4" />
             </Link>
           </div>
           <img

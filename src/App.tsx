@@ -1,48 +1,52 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, Link } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
-import ConsultingServices from './pages/ConsultingServices';
-import TalentDevelopment from './pages/TalentDevelopment';
-import WorkExperience from './pages/WorkExperience';
-import Resources from './pages/Resources';
-import Contact from './pages/Contact';
-import ApplyNow from './pages/ApplyNow';
-import Services from './pages/Services';
-import CaseStudies from './pages/CaseStudies';
-import Industries from './pages/Industries';
-import Careers from './pages/Careers';
-import TrainingPathway from './pages/TrainingPathway';
-import About from './pages/About';
+import { useState } from 'react';
+import EnquiryPage from './components/EnquiryPage';
+import { readEnquiryAttribution } from './content/enquiries';
+import { Consulting, ConsultingService } from './pages/Consulting';
+import { About, BaWorkXp, Industries, ProfessionalDevelopment } from './pages/CompanyPages';
+import OptionalEditorialPage from './pages/OptionalEditorialPage';
+import { editorial } from './content/editorial';
 
-function App() {
+const redirects = [
+  ['/consulting', '/services'],
+  ['/careers', '/professional-development'],
+  ['/training-pathway', '/professional-development'],
+  ['/talent-development', '/professional-development'],
+  ['/work-experience', '/ba-workxp'],
+  ['/resources', '/insights'],
+  ['/success-stories', '/reviews'],
+];
+
+function Redirect({ to }: { to: string }) {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: to, search }} replace />;
+}
+
+export default function App() {
+  const [attribution] = useState(() => readEnquiryAttribution(window.location));
   return (
-    <Router basename={import.meta.env.BASE_URL || '/website/'}>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="min-h-screen bg-white">
         <RouteEffects />
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
-
-          {/* New structure */}
-          <Route path="/services" element={<Services />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/services" element={<Consulting />} />
+          <Route path="/services/:serviceSlug" element={<ConsultingService />} />
           <Route path="/industries" element={<Industries />} />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/training-pathway" element={<TrainingPathway />} />
+          <Route path="/professional-development" element={<ProfessionalDevelopment />} />
+          <Route path="/ba-workxp" element={<BaWorkXp />} />
           <Route path="/about" element={<About />} />
-
-          {/* Legacy routes kept for compatibility */}
-          <Route path="/consulting" element={<ConsultingServices />} />
-          <Route path="/talent-development" element={<TalentDevelopment />} />
-          <Route path="/work-experience" element={<WorkExperience />} />
-          <Route path="/resources" element={<Resources />} />
-          <Route path="/success-stories" element={<Navigate to="/case-studies" replace />} />
-
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/apply" element={<ApplyNow />} />
+          <Route path="/case-studies" element={<OptionalEditorialPage title="Case studies" content={editorial.caseStudies} fallback="/about" />} />
+          <Route path="/reviews" element={<OptionalEditorialPage title="Reviews" content={editorial.reviews} fallback="/about" />} />
+          <Route path="/insights" element={<OptionalEditorialPage title="Insights" content={editorial.insights} fallback="/about" />} />
+          {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
+          <Route path="/contact" element={<EnquiryPage key="business" journey="business" attribution={attribution} />} />
+          <Route path="/apply" element={<EnquiryPage key="professional" journey="professional" attribution={attribution} />} />
           <Route path="*" element={
             <main className="min-h-[65vh] max-w-7xl mx-auto px-6 pt-36 pb-20">
               <h1 className="text-4xl font-bold text-slate-900">Page not found</h1>
@@ -52,8 +56,6 @@ function App() {
         </Routes>
         <Footer />
       </div>
-    </Router>
+    </BrowserRouter>
   );
 }
-
-export default App;

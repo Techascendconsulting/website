@@ -1,0 +1,15 @@
+import type { EditorialContent } from './services';
+
+export const programmes = [{ label: 'BA WorkXP', to: '/ba-workxp' }];
+
+type PageKey = 'consulting' | 'about' | 'industries' | 'professionalDevelopment' | 'baWorkXp' | 'caseStudies' | 'reviews' | 'insights';
+
+export const editorial: Partial<Record<PageKey, EditorialContent>> = {};
+
+export function hasEditorialContent(content?: EditorialContent) {
+  return Boolean(
+    content?.introduction?.trim()
+    || content?.sections?.some((section) => section.paragraphs?.some((item) => item.trim()) || section.items?.some((item) => item.trim()) || section.links?.some(({ label, href }) => label.trim() && href.startsWith('https://')))
+    || content?.faqs?.some(({ question, answer }) => question.trim() && answer.trim()),
+  );
+}

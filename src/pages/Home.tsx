@@ -1,6 +1,5 @@
 import heroImage from '../assets/workplace/team-meeting.webp';
 import smallHeroImage from '../assets/workplace/team-meeting-small.webp';
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import FeatureBand from '../components/FeatureBand';
@@ -49,14 +48,14 @@ const Home = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              to="/#professionals"
+              to="/professional-development"
               className="inline-flex items-center justify-center bg-[#CBEA00] text-slate-950 px-8 py-4 rounded-xl font-semibold text-lg hover:brightness-95 hover:shadow-lg transition-all duration-300"
             >
               For Professionals
               <ArrowRight className="ml-2" size={20} />
             </Link>
             <Link
-              to="/#businesses"
+              to="/services"
               className="inline-flex items-center justify-center border-2 border-lime-400 text-lime-300 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-lime-400 hover:text-slate-950 transition-all duration-300"
             >
               For Businesses
