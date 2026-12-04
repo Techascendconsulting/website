@@ -8,6 +8,16 @@ export type EnquiryAttribution = {
   campaign: CampaignAttribution;
 };
 
+export type ProfessionalAnswers = {
+  phoneCountry: string;
+  phone: string;
+  employmentStatus: string;
+  biggestChallenge: string;
+  previousTraining: string;
+  financialReadiness: string;
+  decisionReadiness: string;
+};
+
 export type Enquiry = {
   name: string;
   email: string;
@@ -17,7 +27,7 @@ export type Enquiry = {
   attribution: EnquiryAttribution;
 } & (
   | { journey: 'business'; organisation: string; requirement: string; industry?: string }
-  | { journey: 'professional' }
+  | ({ journey: 'professional' } & ProfessionalAnswers)
 );
 
 type SubmissionResult =

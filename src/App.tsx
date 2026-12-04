@@ -5,13 +5,13 @@ import Footer from './components/Footer';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
 import { lazy, Suspense, useState } from 'react';
-import EnquiryPage from './components/EnquiryPage';
 import { readEnquiryAttribution } from './content/enquiries';
 import { Consulting, ConsultingService } from './pages/Consulting';
 import { About, BaWorkXp, Industries } from './pages/CompanyPages';
 import OptionalEditorialPage from './pages/OptionalEditorialPage';
 import { editorial } from './content/editorial';
 
+const EnquiryPage = lazy(() => import('./components/EnquiryPage'));
 const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
 
 const redirects = [
@@ -49,8 +49,8 @@ export default function App() {
           <Route path="/reviews" element={<OptionalEditorialPage title="Reviews" content={editorial.reviews} fallback="/about" />} />
           <Route path="/insights" element={<OptionalEditorialPage title="Insights" content={editorial.insights} fallback="/about" />} />
           {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
-          <Route path="/contact" element={<EnquiryPage key="business" journey="business" attribution={attribution} />} />
-          <Route path="/apply" element={<EnquiryPage key="professional" journey="professional" attribution={attribution} />} />
+          <Route path="/contact" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><EnquiryPage key="business" journey="business" attribution={attribution} /></Suspense>} />
+          <Route path="/apply" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><EnquiryPage key="professional" journey="professional" attribution={attribution} /></Suspense>} />
           <Route path="*" element={
             <main className="min-h-[65vh] max-w-7xl mx-auto px-6 pt-36 pb-20">
               <h1 className="text-4xl font-bold text-slate-900">Page not found</h1>
