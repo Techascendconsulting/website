@@ -1,10 +1,51 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
 import { LearnerThemeExplorer, TrustpilotProfileLink } from '../components/LearnerReviewSection';
 import TrustBox from '../components/TrustBox';
 import { learnerAccounts, reviewsPath } from '../content/reviews';
 import { careerTransitionPath } from '../content/careerTransition';
+
+function StudentReviewList() {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const list = viewport.current;
+    if (!list || !playing) return;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden || list.matches(':hover, :focus-within')) return;
+      if (list.scrollTop >= list.scrollHeight - list.clientHeight - 1) {
+        list.scrollTop = 0;
+      } else {
+        list.scrollTop += 1;
+      }
+    }, 40);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+
+  return <>
+    <div className="learner-reviews__feed-controls">
+      <button type="button" onClick={() => setPlaying(!playing)} aria-controls="student-review-feed">
+        {playing ? 'Pause scrolling' : 'Play scrolling'}
+      </button>
+    </div>
+    <div className="learner-reviews__feed" id="student-review-feed" ref={viewport} tabIndex={0} role="region" aria-label="Scroll through student reviews">
+      <ul className="learner-reviews__accounts-list">
+        {learnerAccounts.map(({ reviewer, rating, heading, summary }) => <li key={reviewer}>
+          <div className="learner-reviews__rating" role="img" aria-label={`${rating} out of 5 stars`}>
+            {Array.from({ length: 5 }, (_, index) => <Star key={index} size={17} fill={index < rating ? 'currentColor' : 'none'} aria-hidden="true" />)}
+          </div>
+          <h3>{heading}</h3>
+          <p>{summary}</p>
+          <p className="learner-reviews__byline">Review by {reviewer}</p>
+        </li>)}
+      </ul>
+    </div>
+  </>;
+}
 
 export default function Reviews({ preview = false }: { preview?: boolean }) {
   return <main className="learner-reviews pt-20">
@@ -33,13 +74,7 @@ export default function Reviews({ preview = false }: { preview?: boolean }) {
       <div className="creative-wrap">
         <h2 id="review-accounts-title">Student experiences, in brief</h2>
         <p>These are our summaries of individual reviews. You can find the full wording and ratings on Trustpilot.</p>
-        <ul className="learner-reviews__accounts-list">
-          {learnerAccounts.map(({ reviewer, heading, summary }) => <li key={reviewer}>
-            <h3>{heading}</h3>
-            <p>{summary}</p>
-            <p className="learner-reviews__byline">Review by {reviewer}</p>
-          </li>)}
-        </ul>
+        <StudentReviewList />
         <TrustpilotProfileLink className="learner-reviews__button" label="Read more on Trustpilot" />
       </div>
     </section>}

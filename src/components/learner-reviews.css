@@ -40,11 +40,15 @@
 }
 
 .learner-reviews__accounts { padding-block: clamp(2.7rem,6.5vw,6.3rem); scroll-margin-top: 5rem; }
-.learner-reviews__accounts-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1.4rem; }
-.learner-reviews__accounts-list li { padding: clamp(1rem,2.5vw,1.8rem); border-top: 2px solid #d5cab9; background: #f7f4ec; }
-.learner-reviews__accounts-list li:first-child { border-color: var(--ta-cobalt); }
+.learner-reviews__feed-controls { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+.learner-reviews__feed-controls button { padding: .55rem .85rem; border: 1px solid #536573; border-radius: .45rem; background: white; font-weight: 700; }
+.learner-reviews__feed { max-height: clamp(23rem, 57vh, 35rem); overflow-y: auto; margin-block: .6rem 1.4rem; border: 1px solid #bcc9c4; border-radius: .75rem; background: white; }
+.learner-reviews__feed:focus-visible, .learner-reviews__feed-controls button:focus-visible { outline: 2px solid var(--ta-cobalt); outline-offset: 3px; }
+.learner-reviews__accounts-list { margin: 0; padding: 0; list-style: none; }
+.learner-reviews__accounts-list li { padding: clamp(1rem,2.5vw,1.8rem); border-bottom: 1px solid #d4ded9; }
+.learner-reviews__accounts-list li:last-child { border-bottom: 0; }
+.learner-reviews__rating { display: flex; gap: .23rem; margin-bottom: .6rem; color: #08724c; }
 .learner-reviews__accounts-list h3 { font-size: clamp(1.35rem,2.5vw,2.15rem); }
 .learner-reviews__byline { margin-top: .8rem; color: #564531; font-weight: 750; font-size: .85rem; }
 @media (max-width: 767px) {
-  .learner-reviews__accounts-list { grid-template-columns: 1fr; }
 }
