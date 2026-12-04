@@ -7,6 +7,8 @@ Both concepts open with “We train business analysts for the workplace.” The 
 | Scroll story | [Desktop](screenshots/professional-development-studio-desktop.png) | [Mobile](screenshots/professional-development-studio-mobile.png) | [Desktop](recordings/professional-development-studio-desktop.mp4) | [Mobile](recordings/professional-development-studio-mobile.mp4) |
 | Interactive briefing | [Desktop](screenshots/professional-development-briefing-desktop.png) | [Mobile](screenshots/professional-development-briefing-mobile.png) | [Desktop](recordings/professional-development-briefing-desktop.mp4) | [Mobile](recordings/professional-development-briefing-mobile.mp4) |
 
+The training introduction places the workshop image to the left of the approved copy on desktop and above it on mobile. Scrolling opens the image crop and brings two business analysis callouts together. Reduced-motion mode shows the complete workshop image and static callouts.
+
 ## Scroll story
 
 Oversized typography opens a light, layered editorial composition. The page moves into a navy section where a pinned diagram changes as the reader moves from training and workplace expectations to practical capability and confidence. Scroll moves the orbit and the progress line in both directions, while the diagram pivots to show the current chapter. All chapters remain readable as ordinary page content.

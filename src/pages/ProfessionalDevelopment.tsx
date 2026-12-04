@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, ArrowUpRight, BookOpen, Compass, MessagesSquare, Pause, Play, Target } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, BookOpen, Compass, MessagesSquare, Pause, Play, Target, Workflow } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import CreativeProduct from '../components/CreativeProduct';
 import { analysisScenes } from '../content/creativeAssets';
@@ -32,6 +32,43 @@ const examples = [
     ],
   },
 ];
+
+function TrainingIntroduction() {
+  const section = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start 95%', 'center 45%'] });
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.13, 1]);
+  const imageInset = useTransform(scrollYProgress, [0, 1], ['inset(8% 12% 8% 12% round 2rem)', 'inset(0% 0% 0% 0% round 1rem)']);
+  const connection = useTransform(scrollYProgress, [0.28, 0.85], [0, 1]);
+  const firstNote = useTransform(scrollYProgress, [0.22, 0.7], [34, 0]);
+  const secondNote = useTransform(scrollYProgress, [0.38, 0.95], [-34, 0]);
+
+  return (
+    <section className="pd-training pd-training--visual" id="pd-experience" aria-labelledby="pd-training-title" ref={section}>
+      <figure className="pd-training-figure">
+        <motion.div className="pd-training-photo" style={reduced ? undefined : { clipPath: imageInset }}>
+          <motion.img src={analysisScenes[1].src} alt={analysisScenes[1].alt} width={1200} height={675}
+            loading="lazy" style={reduced ? undefined : { scale: imageScale }} />
+        </motion.div>
+        <div className="pd-training-overlay" aria-hidden="true">
+          <motion.span className="pd-training-note pd-training-note--first" style={reduced ? undefined : { x: firstNote }}>
+            <Workflow size={18} /> Map the process
+          </motion.span>
+          <motion.i style={reduced ? undefined : { scaleX: connection }} />
+          <motion.span className="pd-training-note pd-training-note--second" style={reduced ? undefined : { x: secondNote }}>
+            <MessagesSquare size={18} /> Understand the business need
+          </motion.span>
+        </div>
+      </figure>
+      <div>
+        <h2 id="pd-training-title">Going beyond traditional business analysis training</h2>
+        <p>Knowing how to create a process map, document requirements or write user stories does not necessarily mean you know how to perform the role of a business analyst.</p>
+        <p>Our training goes beyond teaching individual techniques and concepts. We help you understand how to apply your knowledge throughout a business change project, work with stakeholders, investigate business problems and independently carry out business analysis activities.</p>
+        <h3>From knowledge to practical capability</h3>
+      </div>
+    </section>
+  );
+}
 
 function StudioStory() {
   const story = useRef<HTMLDivElement>(null);
@@ -142,12 +179,7 @@ export default function ProfessionalDevelopment() {
         </div>
         <div className="pd-floating-note" aria-hidden="true"><MessagesSquare size={19} /><span>{briefing ? '“Can we agree what problem we’re solving?”' : '“What would you recommend, and why?”'}</span></div>
       </section>
-      <section className="pd-training" id="pd-experience" aria-labelledby="pd-training-title">
-        <h2 id="pd-training-title">Going beyond traditional business analysis training</h2>
-        <p>Knowing how to create a process map, document requirements or write user stories does not necessarily mean you know how to perform the role of a business analyst.</p>
-        <p>Our training goes beyond teaching individual techniques and concepts. We help you understand how to apply your knowledge throughout a business change project, work with stakeholders, investigate business problems and independently carry out business analysis activities.</p>
-        <h3>From knowledge to practical capability</h3>
-      </section>
+      <TrainingIntroduction />
       {briefing ? <BriefingStory /> : <StudioStory />}
       <section className="pd-discover" aria-labelledby="pd-discover-title">
         <h2 id="pd-discover-title">Introducing BA WorkXP</h2>
