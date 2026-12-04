@@ -168,11 +168,11 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
           {corporate ? (
             <>
               <p className="pd-kicker">Talent. Consulting. Technology.</p>
-              <h1 id="pd-title">Building talent. <em>Accelerating business growth.</em></h1>
-              <p className="pd-intro">Tech Ascend is a talent development and business technology consultancy. We develop workplace-ready professionals and help businesses access specialist expertise, improve operational efficiency and deliver technology-enabled transformation.</p>
+              <h1 id="pd-title">Building tech talent. <em>Accelerating business growth.</em></h1>
+              <p className="pd-intro">Tech Ascend Consulting is a talent development and business technology consultancy. We develop workplace-ready professionals through practical project experience. Our proposed volunteer programme would give aspiring business analysts the opportunity to contribute to projects for organisations. We help businesses access specialist expertise, improve operational efficiency and deliver technology-enabled transformation.</p>
               <div className="pd-corporate-actions">
                 <Link className="pd-action" to="/services">Work with us</Link>
-                <Link className="pd-action pd-action--outline" to="/professional-development">Explore our professional devropment</Link>
+                <Link className="pd-action pd-action--outline" to="/professional-development">Explore our professional development</Link>
               </div>
             </>
           ) : (
