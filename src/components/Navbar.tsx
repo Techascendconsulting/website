@@ -1,5 +1,5 @@
 import CorporateLogo from './CorporateLogo';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { scopeByService } from '../content/serviceScope';
@@ -70,6 +70,33 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const trigger = nav?.querySelector<HTMLButtonElement>('[data-dropdown][aria-expanded="true"]');
+    const panelId = trigger?.getAttribute('aria-controls');
+    const panel = panelId && document.getElementById(panelId);
+    if (!trigger || !panel) return;
+
+    function alignDropdown() {
+      if (!trigger || !panel || !panel.offsetParent) return;
+      const container = panel.offsetParent.getBoundingClientRect();
+      const anchor = trigger.getBoundingClientRect();
+      const inset = 24;
+      const max = container.width - panel.offsetWidth - inset;
+      panel.style.setProperty('--menu-left', `${Math.max(inset, Math.min(anchor.left - container.left, max))}px`);
+    }
+
+    alignDropdown();
+    window.addEventListener('resize', alignDropdown);
+    const observer = new ResizeObserver(alignDropdown);
+    observer.observe(trigger);
+    observer.observe(panel);
+    return () => {
+      window.removeEventListener('resize', alignDropdown);
+      observer.disconnect();
+    };
+  }, [activeDropdown]);
+
   useEffect(() => {
     closeMenu();
   }, [location.pathname, location.hash]);
@@ -104,7 +131,7 @@ export default function Navbar() {
               >
                 {title} <ChevronDown aria-hidden="true" className="w-4 h-4" />
               </button>
-              <div id={`nav-group-${index}`} hidden={activeDropdown !== title} data-menu={index === 1 ? 'business' : 'other'} className="creative-menu lg:absolute lg:right-6 lg:top-full lg:w-[31rem] rounded-xl lg:rounded-t-none bg-white lg:border lg:border-blue-edge lg:shadow-2xl">
+              <div id={`nav-group-${index}`} hidden={activeDropdown !== title} data-menu={index === 1 ? 'business' : 'other'} className="creative-menu lg:absolute lg:left-[var(--menu-left,1.5rem)] lg:top-full lg:w-[31rem] lg:max-h-[calc(100dvh-5rem)] lg:overflow-y-auto rounded-xl lg:rounded-t-none bg-white lg:border lg:border-blue-edge lg:shadow-2xl">
                 <ul className="grid lg:grid-cols-2 gap-1 p-3 lg:p-5">
                   {links.map(([label, href]) => (
                     <li key={label}>

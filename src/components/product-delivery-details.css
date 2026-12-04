@@ -1,0 +1,58 @@
+.delivery-detail { color: var(--ta-navy); }
+.delivery-detail section { padding-block: clamp(3.5rem, 7vw, 7.5rem); scroll-margin-top: 5rem; }
+.delivery-detail h2 { max-width: 19ch; margin-bottom: .65em; font: 700 clamp(2.35rem, 5.5vw, 5.75rem)/.99 var(--ta-display); letter-spacing: -.065em; text-wrap: balance; }
+.delivery-detail h3 { font: 700 clamp(1.45rem, 2.5vw, 2.45rem)/1.07 var(--ta-display); letter-spacing: -.045em; }
+.delivery-detail p { line-height: 1.65; }
+.delivery-board { background: var(--ta-navy); color: white; }
+.delivery-board__layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; gap: 1rem; }
+.delivery-board__console { padding: clamp(.8rem, 2.5vw, 2rem); background: #192a49; border: 1px solid #6d8bc1; border-radius: 1rem; }
+.delivery-board [role="tablist"] { gap: .4rem; border: 0; }
+.delivery-board [role="tab"] { display: block; flex: 1 1 8rem; border: 1px solid #6d8bc1; border-radius: .6rem; color: white; }
+.delivery-board [role="tab"] > span { display: none; }
+.delivery-board [role="tab"][aria-selected="true"], .delivery-board [role="tab"]:hover { color: var(--ta-navy); background: var(--ta-ice); }
+.delivery-board__decision > svg { color: var(--ta-ice); margin-bottom: 1rem; }
+.delivery-board__decision > p { margin-top: .65rem; }
+.delivery-board__decision > div { border-left: 3px solid #8caaff; margin-top: 1rem; padding: .45rem .85rem; }
+.delivery-board__decision h4 { color: var(--ta-ice); font-weight: 800; }
+.delivery-board__photo { overflow: hidden; margin: 0; min-height: 22rem; border-radius: 1rem 3.5rem 1rem 1rem; position: relative; background: #20365a; }
+.delivery-board__photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+.delivery-approach { background: var(--ta-neutral); }
+.delivery-approach__layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 7vw, 7rem); }
+.delivery-approach ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.delivery-approach ul li { border: 1px solid #9bb3d7; border-radius: 1rem; padding: .45rem .75rem; font-size: .9rem; }
+.delivery-approach ol { border-left: 2px solid #8ba9ed; margin-left: 1rem; }
+.delivery-approach ol li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; margin: .75rem 0 2rem -1.15rem; align-items: start; }
+.delivery-approach ol svg { width: 2.15rem; height: 2.15rem; padding: .44rem; color: white; background: var(--ta-cobalt); border-radius: 50%; }
+.delivery-approach ol p { margin-top: .5rem; }
+.delivery-value__headings, .delivery-value li { display: grid; grid-template-columns: 1fr auto 1.1fr; align-items: center; gap: 1.25rem; }
+.delivery-value__headings { font-weight: 800; color: #2149bb; margin-bottom: 1rem; }
+.delivery-value__headings span:nth-child(2) { width: 1.25rem; }
+.delivery-value li { padding: 1.1rem; border-top: 1px solid #b5c9e9; background: #f2f6fd; }
+.delivery-value li strong { font-size: 1.06rem; }
+.delivery-value li svg { width: 1.25rem; color: #2149bb; }
+.delivery-examples { background: #e9f2ff; }
+.delivery-examples__spread { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 1.5rem; background: #b5c9e9; }
+.delivery-examples article { padding: clamp(1.25rem, 3vw, 3rem); background: white; }
+.delivery-examples__label { font-weight: 800; color: #2149bb; margin-bottom: .6rem; }
+.delivery-examples ol { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1rem; }
+.delivery-examples li { background: #e9f2ff; padding: .45rem .65rem; font-size: .82rem; font-weight: 700; }
+.delivery-examples a { display: inline-flex; align-items: center; gap: .5rem; color: #2149bb; font-weight: 800; margin-top: 1rem; text-decoration: underline; text-underline-offset: .2em; }
+.delivery-detail :focus-visible { outline: 3px solid #2457e6; outline-offset: 3px; }
+.delivery-board :focus-visible { outline-color: #bed3ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .delivery-board__decision { animation: delivery-decision .32s ease-out both; }
+  @keyframes delivery-decision { from { opacity: 0; transform: translateX(.7rem); } }
+  @supports (animation-timeline: view()) {
+    .delivery-board__photo img { animation: delivery-photo linear both; animation-timeline: view(); }
+    .delivery-approach ol svg { animation: delivery-marker linear both; animation-timeline: view(); animation-range: entry 0% cover 37%; }
+    @keyframes delivery-photo { from { transform: scale(1.19) translateY(4%); } to { transform: scale(1.04); } }
+    @keyframes delivery-marker { from { box-shadow: 0 0 0 0 #2457e600; } to { box-shadow: 0 0 0 .3rem #2457e628; } }
+  }
+}
+@media (max-width: 767px) {
+  .delivery-board__layout, .delivery-approach__layout, .delivery-examples__spread { grid-template-columns: 1fr; }
+  .delivery-board__photo { min-height: 16rem; }
+  .delivery-value__headings { display: none; }
+  .delivery-value li { grid-template-columns: 1fr; gap: .4rem; }
+  .delivery-value li svg { transform: rotate(90deg); }
+}
