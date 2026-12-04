@@ -23,3 +23,11 @@
 ## Reusable components
 
 `HomepageEditorial` supplies the photographic hero, section heading, text blocks, disclosures and action styles. The audience panel uses alternating layouts. `EditorialTabs` pairs numbered topic navigation with structured panels. The tab component supports both orientations. The homepage also has dedicated outcome, product, service navigation, evidence and conversion components. The earlier related-content and enquiry components remain available. The product showcase uses a reusable comparison block to distinguish observation from independent practice.
+
+## Consultancy-first refinement
+
+The previous homepage established the two audiences but the consulting index began about 3,900 CSS pixels down at 1440 px and 5,700 down at 390 px. The 30-second scan now goes from the photographic hero to three direct capability links and immediately to six service cards. The lead image card promotes AI and Intelligent Automation. Every card is a direct link with a visible description and a keyboard focus indicator.
+
+The business outcomes section groups the six existing benefits in three pairs. The two audience pathways now lead with paragraphs that explain what Tech Ascend actually provides. Their previous opening paragraphs and other approved explanations remain in the disclosures. The company approach leads with the approved explanation of how workforce capability meets business demand. BA WorkXP includes a comparison of shadowing and independent work, plus links and genuine previews of its public pages. The previews do not depict authenticated learner screens. The results tabs and both final conversion routes remain in place.
+
+This pass revisited FDM’s separation of careers and client offers, AND Digital’s prominent capability discovery, and Capgemini and Accenture’s direct service and discipline links. The homepage uses those navigation principles with Tech Ascend’s existing assets and wording. [FDM Group](https://www.fdmgroup.com/) · [AND Digital](https://www.and.digital/) · [Capgemini UK](https://www.capgemini.com/gb-en/) · [Accenture](https://www.accenture.com/en)

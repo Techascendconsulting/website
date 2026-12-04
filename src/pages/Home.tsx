@@ -8,6 +8,7 @@ import PartnersBand from '../components/PartnersBand';
 import FinalCtaStrip from '../components/FinalCtaStrip';
 import BusinessOutcomes from '../components/BusinessOutcomes';
 import HomeReviews from '../components/HomeReviews';
+import HomePathways from '../components/HomePathways';
 import { HomeAction, PhotoHero } from '../components/HomepageEditorial';
 import { companyIntroduction } from '../content/homepage';
 
@@ -22,11 +23,12 @@ export default function Home() {
           <HomeAction to="/services" tone="inverse">For Businesses</HomeAction>
         </div>
       </PhotoHero>
-      <PartnersBand />
+      <HomePathways />
+      <FeatureBand />
       <BusinessOutcomes />
+      <PartnersBand />
       <ImpactIntro />
       <ResultsBand />
-      <FeatureBand />
       <TrustBand />
       <HomeReviews />
       <FinalCtaStrip />
