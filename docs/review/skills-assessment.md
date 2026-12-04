@@ -12,7 +12,7 @@ The dedicated BA assessment page explains the difference between knowing a techn
 
 Other disciplines can be added through separate definitions. Business analysis is the only public discipline.
 
-The shared navigation and footer link to the assessment on interior pages. The homepage versions of those shared elements have been kept as approved. The preview routes are excluded from the sitemap and carry noindex.
+The For Professionals dropdown links to the assessment across the site. The footer includes the link on interior pages. The preview routes are excluded from the sitemap and carry noindex.
 
 ## Review media
 
