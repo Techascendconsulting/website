@@ -1,3 +1,4 @@
+import type { BusinessCategory } from './businessEnquiries';
 import type { VolunteerProject } from './volunteerProgramme';
 
 export type EnquiryJourney = 'business' | 'professional';
@@ -28,7 +29,7 @@ export type Enquiry = {
   privacyNoticeVersion: string;
   attribution: EnquiryAttribution;
 } & (
-  | { journey: 'business'; organisation: string; requirement: string; industry?: string; volunteerProject?: VolunteerProject }
+  | { journey: 'business'; organisation: string; requirement: string; industry?: string; volunteerProject?: VolunteerProject; categories: BusinessCategory[]; companySize: string; phone?: string; businessAnswers: Record<string, string> }
   | ({ journey: 'professional' } & ProfessionalAnswers)
 );
 

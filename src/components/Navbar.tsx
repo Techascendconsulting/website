@@ -32,6 +32,7 @@ const groups = [
     title: 'Our Company',
     links: [
       ['About Tech Ascend', '/about'],
+      ['Careers', '/careers'],
       ...(hasEditorialContent(editorial.caseStudies) ? [['Case studies', '/case-studies']] : []),
       ...(hasEditorialContent(editorial.reviews) ? [['Reviews', '/reviews']] : []),
       ...(hasEditorialContent(editorial.insights) ? [['Insights', '/insights']] : []),

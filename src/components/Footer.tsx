@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Linkedin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { services, servicePath } from '../content/services';
 import CorporateLogo from './CorporateLogo';
 import './site-footer.css';
@@ -30,7 +30,8 @@ const footerGroups = [
     links: [
       ['About Tech Ascend', '/about'],
       ['Contact Us', '/contact'],
-      ['Work With Us', '/services'],
+      ['Work With Us', '/contact'],
+      ['Careers', '/careers'],
     ],
   },
 ];
@@ -44,7 +45,7 @@ function PreFooter() {
           <p>Whether you are looking to develop your professional capabilities or bring specialist expertise into your business, Tech Ascend can help.</p>
         </div>
         <div className="pre-footer__actions">
-          <Link to="/services">Work with us <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link to="/contact">Work with us <ArrowUpRight size={18} aria-hidden="true" /></Link>
           <Link to="/professional-development">Explore our training <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
         <div className="pre-footer__pattern" aria-hidden="true"><i /><i /><i /></div>
@@ -54,9 +55,10 @@ function PreFooter() {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation();
   return (
     <div className="site-closing">
-      <PreFooter />
+      {pathname.replace(/\/$/, '') !== '/contact' && <PreFooter />}
       <footer className="site-footer">
         <div className="creative-wrap site-footer__layout">
           <div className="site-footer__main">

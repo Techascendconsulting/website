@@ -14,12 +14,12 @@ import { editorial } from './content/editorial';
 import { volunteerProgrammePath } from './content/volunteerProgramme';
 
 const VolunteerProgramme = lazy(() => import('./pages/VolunteerProgramme'));
+const BusinessEnquiryPage = lazy(() => import('./components/BusinessEnquiryPage'));
 const EnquiryPage = lazy(() => import('./components/EnquiryPage'));
 const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
 
 const redirects = [
   ['/consulting', '/services'],
-  ['/careers', '/professional-development'],
   ['/training-pathway', '/professional-development'],
   ['/talent-development', '/professional-development'],
   ['/work-experience', '/ba-workxp'],
@@ -53,8 +53,15 @@ export default function App() {
           <Route path="/reviews" element={<OptionalEditorialPage title="Reviews" content={editorial.reviews} fallback="/about" />} />
           <Route path="/insights" element={<OptionalEditorialPage title="Insights" content={editorial.insights} fallback="/about" />} />
           {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
-          <Route path="/contact" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><EnquiryPage key="business" journey="business" attribution={attribution} /></Suspense>} />
-          <Route path="/apply" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><EnquiryPage key="professional" journey="professional" attribution={attribution} /></Suspense>} />
+          <Route path="/contact" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><BusinessEnquiryPage attribution={attribution} /></Suspense>} />
+          <Route path="/careers" element={
+            <main className="mx-auto min-h-[65vh] max-w-7xl px-6 pb-20 pt-36">
+              <h1 className="text-4xl font-bold tracking-tight text-navy sm:text-6xl">Careers at Tech Ascend</h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed">For enquiries about working at Tech Ascend Consulting, email our team with a short introduction and the kind of work you are interested in.</p>
+              <a className="mt-5 inline-block font-semibold text-cobalt underline" href="mailto:admin@techascendconsulting.com?subject=Careers%20enquiry">Email a careers enquiry</a>
+            </main>
+          } />
+          <Route path="/apply" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><EnquiryPage attribution={attribution} /></Suspense>} />
           <Route path="*" element={
             <main className="min-h-[65vh] max-w-7xl mx-auto px-6 pt-36 pb-20">
               <h1 className="text-4xl font-bold text-slate-900">Page not found</h1>

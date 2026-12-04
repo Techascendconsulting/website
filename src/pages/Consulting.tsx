@@ -56,7 +56,7 @@ export function Consulting() {
               <p>{content?.introduction ?? 'The starting point may be a service that is slowing down, a platform that no longer fits or a team that needs specialist capability. We help clarify the decision, shape the work and support delivery.'}</p>
               <div className="consulting-overview__actions">
                 <a href="#service-directory">Explore consulting services <ArrowDown aria-hidden="true" size={17} /></a>
-                <Link to="/contact">Discuss your business requirements <ArrowUpRight aria-hidden="true" size={17} /></Link>
+                <Link to="/contact?category=consulting">Discuss your business requirements <ArrowUpRight aria-hidden="true" size={17} /></Link>
               </div>
             </div>
           </div>
@@ -95,7 +95,7 @@ export function Consulting() {
         </div>
       </section>
       <EditorialBody content={content} />
-      <InteriorEndcap title="What would you like to change?" to="/contact" label="Make a business enquiry" />
+      <InteriorEndcap title="What would you like to change?" to="/contact?category=consulting" label="Make a business enquiry" />
     </main>
   );
 }
