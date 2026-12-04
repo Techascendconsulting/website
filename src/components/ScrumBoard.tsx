@@ -4,15 +4,15 @@ import { creativeAssets } from '../content/creativeAssets';
 
 const stages = ['To do', 'In progress', 'In review', 'Done'];
 
-export default function ScrumBoard() {
+export default function ScrumBoard({ showPhoto = true }: { showPhoto?: boolean }) {
   const [stage, setStage] = useState(0);
   const done = stage === stages.length - 1;
 
   return (
     <figure className="scrum-visual">
-      <div className="scrum-visual__photo">
+      {showPhoto && <div className="scrum-visual__photo">
         <img src={creativeAssets.scrum} alt="Development team discussing work at a physical Scrum board" width={1440} height={960} loading="lazy" />
-      </div>
+      </div>}
       <div className="scrum-visual__board">
         <div className="scrum-visual__heading">
           <p><GitPullRequest size={18} aria-hidden="true" /> Sprint board</p>

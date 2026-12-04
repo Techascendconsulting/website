@@ -16,6 +16,8 @@ import './consulting-overview.css';
 import './business-transformation.css';
 import DigitalTransformationOpening from '../components/DigitalTransformationOpening';
 import DigitalTransformationDetails from '../components/DigitalTransformationDetails';
+import ServiceStoryOpening from '../components/ServiceStoryOpening';
+import { hasServiceStory } from '../content/serviceStories';
 const TransformationStory = lazy(() => import('../components/TransformationStory'));
 
 const consulting = { label: 'Business & Technology Consulting', to: '/services' };
@@ -122,6 +124,7 @@ export function ConsultingService() {
   const { name, slug, layout, related } = service;
   const transformation = slug === 'business-transformation';
   const digital = slug === 'digital-transformation';
+  const story = hasServiceStory(slug);
   const image = slug === 'business-analysis' ? creativeAssets.analyst
     : slug === 'digital-transformation' || slug === 'ai-and-intelligent-automation' ? creativeAssets.lead
     : creativeAssets.operations;
@@ -133,10 +136,12 @@ export function ConsultingService() {
   }));
 
   return (
-    <main className="pt-20" data-practice={slug}>
+    <main className={story ? 'pt-20 service-story-page' : 'pt-20'} data-practice={slug}>
       <Breadcrumbs current={name} parents={[consulting]} />
       {digital ? (
         <DigitalTransformationOpening title={name} detail={detail} enquiry={contextualEnquiry} />
+      ) : story ? (
+        <ServiceStoryOpening key={slug} slug={slug} name={name} detail={detail} enquiry={contextualEnquiry} />
       ) : (
         <>
           {transformation ? (
