@@ -168,3 +168,6 @@
   .pd-training-figure { width: min(100%, 34rem); margin-inline: auto; }
   .pd-training-photo { aspect-ratio: 6 / 5; }
 }
+
+.pd-discover .pd-meeting-preview { max-width: 58rem; }
+.pd-meeting-preview .product-window__viewport { aspect-ratio: 520 / 268; background: var(--ta-navy); }

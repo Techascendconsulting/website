@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowDown, ArrowUpRight, BookOpen, Compass, MessagesSquare, Pause, Play, Target, Workflow } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
-import CreativeProduct from '../components/CreativeProduct';
+import benAndSarah from '../assets/ba-workxp/ben-sarah-meeting.jpg';
+import benAndGroup from '../assets/ba-workxp/ben-group-meeting.jpg';
 import { analysisScenes } from '../content/creativeAssets';
 import { programmes } from '../content/editorial';
 import './professional-development.css';
@@ -32,6 +33,30 @@ const examples = [
     ],
   },
 ];
+
+const meetingPreviews = [
+  { title: 'Ben and Sarah', image: benAndSarah, alt: 'Ben and Sarah’s participant tiles in a BA WorkXP meeting', width: 520, height: 268 },
+  { title: 'Group meeting', image: benAndGroup, alt: 'Ben and other participants in a BA WorkXP group meeting', width: 620, height: 266 },
+];
+
+function MeetingPreviews() {
+  const [selected, setSelected] = useState(0);
+  const meeting = meetingPreviews[selected];
+
+  return (
+    <figure className="product-brand product-window pd-meeting-preview">
+      <figcaption className="product-window__bar"><span aria-hidden="true">● ● ●</span><span>Inside BA WorkXP · Meeting previews</span></figcaption>
+      <div className="product-window__viewport" aria-live="polite">
+        <img key={meeting.image} src={meeting.image} alt={meeting.alt} width={meeting.width} height={meeting.height} loading="lazy" />
+      </div>
+      <div className="product-window__controls" role="group" aria-label="Choose a BA WorkXP meeting preview">
+        {meetingPreviews.map(({ title }, index) => (
+          <button key={title} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{title}</button>
+        ))}
+      </div>
+    </figure>
+  );
+}
 
 function TrainingIntroduction() {
   const section = useRef<HTMLElement>(null);
@@ -186,7 +211,7 @@ export default function ProfessionalDevelopment() {
         <p>BA WorkXP is Tech Ascend’s flagship business analysis training and workplace experience platform, designed to bridge the gap between traditional training and professional practice.</p>
         <p>Rather than simply completing assigned tasks or participating in group projects, you shadow an experienced business analyst and independently carry out your own business analysis activities within a realistic organisational project.</p>
         <p>With structured training, practical exposure and expert guidance, you develop an understanding of what business analysts do, why they do it and how to perform the role yourself.</p>
-        <CreativeProduct />
+        <MeetingPreviews />
         <div className="pd-next">
           <Link className="pd-action" to="/ba-workxp">Discover BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
           {programmes.filter(({ to }) => to !== '/ba-workxp').map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}

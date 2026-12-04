@@ -17,12 +17,12 @@ Oversized typography opens a light, layered editorial composition. The page move
 
 A dark, layered opening leads to an illustrative workplace situation. Visitors choose between conflicting priorities and an unclear brief, then select a response to see how it could affect the analysis. The console exchanges the brief, choices and feedback, followed by a readable overview of the same capabilities.
 
-Both concepts close with the existing public BA WorkXP previews and links to learn more or register interest. The exercise uses generic workplace situations. It contains no internal projects or programme methods.
+Both concepts close with two BA WorkXP meeting previews and links to learn more or register interest. The meeting views were verified in the source for the live BA WorkXP release (commit `1127e657`). The displayed images use archived app captures cropped to the participant tiles. The exercise uses generic workplace situations. It contains no internal projects or programme methods.
 
 ## Visual reference and checks
 
 - Framer was opened and scrolled in Chrome. Its contrast between large typography and staged interface demonstrations informed the use of scale and layered visual explanation. [Framer](https://www.framer.com/)
 - Manychat’s own site presented a browser challenge. The public visual archive provided the homepage composition and scroll-effects reference. [Manychat visual archive](https://www.details.so/inspo/site/manychat-com)
 - The production build, lint and app TypeScript checks passed. Chromium checks exercised both concepts at 1440, 390 and 320 px, including reverse scroll, scenario selection and keyboard response, product preview switching, image loading and CTA targets. The mobile axe scan reported zero violations for the WCAG A/AA rules run.
-- Reduced-motion mode keeps the content and interactions available with static decorative graphics and instantaneous exchanges. The full-page stills use this setting. The recordings use standard motion and show the earlier hero wording.
+- Reduced-motion mode keeps the content and interactions available with static decorative graphics and instantaneous exchanges. The full-page stills use this setting. The recordings use standard motion and show the earlier hero wording and product preview.
 - The decision outstanding is which concept to develop further. This review covers Professional Development. The homepage motion follow-up is documented in the [corporate brand review](corporate-brand.md).
