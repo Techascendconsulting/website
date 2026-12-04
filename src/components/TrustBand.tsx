@@ -1,5 +1,6 @@
 import discussionImage from '../assets/workplace/strategy-discussion.webp';
 import React from 'react';
+import { companyIntroduction } from '../content/homepage';
 
 const TrustBand: React.FC = () => {
   return (
@@ -9,15 +10,12 @@ const TrustBand: React.FC = () => {
           {/* Left: Text content */}
           <div className="text-white">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              How we work
+              Connecting Talent, Technology and Business Growth
             </h2>
             <div className="mt-5 space-y-5 text-purple-50">
-              <p className="text-base md:text-lg leading-relaxed">
-                Our consulting work starts by understanding how an organisation works today and what its people need to change. We help teams agree priorities, understand the implications and plan the next steps.
-              </p>
-              <p className="text-base md:text-lg leading-relaxed">
-                That same attention to everyday work informs BA WorkXP. We use realistic professional situations to help people build judgement and confidence they can take into their own roles.
-              </p>
+              {companyIntroduction.map((paragraph) => (
+                <p key={paragraph} className="text-base md:text-lg leading-relaxed">{paragraph}</p>
+              ))}
             </div>
           </div>
 

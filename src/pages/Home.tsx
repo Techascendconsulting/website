@@ -65,11 +65,11 @@ const Home = () => {
         </div>
       </section>
 
+      <TrustBand />
       <PartnersBand />
       <ImpactIntro />
       <ResultsBand />
       <FeatureBand />
-      <TrustBand />
       <FinalCtaStrip />
     </main>
   );

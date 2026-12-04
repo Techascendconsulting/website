@@ -1,38 +1,16 @@
 import analysisImage from '../assets/workplace/focused-analysis.webp';
 import workshopImage from '../assets/workplace/process-workshop.webp';
 import consultingImage from '../assets/workplace/consulting-meeting.webp';
+import teamImage from '../assets/workplace/team-meeting.webp';
 import React from 'react';
+import { results } from '../content/homepage';
 
-type ResultItem = {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-};
-
-const ITEMS: ResultItem[] = [
-  {
-    id: 1,
-    title: 'Developing workplace capability',
-    description:
-      "Build the professional habits that help you work with stakeholders, make decisions and communicate clearly.",
-    image: analysisImage,
-  },
-  {
-    id: 2,
-    title: 'Applying knowledge to practical challenges',
-    description:
-      "Use realistic workplace situations to connect what you know with what you would do when a problem is unclear or priorities change.",
-    image: workshopImage,
-  },
-  {
-    id: 3,
-    title: 'Supporting business and technology change',
-    description:
-      "Clarify the business problem, agree what success looks like and help teams turn decisions into practical changes.",
-    image: consultingImage,
-  },
-];
+const images = [analysisImage, consultingImage, workshopImage, teamImage];
+const ITEMS = results.map((result, index) => ({
+  ...result,
+  id: index + 1,
+  image: images[index],
+}));
 
 const ResultsBand: React.FC = () => {
   const [activeId, setActiveId] = React.useState<number | null>(1);
@@ -100,8 +78,8 @@ const ResultsBand: React.FC = () => {
                         </span>
                       </button>
                     </h3>
-                    <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
-                      <p className="pb-4 ml-8 text-slate-600 max-w-prose">{item.description}</p>
+                    <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen} className="ml-8 max-w-prose space-y-4 pb-4 leading-relaxed text-slate-700">
+                      {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
                   </article>
                 );

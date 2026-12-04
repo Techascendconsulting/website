@@ -1,6 +1,6 @@
 # Tech Ascend website content inventory
 
-Supply approved copy against the sections below. Headings and route labels are structural. The new pages contain the approved names and ownership statement. The homepage and the BA WorkXP page share the supplied BA WorkXP introduction, eight outcomes and closing paragraph. Optional editorial content renders only when supplied. Illustrative workplace photography is already available and is separate from proof of work or participant experience.
+Supply approved copy against the sections below. Headings and route labels are structural. The new pages contain the approved names and ownership statement. The homepage uses the latest supplied company introduction, audience sections, BA WorkXP overview and results topics. The dedicated BA WorkXP page retains the previously supplied introduction, eight outcomes and closing paragraph. Optional editorial content renders only when supplied. Illustrative workplace photography is already available and is separate from proof of work or participant experience.
 
 Paths below are logical routes. The GitHub Pages base path is `/website/`.
 
@@ -17,7 +17,7 @@ Paths below are logical routes. The GitHub Pages base path is `/website/`.
 
 | Route | Sections and content required |
 | --- | --- |
-| `/` | Hero positioning and two CTAs. Professional and business overview bands. BA WorkXP introduction and ownership. Results accordion topics and explanations. Consulting catalogue intro. Company approach band. Final enquiry CTAs. Verify existing draft copy before production. |
+| `/` | Hero positioning and two CTAs. Professional and business overview bands. BA WorkXP introduction and ownership. Results accordion topics and explanations. Consulting catalogue intro. Company approach band. Final enquiry CTAs. The hero and final CTA retain their prior copy. |
 | `/services` | Consulting introduction and audience. Six services and their positioning. Engagement overview and service boundaries. How the disciplines work together. Industry links. Business enquiry CTA. |
 | `/services/business-analysis` | Complete the service template below. Specify discovery, requirements management, stakeholder decisions, traceability and acceptance criteria as applicable. |
 | `/services/business-transformation` | Complete the service template. Specify operating model, governance, change readiness, stakeholder adoption and benefits ownership as applicable. |
