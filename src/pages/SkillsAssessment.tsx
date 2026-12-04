@@ -7,6 +7,8 @@ import EditorialTabs from '../components/EditorialTabs';
 import { assessment, leadFields, skillsAssessmentPath } from '../content/skillsAssessment';
 import './skills-assessment.css';
 
+const trainingEnquiry = '/apply?interest=ba-workxp';
+
 const challenges = [
   'You know business analysis concepts but struggle to apply them independently.',
   'You have completed projects during training but cannot confidently explain your experience during interviews.',
@@ -49,7 +51,7 @@ export function SkillsAssessment() {
           <p>Understand where you need further development and take the next step towards your career goals.</p>
           <div className="skills-actions">
             <a className="skills-button" href="#skills-challenges">Discover your skills gaps <ArrowDown aria-hidden="true" size={18} /></a>
-            <a className="skills-button skills-button--secondary" href="#skills-help">Explore how we can help <ArrowRight aria-hidden="true" size={18} /></a>
+            <Link className="skills-button skills-button--secondary" to={trainingEnquiry}>Register your interest in training <ArrowUpRight aria-hidden="true" size={18} /></Link>
           </div>
         </div>
         <div className="skills-hero__visual" aria-hidden="true">
@@ -114,7 +116,11 @@ export function SkillsAssessment() {
         <p>Understanding what is holding you back is an important step towards securing your first business analyst job.</p>
         <p>Through BA WorkXP, our flagship practical business analysis training and workplace experience platform, we help aspiring business analysts address the gap between traditional training and workplace expectations.</p>
         <p>Develop the practical understanding, experience and confidence you need to pursue a business analyst career and prepare for the responsibilities of the role.</p>
-        <Link className="skills-button" to="/ba-workxp">Discover how BA WorkXP can help <ArrowUpRight aria-hidden="true" size={18} /></Link>
+        <div className="skills-actions">
+          <Link className="skills-button" to={trainingEnquiry}>Register your interest in training <ArrowUpRight aria-hidden="true" size={18} /></Link>
+          <Link className="skills-button skills-button--secondary" to="/ba-workxp">Discover how BA WorkXP can help <ArrowUpRight aria-hidden="true" size={18} /></Link>
+        </div>
+        <p>Have a question before you register? <Link className="font-semibold text-cobalt underline underline-offset-4" to="/contact-us">Contact us</Link>.</p>
       </div>
     </section>
   </main>;
@@ -161,7 +167,11 @@ export function SkillsAssessmentPreview({ results = false }: { results?: boolean
     </section>
     <section className="creative-wrap skills-block skills-split">
       <div><h2>Proposed enquiry and qualification flow</h2><p>After reviewing their profile, participants could choose to share their details and development needs. Tech Ascend would review suitability before inviting someone to a consultation. This preview does not collect or send information.</p>
-        <Link to="/apply?interest=ba-workxp" className="skills-button skills-button--secondary">Explore the BA WorkXP enquiry journey <ArrowUpRight aria-hidden="true" size={18} /></Link></div>
+        <div className="skills-actions">
+          <Link to={trainingEnquiry} className="skills-button">Register your interest in training <ArrowUpRight aria-hidden="true" size={18} /></Link>
+          <Link to="/contact-us" className="skills-button skills-button--secondary">Ask us a question <ArrowUpRight aria-hidden="true" size={18} /></Link>
+        </div>
+      </div>
       <ul className="skills-preview__indicators">{leadFields.map((field) => <li key={field}><Route size={17} aria-hidden="true" />{field}</li>)}</ul>
     </section>
   </main>;
