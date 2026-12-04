@@ -160,11 +160,6 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
   const Container = corporate ? 'div' : 'main';
   return (
     <Container className={corporate ? 'pd-page' : 'pd-page pt-20'} data-concept={briefing ? 'briefing' : 'studio'}>
-      {!corporate && <div className="pd-review" aria-label="Professional Development concepts">
-        <span>Professional Development</span>
-        <div><Link to="?concept=studio" aria-current={!briefing ? 'page' : undefined}>Scroll story</Link>
-          <Link to="?concept=briefing" aria-current={briefing ? 'page' : undefined}>Interactive briefing</Link></div>
-      </div>}
       <section className="pd-opening" aria-labelledby="pd-title">
         <div className="pd-opening-art" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="pd-opening-content">

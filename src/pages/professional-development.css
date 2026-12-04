@@ -1,10 +1,6 @@
 .pd-page { --ink: #111c33; --blue: #2457e6; --ice: #c7ddf8; --mist: #f3f6fa; color: var(--ink); }
 .pd-page :is(h1,h2,h3) { font-family: "Space Grotesk Variable", sans-serif; font-weight: 700; letter-spacing: -.075em; line-height: .98; }
 .pd-page :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-.pd-review { padding: .75rem max(5vw, 1rem); display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--ice); background: white; font-size: .82rem; font-weight: 750; }
-.pd-review div { display: flex; gap: .5rem; flex-wrap: wrap; }
-.pd-review a { padding: .42rem .7rem; border-radius: 999px; }
-.pd-review a[aria-current] { background: var(--ink); color: white; }
 .pd-opening { position: relative; isolation: isolate; overflow: hidden; padding: clamp(4rem, 9vw, 9rem) max(5vw, 1rem) clamp(7rem, 12vw, 12rem); min-height: 72svh; display: grid; align-content: center; background: var(--mist); }
 .pd-opening-content { position: relative; z-index: 1; width: min(100%, 100rem); margin: auto; }
 .pd-kicker { display: flex; align-items: center; gap: .65rem; font-size: .82rem; font-weight: 800; letter-spacing: .025em; }
