@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUpRight, Headphones, NotebookPen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
 import { Breadcrumbs, InteriorEndcap, InteriorSection, TextLink } from '../components/InteriorEditorial';
@@ -6,7 +7,8 @@ import { companyIntroduction } from '../content/homepage';
 import { industries } from '../content/industries';
 import { servicePath, services } from '../content/services';
 import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '../components/BaWorkXpContent';
-import CreativeProduct from '../components/CreativeProduct';
+import MeetingPreviews from '../components/MeetingPreviews';
+import './ba-workxp-page.css';
 import { creativeAssets } from '../content/creativeAssets';
 
 export function About() {
@@ -95,33 +97,58 @@ export function Industries() {
 export function BaWorkXp() {
   const content = editorial.baWorkXp;
   return (
-    <main className="pt-20" data-practice="ba-workxp">
+    <main className="pt-20 workxp-page" data-practice="ba-workxp">
       <Breadcrumbs current="BA WorkXP" parents={[{ label: 'Professional Development', to: '/professional-development' }]} />
-      <EditorialHero title="BA WorkXP" layout="split" visual={<CreativeProduct />}>
-        <BaWorkXpIntroduction />
-        <EditorialAction to="/apply?interest=ba-workxp">Register your interest</EditorialAction>
-      </EditorialHero>
-      <InteriorSection title="From business analysis training to workplace expectations" id="workplace-gap">
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700">Knowing how to write a requirement is useful. In the workplace, you also need to work out whose problem matters, ask the questions that change the discussion and explain a decision when there is no single obvious answer. BA WorkXP gives you a realistic organisational context in which to practise that judgement.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <article className="border-t border-ice bg-white p-5">
-            <h3 className="text-xl font-bold">Shadow an experienced analyst</h3>
-            <p className="mt-2 leading-relaxed text-slate-700">Observe how an analyst listens, handles ambiguity and brings stakeholders to a decision when priorities differ.</p>
-          </article>
-          <article className="border-t border-ice bg-white p-5">
-            <h3 className="text-xl font-bold">Carry out your own analysis</h3>
-            <p className="mt-2 leading-relaxed text-slate-700">Independently investigate the business need, decide what to ask and produce work you can explain in your own words.</p>
-          </article>
+      <section className="workxp-stage" aria-labelledby="workxp-title">
+        <div className="creative-wrap">
+          <div className="workxp-stage__heading">
+            <h1 id="workxp-title">BA WorkXP</h1>
+            <p>Shadow an analyst. <span>Carry out your own analysis.</span></p>
+          </div>
+          <div className="workxp-stage__screen" id="workxp-meetings">
+            <MeetingPreviews className="workxp-meetings" />
+            <div className="workxp-stage__aside">
+              <h2>Inside a simulated workplace</h2>
+              <BaWorkXpIntroduction />
+              <div className="workxp-stage__actions">
+                <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={18} aria-hidden="true" /></Link>
+                <a href="#workplace-gap">Explore the experience <ArrowDown size={17} aria-hidden="true" /></a>
+              </div>
+            </div>
+          </div>
         </div>
-      </InteriorSection>
-      <BaWorkXpPublicPreviews />
-      <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
-        <BaWorkXpOutcomes id="ba-workxp-capabilities" />
+      </section>
+      <section className="workxp-gap" id="workplace-gap" aria-labelledby="workxp-gap-title">
+        <div className="creative-wrap">
+          <h2 id="workxp-gap-title">From business analysis training to workplace expectations</h2>
+          <p>Knowing how to write a requirement is useful. In the workplace, you also need to work out whose problem matters, ask the questions that change the discussion and explain a decision when there is no single obvious answer. BA WorkXP gives you a realistic organisational context in which to practise that judgement.</p>
+          <div className="workxp-gap__paths">
+            <article>
+              <Headphones aria-hidden="true" />
+              <h3>Shadow an experienced analyst</h3>
+              <p>Observe how an analyst listens, handles ambiguity and brings stakeholders to a decision when priorities differ.</p>
+            </article>
+            <article>
+              <NotebookPen aria-hidden="true" />
+              <h3>Carry out your own analysis</h3>
+              <p>Independently investigate the business need, decide what to ask and produce work you can explain in your own words.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <div className="workxp-outcomes">
+        <div className="creative-wrap"><BaWorkXpOutcomes id="ba-workxp-capabilities" /></div>
       </div>
-      <InteriorSection title="Who the platform is designed for" id="workxp-audience" variant="lilac">
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed">BA WorkXP is for aspiring analysts, people who have completed business analysis training and professionals moving into analysis responsibilities. It suits people who want a realistic way to practise before taking on the same kinds of decisions at work.</p>
-        <Link to="/professional-development" className="mt-5 inline-block font-semibold text-cobalt underline underline-offset-4">Explore Professional Development</Link>
-      </InteriorSection>
+      <div className="workxp-audience" id="workxp-audience">
+        <div className="creative-wrap">
+          <h2>Who the platform is designed for</h2>
+          <div>
+            <p>BA WorkXP is for aspiring analysts, people who have completed business analysis training and professionals moving into analysis responsibilities. It suits people who want a realistic way to practise before taking on the same kinds of decisions at work.</p>
+            <TextLink to="/professional-development">Explore Professional Development</TextLink>
+          </div>
+        </div>
+      </div>
+      <BaWorkXpPublicPreviews />
       <EditorialBody content={content} />
       <InteriorEndcap title="Interested in BA WorkXP?" to="/apply?interest=ba-workxp" label="Register your interest" />
     </main>

@@ -1,0 +1,50 @@
+.workxp-page { color: var(--ta-navy); --workxp-violet: #b59af8; --workxp-lime: #cbea00; }
+.workxp-page a:focus-visible, .workxp-page button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.workxp-page :is(#workplace-gap,#workxp-meetings,#workxp-audience,#ba-workxp-capabilities) { scroll-margin-top: 6rem; }
+.workxp-stage { color: white; padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3.5rem, 7vw, 7rem); background: radial-gradient(ellipse at 8% 22%, #403067 0%, transparent 58%), #111c33; }
+.workxp-stage__heading { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.workxp-stage__heading h1 { font-size: clamp(3.65rem, 11vw, 10rem); font-weight: 700; letter-spacing: -.085em; line-height: .9; }
+.workxp-stage__heading p { padding-block: .25rem; font: 650 clamp(1.28rem, 2.8vw, 2.6rem)/1.1 var(--ta-display); letter-spacing: -.045em; }
+.workxp-stage__heading p span { display: block; color: var(--workxp-violet); }
+.workxp-stage__screen { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.workxp-meetings { margin: 0; border-color: #ba9aeaa0; box-shadow: 0 0 0 .35rem #ba9aea1b, 0 25px 60px #070b1a99; }
+.workxp-meetings .product-window__viewport { aspect-ratio: 520 / 268; background: #211833; overflow: hidden; }
+.workxp-meetings .product-window__viewport img { max-height: 100%; }
+.workxp-meetings .product-window__controls { padding: .8rem; }
+.workxp-meetings .product-window__controls button { min-height: 44px; }
+.workxp-stage__aside h2 { font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 690; letter-spacing: -.045em; line-height: 1.1; }
+.workxp-stage__aside p { color: #e5eaf8; font-size: 1rem; }
+.workxp-stage__actions { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: 1.35rem; }
+.workxp-stage__actions a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-weight: 800; text-decoration: underline; text-underline-offset: .25em; }
+.workxp-stage__actions a:first-child { background: var(--workxp-lime); color: #171723; padding: .5rem .85rem; border-radius: 999px; text-decoration: none; }
+.workxp-stage__actions a:first-child:focus-visible { outline-color: white; }
+.workxp-gap, .workxp-outcomes, .workxp-audience { padding-block: clamp(3rem, 8vw, 7rem); }
+.workxp-gap { background: white; }
+.workxp-gap h2, .workxp-outcomes h2, .workxp-audience h2 { max-width: 17ch; font-size: clamp(2.35rem, 5.8vw, 5.7rem); line-height: 1; letter-spacing: -.065em; font-weight: 700; }
+.workxp-gap h2 + p { max-width: 64ch; margin-top: 1.15rem; }
+.workxp-gap p, .workxp-audience p { color: #40516c; line-height: 1.65; }
+.workxp-gap__paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .15rem; margin-top: 2.1rem; }
+.workxp-gap__paths article { background: var(--ta-neutral); padding: clamp(1rem, 3vw, 2rem); border-top: 2px solid var(--ta-cobalt); }
+.workxp-gap__paths svg { color: var(--ta-cobalt); }
+.workxp-gap__paths h3 { margin-block: .7rem .4rem; font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -.035em; }
+.workxp-outcomes { background: radial-gradient(ellipse at 100% 15%, var(--ta-ice), transparent 65%), var(--ta-neutral); }
+.workxp-outcomes section { max-width: none; }
+.workxp-outcomes ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .2rem 2rem; padding: 0 0 0 1.25rem; }
+.workxp-outcomes li { margin: 0; border-bottom: 1px solid #94b0d2; padding: .75rem .35rem .75rem 0; }
+.workxp-outcomes section > p { max-width: 68ch; }
+.workxp-audience > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1rem 3rem; align-items: center; }
+.workxp-audience a { display: inline-flex; margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .workxp-meetings .product-window__viewport img { animation: workxp-frame .55s var(--ta-ease) both; }
+  @supports (animation-timeline: view()) {
+    .workxp-gap__paths article { animation: workxp-path linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+  }
+}
+@keyframes workxp-frame { from { clip-path: inset(5% 8% round .6rem); opacity: .7; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes workxp-path { from { clip-path: inset(0 8% 0 0); } to { clip-path: inset(0); } }
+@media (max-width: 840px) {
+  .workxp-stage__heading, .workxp-stage__screen, .workxp-audience > div { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 580px) {
+  .workxp-gap__paths, .workxp-outcomes ul { grid-template-columns: minmax(0,1fr); }
+}
