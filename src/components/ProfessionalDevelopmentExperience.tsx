@@ -173,6 +173,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
               <div className="pd-corporate-actions">
                 <Link className="pd-action" to="/contact">Work with us</Link>
                 <Link className="pd-action pd-action--outline" to="/professional-development">Explore our professional development</Link>
+                <Link className="pd-action pd-action--outline" to="/services">Explore consulting services</Link>
               </div>
             </>
           ) : (
