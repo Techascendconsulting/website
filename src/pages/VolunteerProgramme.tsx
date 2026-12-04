@@ -29,7 +29,10 @@ export default function VolunteerProgramme() {
             <p className="vp-kicker">{volunteerProgrammeName}</p>
             <h1>Bring a real challenge. <em>Give talent room to grow.</em></h1>
             <p>Have a genuine project or operational challenge? Help Tech Ascend explore whether it could offer suitable workplace experience for aspiring business analysts through BA WorkXP.</p>
-            <Link className="vp-button" to={volunteerEnquiryPath}>Discuss a potential project <ArrowUpRight aria-hidden="true" /></Link>
+            <div className="flex flex-wrap gap-3">
+              <Link className="vp-button" to={volunteerEnquiryPath}>Discuss a potential project <ArrowUpRight aria-hidden="true" /></Link>
+              <Link className="vp-button vp-button--secondary" to="/contact">Business enquiries <ArrowUpRight aria-hidden="true" /></Link>
+            </div>
           </div>
           <figure className="vp-hero__image">
             <img src={workshop} alt="Two colleagues reviewing a workflow on a glass wall" width={1280} height={853} fetchPriority="high" />
