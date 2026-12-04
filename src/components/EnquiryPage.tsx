@@ -60,6 +60,11 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
             ? 'Tell us what you want to improve, where delivery is getting stuck or which capability your team needs.'
             : 'Tell us whether you’re starting out, building on previous training or strengthening your workplace experience.'}
         </p>
+        {business && (
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate-700">
+            If you need specialist expertise for a project or a temporary capacity gap, tell us which skills you need and when the work is due.
+          </p>
+        )}
         {business && (serviceInterest || sector) && (
           <p className="mt-4 font-semibold text-cobalt">{[serviceInterest?.name, sector?.name].filter(Boolean).join(' · ')}</p>
         )}

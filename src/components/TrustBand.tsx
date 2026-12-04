@@ -8,6 +8,11 @@ export default function TrustBand() {
         <SectionHeading id="company-approach">Our approach</SectionHeading>
         <div className="text-slate-700">
           <p className="max-w-2xl text-lg leading-relaxed">{companyIntroduction[3]}</p>
+          <p className="mt-4 max-w-2xl leading-relaxed">
+            <strong>Talent development</strong> builds practical skills through training, workplace experience and expert guidance.
+            {' '}With <strong>talent and specialist expertise</strong>, we help businesses identify and access the skills their teams need.
+            {' '}Through <strong>business and technology consulting</strong>, we help organisations identify ways to reduce operating costs, improve productivity and put changes into practice.
+          </p>
           <div className="mt-4 max-w-2xl">
             <SupportingDetail title="Why we bring talent and consulting together">
               <Paragraphs items={[companyIntroduction[0], companyIntroduction[2]]} />

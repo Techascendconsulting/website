@@ -49,6 +49,9 @@ export function About() {
             <TextLink to="/services">Explore consulting services</TextLink>
           </article>
         </div>
+        <p className="mt-6 max-w-3xl leading-relaxed text-slate-700">
+          <strong>Talent and specialist expertise</strong> connects these two areas. We help organisations identify which skills they need for day-to-day operations or a particular project, then discuss how they could access that expertise alongside their existing team.
+        </p>
       </InteriorSection>
       <EditorialBody content={content} />
       <EditorialLinks heading="Company resources" links={evidenceLinks} />

@@ -81,6 +81,7 @@ export function Consulting() {
           <div className="consulting-combined__body">
             <h2 id="consulting-combined-title">Bring the right capabilities together</h2>
             <p>A new system may also need clearer requirements, a simpler process and a team ready to take ownership. A process problem may call for better hand-offs before it calls for technology. Start with the business outcome and agree which disciplines are needed for the work.</p>
+            <p>If a project stretches your existing team, we can help define the skills and capacity the work requires. That gives you a basis for assessing where to bring in specialist expertise without automatically increasing permanent headcount.</p>
             <Link to="/industries">See illustrative industry applications <ArrowUpRight aria-hidden="true" size={17} /></Link>
           </div>
           <img src={processWorkshop} alt="Colleagues reviewing a process map together" width={1200} height={675} loading="lazy" />
