@@ -17,9 +17,9 @@ export default function Home() {
     <main id="main-content" className="creative-home">
       <header className="signal-hero">
         <div className="signal-hero__layout creative-wrap">
-          <div className="signal-hero__copy">
+          <div className="signal-hero__copy relative">
             <CorporateLogo previewOnly />
-            <span className="mb-3 block text-sm font-bold text-cobalt">Talent. Consulting. Technology.</span>
+            <span className="absolute -translate-y-full pb-1.5 text-sm font-bold leading-none text-cobalt">Talent. Consulting. Technology.</span>
             <h1>Building talent. <em>Accelerating business growth.</em></h1>
             <p>Tech Ascend is a talent development and business technology consultancy. We develop workplace-ready professionals and help businesses access specialist expertise, improve operational efficiency and deliver technology-enabled transformation.</p>
             <div className="signal-hero__actions">
