@@ -6,29 +6,20 @@
 .learner-reviews p { line-height: 1.65; }
 .learner-reviews :focus-visible { outline: 3px solid var(--ta-cobalt); outline-offset: 4px; }
 .learner-reviews__hero,.learner-reviews__next,.learner-reviews--context { background: #f7f4ec; }
-.learner-reviews__hero,.learner-reviews__block,.learner-reviews__next,.learner-reviews--context { padding-block: clamp(2.7rem,6.5vw,6.3rem); scroll-margin-top: 5rem; }
+.learner-reviews__hero,.learner-reviews__next,.learner-reviews--context { padding-block: clamp(2.7rem,6.5vw,6.3rem); scroll-margin-top: 5rem; }
 .learner-reviews__split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1.3rem,5.5vw,5rem); align-items: start; }
-.learner-reviews__eyebrow,.learner-reviews__question { color: #75482f; font-weight: 800; }
-.learner-reviews__actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.learner-reviews__eyebrow { color: #75482f; font-weight: 800; }
 .learner-reviews__link,.learner-reviews__button { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; font-weight: 760; }
 .learner-reviews__link { color: #2249c8; text-decoration: underline; text-underline-offset: .2em; }
 .learner-reviews__button { color: white; background: #2249c8; border-radius: .55rem; padding: .6rem .8rem; }
 .learner-reviews__link svg,.learner-reviews__button svg { flex: none; }
 .learner-reviews__source { background: white; border: 1px solid #d5cab9; border-radius: .85rem 2rem .85rem .85rem; padding: clamp(1rem,3vw,2.5rem); }
 .learner-reviews__source h2 { font-size: clamp(1.55rem,3vw,2.8rem); margin-top: .3rem; }
-.learner-reviews__explorer { border: 1px solid #c8bcab; border-radius: .85rem; padding: clamp(1rem,3vw,2.5rem); background: #f7f4ec; }
-.learner-reviews__controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-weight: 800; border-bottom: 1px solid #c8bcab; padding-bottom: .65rem; }
-.learner-reviews__controls div { display: flex; gap: .35rem; }
-.learner-reviews__controls button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: white; border: 1px solid #ab9e89; }
-.learner-reviews__controls button:hover { color: white; background: #2249c8; }
-.learner-reviews__theme { padding-block: .9rem .2rem; }
 .learner-reviews__question { margin-bottom: .4rem; }
-.learner-reviews__progress { margin-top: .55rem; font-size: .87rem; font-weight: 750; }
 .learner-reviews__next ul { margin-top: .7rem; }
 .learner-reviews__next li { border-top: 1px solid #d5cab9; }
 @media (prefers-reduced-motion: no-preference) {
   .learner-reviews__source { animation: learner-review-reveal .8s ease-out both; }
-  .learner-reviews__theme { animation: learner-review-slide .36s ease-out both; }
   @supports (animation-timeline: view()) {
     .learner-reviews--context .learner-reviews__eyebrow { animation: learner-review-slide linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
   }
@@ -38,17 +29,4 @@
 @media (max-width: 767px) {
   .learner-reviews__split { grid-template-columns: 1fr; }
 }
-
-.learner-reviews__accounts { padding-block: clamp(2.7rem,6.5vw,6.3rem); scroll-margin-top: 5rem; }
-.learner-reviews__feed-controls { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
-.learner-reviews__feed-controls button { padding: .55rem .85rem; border: 1px solid #536573; border-radius: .45rem; background: white; font-weight: 700; }
-.learner-reviews__feed { max-height: clamp(23rem, 57vh, 35rem); overflow-y: auto; margin-block: .6rem 1.4rem; border: 1px solid #bcc9c4; border-radius: .75rem; background: white; }
-.learner-reviews__feed:focus-visible, .learner-reviews__feed-controls button:focus-visible { outline: 2px solid var(--ta-cobalt); outline-offset: 3px; }
-.learner-reviews__accounts-list { margin: 0; padding: 0; list-style: none; }
-.learner-reviews__accounts-list li { padding: clamp(1rem,2.5vw,1.8rem); border-bottom: 1px solid #d4ded9; }
-.learner-reviews__accounts-list li:last-child { border-bottom: 0; }
-.learner-reviews__rating { display: flex; gap: .23rem; margin-bottom: .6rem; color: #08724c; }
-.learner-reviews__accounts-list h3 { font-size: clamp(1.35rem,2.5vw,2.15rem); }
-.learner-reviews__byline { margin-top: .8rem; color: #564531; font-weight: 750; font-size: .85rem; }
-@media (max-width: 767px) {
-}
+.learner-reviews__source { scroll-margin-top: 6rem; }

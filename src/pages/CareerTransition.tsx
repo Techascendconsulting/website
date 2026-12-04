@@ -88,7 +88,7 @@ export default function CareerTransition() {
         }))} />
       </div>
     </section>
-    <LearnerReviewSection title="How learners describe preparing for their next step" themeId="confidence" />
+    <LearnerReviewSection />
     <section className="ct-block ct-close">
       <div className="creative-wrap ct-split">
         <h2>Don’t just change your career. Prepare to succeed in it.</h2>

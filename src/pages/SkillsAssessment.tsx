@@ -111,7 +111,7 @@ export function SkillsAssessment() {
       </div>
     </section>}
 
-    <LearnerReviewSection title="How learners describe building practical understanding" themeId="practical-training" />
+    <LearnerReviewSection />
     <section className="creative-wrap skills-block skills-split" id="skills-help">
       <h2>Identifying the gap is only the beginning.</h2>
       <div>

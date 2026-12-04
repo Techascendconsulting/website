@@ -151,7 +151,7 @@ export function BaWorkXp() {
           </div>
         </div>
       </div>
-    <LearnerReviewSection title="What learners say about putting theory to work" themeId="practical-training" />
+    <LearnerReviewSection />
       <BaWorkXpPublicPreviews />
       <EditorialBody content={content} />
       <InteriorEndcap title="Interested in BA WorkXP?" to="/apply?interest=ba-workxp" label="Register your interest" />
