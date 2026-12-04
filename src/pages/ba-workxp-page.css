@@ -1,11 +1,11 @@
-.workxp-page { color: var(--ta-navy); --workxp-violet: #b59af8; --workxp-lime: #cbea00; }
+.workxp-page { color: var(--ta-navy); }
 .workxp-page a:focus-visible, .workxp-page button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .workxp-page :is(#workplace-gap,#workxp-meetings,#workxp-audience,#ba-workxp-capabilities) { scroll-margin-top: 6rem; }
-.workxp-stage { color: white; padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3.5rem, 7vw, 7rem); background: radial-gradient(ellipse at 8% 22%, #403067 0%, transparent 58%), #111c33; }
+.workxp-stage { color: white; padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3.5rem, 7vw, 7rem); background: radial-gradient(ellipse at 8% 22%, #243d70 0%, transparent 58%), var(--ta-navy); }
 .workxp-stage__heading { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
 .workxp-stage__heading h1 { font-size: clamp(3.65rem, 11vw, 10rem); font-weight: 700; letter-spacing: -.085em; line-height: .9; }
 .workxp-stage__heading p { padding-block: .25rem; font: 650 clamp(1.28rem, 2.8vw, 2.6rem)/1.1 var(--ta-display); letter-spacing: -.045em; }
-.workxp-stage__heading p span { display: block; color: var(--workxp-violet); }
+.workxp-stage__heading p span { display: block; color: var(--ta-ice); }
 .workxp-stage__screen { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 .workxp-meetings { margin: 0; border-color: #ba9aeaa0; box-shadow: 0 0 0 .35rem #ba9aea1b, 0 25px 60px #070b1a99; }
 .workxp-meetings .product-window__viewport { aspect-ratio: 520 / 268; background: #211833; overflow: hidden; }
@@ -16,7 +16,7 @@
 .workxp-stage__aside p { color: #e5eaf8; font-size: 1rem; }
 .workxp-stage__actions { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: 1.35rem; }
 .workxp-stage__actions a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-weight: 800; text-decoration: underline; text-underline-offset: .25em; }
-.workxp-stage__actions a:first-child { background: var(--workxp-lime); color: #171723; padding: .5rem .85rem; border-radius: 999px; text-decoration: none; }
+.workxp-stage__actions a:first-child { background: var(--ta-ice); color: var(--ta-navy); padding: .5rem .85rem; border-radius: 999px; text-decoration: none; }
 .workxp-stage__actions a:first-child:focus-visible { outline-color: white; }
 .workxp-gap, .workxp-outcomes, .workxp-audience { padding-block: clamp(3rem, 8vw, 7rem); }
 .workxp-gap { background: white; }
