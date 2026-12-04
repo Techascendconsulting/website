@@ -4,6 +4,8 @@ The corporate palette uses midnight navy `#111C33` for headings and dark section
 
 ## Logo, homepage and motion
 
+The current homepage opens on the Scrum-board photograph. A browser animation adds a slow camera push, with pause and reduced-motion support. The earlier logo mockups, before-and-after comparisons and motion recordings below show the previous hero from the brand review.
+
 The four treatments retain the TA mark and company name. The preview defaults to the restrained cobalt treatment in the light header and white in the dark footer.
 
 | Logo treatment | Desktop | Mobile |
@@ -21,7 +23,7 @@ The four treatments retain the TA mark and company name. The preview defaults to
 
 | Page | Brand and motion changes | Desktop | Mobile |
 | --- | --- | --- | --- |
-| Home | Light editorial hero with a new moving-photo reel, cobalt headline emphasis, and a distinct BA WorkXP showcase. | [Desktop](screenshots/home-desktop.png) | [Mobile](screenshots/home-mobile.png) |
+| Home | Light editorial hero with an animated Scrum-board photo, cobalt headline emphasis, and a distinct BA WorkXP showcase. | [Desktop](screenshots/home-desktop.png) | [Mobile](screenshots/home-mobile.png) |
 | Consulting | Navy headings and cobalt service navigation on light and ice-blue surfaces. | [Desktop](screenshots/consulting-desktop.png) | [Mobile](screenshots/consulting-mobile.png) |
 | Business Analysis | Cobalt workflow progression and updated consulting imagery treatment. | [Desktop](screenshots/business-analysis-desktop.png) | [Mobile](screenshots/business-analysis-mobile.png) |
 | Business Transformation | Cobalt workflow progression and updated consulting imagery treatment. | [Desktop](screenshots/business-transformation-desktop.png) | [Mobile](screenshots/business-transformation-mobile.png) |

@@ -5,5 +5,4 @@ export const creativeAssets = {
   operations: asset('operations-workshop.webp'),
   analyst: asset('focused-analyst.webp'),
   scrum: asset('scrum-team.webp'),
-  reel: asset('navy-reel.mp4'),
 };

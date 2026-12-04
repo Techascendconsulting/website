@@ -9,7 +9,7 @@ import BusinessOutcomes from '../components/BusinessOutcomes';
 import HomeReviews from '../components/HomeReviews';
 import HomePathways from '../components/HomePathways';
 import { HomeAction } from '../components/HomepageEditorial';
-import { MotionFilm } from '../components/CreativeMotion';
+import { HeroMotion } from '../components/CreativeMotion';
 import { companyIntroduction } from '../content/homepage';
 
 export default function Home() {
@@ -27,7 +27,7 @@ export default function Home() {
               <HomeAction to="/professional-development" tone="outline">For Professionals</HomeAction>
             </div>
           </div>
-          <MotionFilm />
+          <HeroMotion />
         </div>
       </header>
       <HomePathways />
