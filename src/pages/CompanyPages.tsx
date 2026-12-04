@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
 import { Breadcrumbs, InteriorEndcap, InteriorSection, TextLink } from '../components/InteriorEditorial';
-import { editorial, hasEditorialContent, programmes } from '../content/editorial';
-import { companyIntroduction, professionals } from '../content/homepage';
+import { editorial, hasEditorialContent } from '../content/editorial';
+import { companyIntroduction } from '../content/homepage';
 import { industries } from '../content/industries';
 import { servicePath, services } from '../content/services';
 import { BaWorkXpIntroduction, BaWorkXpOutcomes, BaWorkXpPublicPreviews } from '../components/BaWorkXpContent';
 import CreativeProduct from '../components/CreativeProduct';
 import { creativeAssets } from '../content/creativeAssets';
-import overview from '../assets/ba-workxp/overview.webp';
 
 export function About() {
   const content = editorial.about;
@@ -89,47 +88,6 @@ export function Industries() {
         </section>
       ))}
       <EditorialBody content={content} />
-    </main>
-  );
-}
-
-export function ProfessionalDevelopment() {
-  const content = editorial.professionalDevelopment;
-
-  return (
-    <main className="pt-20">
-      <Breadcrumbs current="Professional Development" />
-      <EditorialHero title="Professional Development" image={creativeAssets.analyst}>
-        <p className="mt-4 text-xl font-semibold text-ice">Your career should not be limited by a lack of experience.</p>
-        <p className="mt-4 max-w-2xl leading-relaxed text-slate-200">{content?.introduction ?? professionals.paragraphs[3]}</p>
-        <EditorialAction to="/apply">Register your interest</EditorialAction>
-      </EditorialHero>
-      <InteriorSection title="Build on what you already know" id="career-stages">
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {[
-            ['New to business analysis', 'Understand what analysts are responsible for and how those responsibilities show up in conversations, decisions and project work.'],
-            ['Building on training', 'Apply concepts to an unfamiliar workplace problem, work through competing priorities and explain why you chose a particular approach.'],
-            ['Already working in a related role', 'Practise the areas you have had less opportunity to own, such as shaping requirements, facilitating discussions or communicating recommendations.'],
-          ].map(([title, description]) => (
-            <article key={title} className="border-t border-ice pt-4">
-              <h3 className="text-xl font-bold">{title}</h3>
-              <p className="mt-3 leading-relaxed text-slate-700">{description}</p>
-            </article>
-          ))}
-        </div>
-      </InteriorSection>
-      <InteriorSection title="BA WorkXP" id="flagship-platform" variant="lilac">
-        <div className="mt-5 grid items-start gap-6 md:grid-cols-2 md:gap-12">
-          <div>
-            <p className="text-lg leading-relaxed">Our flagship workplace experience platform focuses on the moment when knowing what a business analyst does must turn into making decisions and doing the work independently.</p>
-            <div className="mt-4"><TextLink to="/ba-workxp">Discover BA WorkXP</TextLink></div>
-            {programmes.filter(({ to }) => to !== '/ba-workxp').map(({ label, to }) => <p key={to} className="mt-2"><TextLink to={to}>{label}</TextLink></p>)}
-          </div>
-          <img src={overview} alt="Public BA WorkXP demo headed ‘See BA WorkXP in action’" loading="lazy" width={1280} height={385} className="w-full border border-ice" />
-        </div>
-      </InteriorSection>
-      <EditorialBody content={content} />
-      <InteriorEndcap title="Explore your professional development options" to="/apply" label="Register your interest" />
     </main>
   );
 }

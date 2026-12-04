@@ -1,0 +1,151 @@
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowDown, ArrowUpRight, BookOpen, Compass, MessagesSquare, Target } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import CreativeProduct from '../components/CreativeProduct';
+import { EditorialBody } from '../components/Editorial';
+import { editorial, programmes } from '../content/editorial';
+import './professional-development.css';
+
+const stages = [
+  { label: 'Training', title: 'You know the tools.', detail: 'You’ve learned to map a process, gather requirements and assess options. In training, the problem is often already defined.', tags: ['Process maps', 'Requirements', 'Options'], Icon: BookOpen },
+  { label: 'Workplace expectations', title: 'The brief is incomplete.', detail: 'At work, people describe the same problem differently. You have to decide what to ask, whose input you need and which assumptions to test.', tags: ['Different priorities', 'Missing evidence', 'Unclear scope'], Icon: MessagesSquare },
+  { label: 'Practical capability', title: 'You decide what to do next.', detail: 'Investigate the business need, compare possible responses and explain your reasoning to the people who will act on it.', tags: ['Investigate', 'Evaluate', 'Explain'], Icon: Compass },
+  { label: 'Confidence', title: 'You can explain your judgement.', detail: 'Drawing on practical experience gives you something concrete to discuss in interviews and a stronger basis for making decisions at work.', tags: ['Own a decision', 'Explain a trade-off', 'Handle change'], Icon: Target },
+];
+
+const examples = [
+  {
+    label: 'Conflicting priorities',
+    question: '“Sales needs faster approvals. Operations needs more checks.”',
+    choices: [
+      { label: 'Ask what each team needs to protect', response: 'That can reveal where the priorities overlap. Both teams might support faster handling of low-risk requests.' },
+      { label: 'Recommend faster approvals', response: 'That addresses speed. Before recommending it, find out which checks help prevent costly mistakes.' },
+    ],
+  },
+  {
+    label: 'An unclear brief',
+    question: '“We need a new system. The current one is too slow.”',
+    choices: [
+      { label: 'Find where work gets held up', response: 'Trace a recent request. Waiting for approval and slow software can feel similar to users but point to different solutions.' },
+      { label: 'Compare replacement systems', response: 'A comparison can help once you know what causes the delays and what the replacement needs to improve.' },
+    ],
+  },
+];
+
+function StudioStory() {
+  const story = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: story, offset: ['start start', 'end end'] });
+  const angle = useTransform(scrollYProgress, [0, 1], [-24, 78]);
+  const sweep = useTransform(scrollYProgress, [0, 1], [0.07, 1]);
+  const [stage, setStage] = useState(0);
+  return (
+    <section className="pd-studio" id="pd-experience" aria-label="From training to workplace judgement">
+      <div className="pd-story" ref={story}>
+        <div className="pd-sticky" aria-hidden="true">
+          <motion.div className="pd-orbit" style={{ rotate: reduced ? 0 : angle }}>
+            <i /><i /><i />
+          </motion.div>
+          <motion.div className="pd-track" style={{ scaleY: reduced ? 1 : sweep }} />
+          <AnimatePresence initial={false} mode="popLayout">
+            {stages.slice(stage, stage + 1).map(({ label, tags, Icon }) => (
+              <motion.div key={label} className="pd-diagram" initial={reduced ? false : { rotateX: -34, y: 45, opacity: 0 }}
+                animate={{ rotateX: 0, y: 0, opacity: 1 }} exit={reduced ? undefined : { rotateX: 25, y: -35, opacity: 0 }}
+                transition={{ duration: reduced ? 0 : 0.42 }}>
+                <div className="pd-diagram-core"><Icon size={38} /><strong>{label}</strong></div>
+                {tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+        <div className="pd-chapters">
+          {stages.map(({ label, title, detail, Icon }, index) => (
+            <motion.article key={label} onViewportEnter={() => setStage(index)} viewport={{ margin: '-38% 0px -38% 0px' }}>
+              <div className="pd-kicker"><Icon size={18} aria-hidden="true" />{label}</div>
+              <h2>{title}</h2><p>{detail}</p>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BriefingStory() {
+  const [example, setExample] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const reduced = useReducedMotion();
+  const brief = examples[example];
+  return (
+    <section className="pd-briefing" id="pd-experience" aria-labelledby="pd-brief-title">
+      <div className="pd-brief-intro">
+        <div className="pd-kicker"><MessagesSquare size={18} aria-hidden="true" /> Illustrative workplace exercise</div>
+        <h2 id="pd-brief-title">What would you ask first?</h2>
+        <p>Choose a situation, then decide how you’d respond.</p>
+      </div>
+      <div className="pd-console">
+        <div className="pd-brief-options" role="group" aria-label="Choose a workplace situation">
+          {examples.map(({ label }, index) => <button key={label} type="button" aria-pressed={example === index}
+            onClick={() => { setExample(index); setChoice(null); }}>{label}</button>)}
+        </div>
+        <AnimatePresence initial={false} mode="wait">
+          <motion.div key={example} className="pd-console-body" initial={reduced ? false : { opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }} exit={reduced ? undefined : { opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.3 }}>
+            <p className="pd-quote">{brief.question}</p>
+            <div className="pd-choices" role="group" aria-label="Choose your response">
+              {brief.choices.map(({ label }, index) => <button key={label} type="button" aria-pressed={choice === index} onClick={() => setChoice(index)}>
+                {label}<ArrowUpRight size={19} aria-hidden="true" />
+              </button>)}
+            </div>
+            <div className="pd-response" aria-live="polite">
+              {choice !== null && <motion.p key={choice} initial={reduced ? false : { scaleX: 0.9, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}>{brief.choices[choice].response}</motion.p>}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="pd-ledger">
+        {stages.map(({ label, title, detail }) => <article key={label}><div className="pd-kicker">{label}</div><h3>{title}</h3><p>{detail}</p></article>)}
+      </div>
+    </section>
+  );
+}
+
+export default function ProfessionalDevelopment() {
+  const [params] = useSearchParams();
+  const briefing = params.get('concept') === 'briefing';
+  return (
+    <main className="pd-page pt-20" data-concept={briefing ? 'briefing' : 'studio'}>
+      <div className="pd-review" aria-label="Professional Development concepts">
+        <span>Professional Development</span>
+        <div><Link to="?concept=studio" aria-current={!briefing ? 'page' : undefined}>Scroll story</Link>
+          <Link to="?concept=briefing" aria-current={briefing ? 'page' : undefined}>Interactive briefing</Link></div>
+      </div>
+      <section className="pd-opening" aria-labelledby="pd-title">
+        <div className="pd-opening-art" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="pd-opening-content">
+          <p className="pd-kicker">BA WorkXP <span /> Workplace experience for aspiring business analysts</p>
+          <h1 id="pd-title">{briefing ? <>The brief<br />is <em>never final.</em></> : <>Training complete.<br /><em>What happens next?</em></>}</h1>
+          <p className="pd-intro">BA WorkXP is Tech Ascend’s flagship workplace experience platform. Build the judgement to investigate business problems, work with stakeholders and carry out analysis independently.</p>
+          <a className="pd-action" href="#pd-experience">{briefing ? 'Try a workplace scenario' : 'See what changes at work'} <ArrowDown size={18} aria-hidden="true" /></a>
+        </div>
+        <div className="pd-floating-note" aria-hidden="true"><MessagesSquare size={19} /><span>{briefing ? '“Can we agree what problem we’re solving?”' : '“What would you recommend, and why?”'}</span></div>
+      </section>
+      {briefing ? <BriefingStory /> : <StudioStory />}
+      <section className="pd-discover" aria-labelledby="pd-discover-title">
+        <div className="pd-kicker">Tech Ascend’s flagship platform</div>
+        <h2 id="pd-discover-title">Discover BA WorkXP.</h2>
+        <p>Shadow an experienced business analyst in a realistic organisational project while carrying out your own analysis. Develop the confidence to explain your decisions and put your skills to work.</p>
+        <CreativeProduct />
+        <div className="pd-next">
+          <Link className="pd-action" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          {programmes.filter(({ to }) => to !== '/ba-workxp').map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
+        </div>
+      </section>
+      <EditorialBody content={editorial.professionalDevelopment} />
+    </main>
+  );
+}

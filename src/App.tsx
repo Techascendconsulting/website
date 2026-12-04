@@ -4,13 +4,15 @@ import { CreativeMotion } from './components/CreativeMotion';
 import Footer from './components/Footer';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import EnquiryPage from './components/EnquiryPage';
 import { readEnquiryAttribution } from './content/enquiries';
 import { Consulting, ConsultingService } from './pages/Consulting';
-import { About, BaWorkXp, Industries, ProfessionalDevelopment } from './pages/CompanyPages';
+import { About, BaWorkXp, Industries } from './pages/CompanyPages';
 import OptionalEditorialPage from './pages/OptionalEditorialPage';
 import { editorial } from './content/editorial';
+
+const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
 
 const redirects = [
   ['/consulting', '/services'],
@@ -40,7 +42,7 @@ export default function App() {
           <Route path="/services" element={<Consulting />} />
           <Route path="/services/:serviceSlug" element={<ConsultingService />} />
           <Route path="/industries" element={<Industries />} />
-          <Route path="/professional-development" element={<ProfessionalDevelopment />} />
+          <Route path="/professional-development" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ProfessionalDevelopment /></Suspense>} />
           <Route path="/ba-workxp" element={<BaWorkXp />} />
           <Route path="/about" element={<About />} />
           <Route path="/case-studies" element={<OptionalEditorialPage title="Case studies" content={editorial.caseStudies} fallback="/about" />} />

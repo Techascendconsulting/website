@@ -1,0 +1,26 @@
+# Professional Development concept review
+
+Both concepts lead with BA WorkXP and the gap between business analysis training and making decisions independently at work. The concept links at the top of the page switch the experience on the same route. The scroll story is the default for this development preview.
+
+| Concept | Desktop screenshots | Mobile screenshots | Desktop recording | Mobile recording |
+| --- | --- | --- | --- | --- |
+| Scroll story | [Desktop](screenshots/professional-development-studio-desktop.png) | [Mobile](screenshots/professional-development-studio-mobile.png) | [Desktop](recordings/professional-development-studio-desktop.mp4) | [Mobile](recordings/professional-development-studio-mobile.mp4) |
+| Interactive briefing | [Desktop](screenshots/professional-development-briefing-desktop.png) | [Mobile](screenshots/professional-development-briefing-mobile.png) | [Desktop](recordings/professional-development-briefing-desktop.mp4) | [Mobile](recordings/professional-development-briefing-mobile.mp4) |
+
+## Scroll story
+
+Oversized typography opens a light, layered editorial composition. The page moves into a navy section where a pinned diagram changes as the reader moves from training and workplace expectations to practical capability and confidence. Scroll moves the orbit and the progress line in both directions, while the diagram pivots to show the current chapter. All chapters remain readable as ordinary page content.
+
+## Interactive briefing
+
+A dark, centre-aligned opening leads to an illustrative workplace situation. Visitors choose between conflicting priorities and an unclear brief, then select a response to see how it could affect the analysis. The console exchanges the brief, choices and feedback, followed by a readable overview of the same capabilities.
+
+Both concepts close with the existing public BA WorkXP previews and links to learn more or register interest. The exercise uses generic workplace situations. It contains no internal projects or programme methods.
+
+## Visual reference and checks
+
+- Framer was opened and scrolled in Chrome. Its contrast between large typography and staged interface demonstrations informed the use of scale and layered visual explanation. [Framer](https://www.framer.com/)
+- Manychat’s own site presented a browser challenge. The public visual archive provided the homepage composition and scroll-effects reference. [Manychat visual archive](https://www.details.so/inspo/site/manychat-com)
+- The production build, lint and app TypeScript checks passed. Chromium checks exercised both concepts at 1440, 390 and 320 px, including reverse scroll, scenario selection and keyboard response, product preview switching, image loading and CTA targets. The mobile axe scan reported zero violations for the WCAG A/AA rules run.
+- Reduced-motion mode keeps the content and interactions available with static decorative graphics and instantaneous exchanges. The full-page stills use this setting. The recordings use standard motion.
+- The decision outstanding is which concept to develop further. This branch updates Professional Development only.
