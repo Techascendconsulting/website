@@ -15,7 +15,7 @@ export function EditorialHero({ title, image, parent, layout = 'split', visual, 
   const split = layout === 'split' && (image || visual);
 
   return (
-    <header data-layout={layout} className={`interior-masthead relative isolate overflow-hidden ${layout === 'editorial' ? 'bg-slate-100 text-slate-950' : 'bg-[#0F172A] text-white'}`}>
+    <header data-layout={layout} className={`interior-masthead relative isolate overflow-hidden ${layout === 'editorial' ? 'bg-slate-100 text-slate-950' : 'bg-[#111C33] text-white'}`}>
       {feature && (
         <>
           <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
@@ -24,7 +24,7 @@ export function EditorialHero({ title, image, parent, layout = 'split', visual, 
       )}
       <div className={`mx-auto max-w-7xl px-6 py-16 sm:py-24 ${split ? 'grid gap-9 lg:grid-cols-2 lg:items-center' : ''}`}>
         <div className="interior-masthead__copy">
-          {parent && <Link to={parent.to} className={`inline-block font-semibold underline underline-offset-4 ${layout === 'editorial' ? 'text-purple-800' : 'text-lime-300'}`}>{parent.label}</Link>}
+          {parent && <Link to={parent.to} className={`inline-block font-semibold underline underline-offset-4 ${layout === 'editorial' ? 'text-cobalt' : 'text-ice'}`}>{parent.label}</Link>}
           <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
           {children}
         </div>
@@ -53,7 +53,7 @@ export function EditorialBody({ content }: { content?: EditorialContent }) {
           {text.map((value) => <p key={value} className="mt-4 leading-relaxed text-slate-700">{value}</p>)}
           {list.length > 0 && <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">{list.map((value) => <li key={value}>{value}</li>)}</ul>}
           {sources.length > 0 && <ul className="mt-4 space-y-2">
-            {sources.map(({ label, href }) => <li key={href}><a href={href} className="font-semibold text-purple-800 underline">{label}</a></li>)}
+            {sources.map(({ label, href }) => <li key={href}><a href={href} className="font-semibold text-cobalt underline">{label}</a></li>)}
           </ul>}
         </section>
       ))}
@@ -81,7 +81,7 @@ export function EditorialLinks({ heading, links }: { heading: string; links: { l
       <ul className="mt-5 grid gap-x-12 md:grid-cols-2">
         {links.map(({ label, to }) => (
           <li key={to} className="border-t border-slate-200">
-            <Link to={to} className="flex min-h-14 items-center justify-between gap-4 py-3 font-semibold text-purple-800 hover:underline">
+            <Link to={to} className="flex min-h-14 items-center justify-between gap-4 py-3 font-semibold text-cobalt hover:underline">
               {label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
             </Link>
           </li>
@@ -93,7 +93,7 @@ export function EditorialLinks({ heading, links }: { heading: string; links: { l
 
 export function EditorialAction({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#CBEA00] px-5 py-3 font-semibold text-slate-950 hover:brightness-95">
+    <Link to={to} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cobalt px-5 py-3 font-semibold text-white hover:brightness-95">
       {children}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
     </Link>
   );

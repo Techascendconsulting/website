@@ -18,7 +18,7 @@ export default function PartnersBand() {
               <img src={image} alt="" width={1200} height={675} loading="lazy" className="aspect-[16/10] w-full object-cover" />
             </div>
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-purple-800">{title}</p>
+              <p className="text-sm font-bold uppercase tracking-wider text-cobalt">{title}</p>
               <h3 className="mt-3 max-w-xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{copy.lead}</h3>
               <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">{copy.paragraphs[benefitIndex]}</p>
               <div className="mt-4"><HomeAction to={to} tone="text">{action}</HomeAction></div>

@@ -27,10 +27,10 @@ export function BaWorkXpOutcomes({ id, headingLevel = 'h2' }: { id: string; head
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="max-w-4xl text-slate-700">
       <Heading id={`${id}-heading`} className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">What you'll be able to do</Heading>
-      <ul className="mt-5 list-disc space-y-3 pl-6 leading-relaxed marker:text-purple-700">
+      <ul className="mt-5 list-disc space-y-3 pl-6 leading-relaxed marker:text-cobalt">
         {outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
       </ul>
-      <p className="mt-6 border-l-4 border-purple-600 pl-4 font-medium leading-relaxed text-slate-950">Our goal is not simply to help you complete a project. It is to develop your ability to secure a business analyst role and perform competently once you get there.</p>
+      <p className="mt-6 border-l-4 border-cobalt pl-4 font-medium leading-relaxed text-slate-950">Our goal is not simply to help you complete a project. It is to develop your ability to secure a business analyst role and perform competently once you get there.</p>
     </section>
   );
 }
@@ -50,7 +50,7 @@ export function BaWorkXpPublicPreviews() {
             <li key={url}>
               <a href={url} className="group block overflow-hidden rounded-xl border border-slate-200 bg-white">
                 <img src={image} alt="" width={1280} height={height} loading="lazy" className="h-auto w-full" />
-                <span className="flex items-center justify-between gap-3 border-t border-slate-200 px-5 py-4 font-semibold text-purple-800 group-hover:underline">
+                <span className="flex items-center justify-between gap-3 border-t border-slate-200 px-5 py-4 font-semibold text-cobalt group-hover:underline">
                   {heading}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </span>
               </a>

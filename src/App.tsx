@@ -52,7 +52,7 @@ export default function App() {
           <Route path="*" element={
             <main className="min-h-[65vh] max-w-7xl mx-auto px-6 pt-36 pb-20">
               <h1 className="text-4xl font-bold text-slate-900">Page not found</h1>
-              <Link to="/" className="mt-5 inline-block font-semibold text-purple-800 underline">Return to the homepage</Link>
+              <Link to="/" className="mt-5 inline-block font-semibold text-cobalt underline">Return to the homepage</Link>
             </main>
           } />
         </Routes>

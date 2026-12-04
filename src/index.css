@@ -7,11 +7,11 @@
 }
 
 :focus-visible {
-  outline: 2px solid #7c3aed;
+  outline: 2px solid #2457E6;
   outline-offset: 3px;
 }
 
 nav :focus-visible,
 footer :focus-visible {
-  outline-color: #CBEA00;
+  outline-color: #2457E6;
 }

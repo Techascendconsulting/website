@@ -61,13 +61,13 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
             : 'Tell us whether you’re starting out, building on previous training or strengthening your workplace experience.'}
         </p>
         {business && (serviceInterest || sector) && (
-          <p className="mt-4 font-semibold text-purple-800">{[serviceInterest?.name, sector?.name].filter(Boolean).join(' · ')}</p>
+          <p className="mt-4 font-semibold text-cobalt">{[serviceInterest?.name, sector?.name].filter(Boolean).join(' · ')}</p>
         )}
-        {!business && professionalInterest && <p className="mt-4 font-semibold text-purple-800">BA WorkXP</p>}
+        {!business && professionalInterest && <p className="mt-4 font-semibold text-cobalt">BA WorkXP</p>}
       </EditorialHero>
       <div className="mx-auto max-w-7xl px-6 py-10">
         {!provider ? (
-          <div className="max-w-xl border-l-4 border-purple-600 bg-[#eee8f7] p-5">
+          <div className="max-w-xl border-l-4 border-cobalt bg-[#F3F6FA] p-5">
             <p className="font-semibold text-slate-900">Online enquiries are currently unavailable.</p>
             <p className="mt-2 leading-relaxed text-slate-700">
               {business ? 'You can still review the services and industry examples to identify the support that fits your requirements.' : 'You can still explore Professional Development and the public BA WorkXP product previews.'}
@@ -92,19 +92,19 @@ export default function EnquiryPage({ journey, attribution }: { journey: Enquiry
               {business && <label className="block">What would you like to discuss?<textarea name="requirement" rows={4} maxLength={1000} required className={inputClass} /></label>}
               <label className="flex items-start gap-2">
                 <input type="checkbox" name="privacy" required className="mt-1" />
-                <span>I have read the <a href={provider.privacyNoticeUrl} className="text-purple-800 underline">privacy notice</a>.</span>
+                <span>I have read the <a href={provider.privacyNoticeUrl} className="text-cobalt underline">privacy notice</a>.</span>
               </label>
               <label className="flex items-start gap-2">
                 <input type="checkbox" name="marketing" className="mt-1" />
                 <span>Send me marketing updates by email.</span>
               </label>
-              <button type="submit" className="rounded-xl bg-[#CBEA00] px-5 py-3 font-semibold disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+              <button type="submit" className="rounded-xl bg-[#2457E6] px-5 py-3 font-semibold disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
             </fieldset>
             {status === 'sending' && <p role="status" className="sr-only">Sending your enquiry.</p>}
             {status === 'error' && <p role="alert">We couldn’t submit your enquiry. Check the required fields and try again.</p>}
           </form>
         )}
-        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-purple-800">
+        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-cobalt">
           <Link to={returnTo} className="underline underline-offset-4">{returnLabel}</Link>
           <Link to={business ? '/industries' : '/ba-workxp'} className="underline underline-offset-4">{business ? 'Explore industries' : 'Discover BA WorkXP'}</Link>
           <Link to={business ? '/apply' : '/contact'} className="underline underline-offset-4">{business ? 'Professional enquiries' : 'Business enquiries'}</Link>

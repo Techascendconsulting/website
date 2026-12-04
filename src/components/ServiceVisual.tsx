@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import ScrumBoard from './ScrumBoard';
 
@@ -41,6 +41,8 @@ export default function ServiceVisual({ slug }: { slug: string }) {
   return (
     <figure className="service-visual" data-model={slug}>
       <figcaption><span>Illustrative example</span><strong>{model.heading}</strong></figcaption>
+      <div className="relative" style={{ '--flow-progress': active / (model.steps.length - 1) } as CSSProperties}>
+      <div className="service-flow__track" aria-hidden="true" />
       <ol className="service-flow">
         {model.steps.map(([label], index) => (
           <li key={label}>
@@ -50,6 +52,7 @@ export default function ServiceVisual({ slug }: { slug: string }) {
           </li>
         ))}
       </ol>
+      </div>
       <p className="service-flow__detail" aria-live="polite" key={active}>{model.steps[active][1]}</p>
     </figure>
   );

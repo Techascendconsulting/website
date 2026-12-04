@@ -15,7 +15,7 @@ export default function CreativeProduct() {
   const item = product[active];
 
   return (
-    <div className="product-window">
+    <div className="product-brand product-window">
       <div className="product-window__bar"><span aria-hidden="true">● ● ●</span><span>BA WorkXP public preview</span></div>
       <div className="product-window__viewport" aria-live="polite">
         <img key={item.image} src={item.image} alt={`BA WorkXP public ${item.title.toLowerCase()} page`}

@@ -11,10 +11,10 @@ const images = [analysisImage, consultingImage, workshopImage, teamImage];
 const topics = results.map(({ title, paragraphs }, index) => ({
   label: title,
   content: (
-    <div className="bg-white ring-1 ring-purple-100">
+    <div className="bg-white ring-1 ring-neutral-blue">
       <img src={images[index]} alt="" width={1200} height={675} loading="lazy" className="aspect-[2/1] w-full object-cover" />
       <div className="p-5 text-slate-700 sm:p-8">
-        <h3 className="mb-4 text-xl font-bold leading-tight text-[#20192b] sm:text-2xl">{title}</h3>
+        <h3 className="mb-4 text-xl font-bold leading-tight text-[#111C33] sm:text-2xl">{title}</h3>
         <Paragraphs items={paragraphs} />
       </div>
     </div>

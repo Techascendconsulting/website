@@ -51,6 +51,7 @@ export function MotionFilm() {
       <video ref={video} className="signal-film__video" muted playsInline loop preload="none" poster={creativeAssets.lead}
         src={visible && !reduced ? creativeAssets.reel : undefined} aria-hidden="true" />
       <div className="signal-film__edge" aria-hidden="true" />
+      <div className="signal-film__signals" aria-hidden="true"><i /><i /><i /></div>
       <div className="signal-film__coordinates" aria-hidden="true"><span /><span /><span /></div>
       {!reduced && (
         <button type="button" className="film-control" aria-label={paused ? 'Play background film' : 'Pause background film'} onClick={() => setPaused((value) => !value)}>

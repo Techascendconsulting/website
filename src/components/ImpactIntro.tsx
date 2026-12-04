@@ -4,11 +4,11 @@ import { EditorialComparison, HomeAction, Paragraphs, SectionHeading, Supporting
 
 export default function ImpactIntro() {
   return (
-    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="creative-product-band bg-[#211432] text-white">
+    <section id="ba-workxp" aria-labelledby="ba-workxp-heading" className="product-brand creative-product-band bg-[#111C33] text-white">
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[5fr_6fr] lg:gap-14">
         <div>
           <SectionHeading id="ba-workxp-heading">BA WorkXP</SectionHeading>
-          <h3 className="mt-4 text-xl font-bold tracking-tight text-lime-300 sm:text-2xl">Redefining How Business Analysis Professionals Gain Experience</h3>
+          <h3 className="mt-4 text-xl font-bold tracking-tight text-ice sm:text-2xl">Redefining How Business Analysis Professionals Gain Experience</h3>
           <p className="mt-4 max-w-xl leading-relaxed text-slate-200">{baWorkXpExperience[5]}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <HomeAction to="/ba-workxp">Discover BA WorkXP</HomeAction>

@@ -10,7 +10,7 @@ const outcomes = [
 
 export default function BusinessOutcomes() {
   return (
-    <section aria-labelledby="business-outcomes" className="bg-[#eee8f7]">
+    <section aria-labelledby="business-outcomes" className="bg-[#F3F6FA]">
       <div className="mx-auto max-w-7xl px-6 py-14 sm:px-10 sm:py-20">
         <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-10">
           <SectionHeading id="business-outcomes">Business outcomes</SectionHeading>
@@ -18,8 +18,8 @@ export default function BusinessOutcomes() {
         </div>
         <ul className="mt-8 grid gap-x-8 sm:mt-10 md:grid-cols-3">
           {outcomes.map(({ label, supporting, icon: Icon }) => (
-            <li key={label} className="grid grid-cols-[auto_1fr] items-start gap-4 border-t border-purple-300 py-5">
-              <Icon className="mt-1 h-6 w-6 shrink-0 text-purple-800" aria-hidden="true" />
+            <li key={label} className="grid grid-cols-[auto_1fr] items-start gap-4 border-t border-ice py-5">
+              <Icon className="mt-1 h-6 w-6 shrink-0 text-cobalt" aria-hidden="true" />
               <div>
                 <h3 className="text-xl font-bold leading-tight tracking-tight">{label}</h3>
                 <p className="mt-2 text-slate-700">{supporting}</p>

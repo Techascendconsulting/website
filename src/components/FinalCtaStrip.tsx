@@ -2,7 +2,7 @@ import { HomeAction, SectionHeading } from './HomepageEditorial';
 
 export default function FinalCtaStrip() {
   return (
-    <section aria-labelledby="home-enquiry" className="bg-[#28153f] text-white">
+    <section aria-labelledby="home-enquiry" className="bg-[#111C33] text-white">
       <div className="mx-auto grid max-w-7xl gap-6 px-6 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
         <SectionHeading id="home-enquiry">Talk to Tech Ascend</SectionHeading>
         <div className="flex flex-wrap gap-3">

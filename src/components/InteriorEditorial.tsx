@@ -8,11 +8,11 @@ export function Breadcrumbs({ parents = [], current }: {
   current: string;
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="bg-[#faf9f6] text-sm text-slate-700">
+    <nav aria-label="Breadcrumb" className="bg-[#F3F6FA] text-sm text-slate-700">
       <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-6 py-4">
         {[{ label: 'Home', to: '/' }, ...parents].map(({ label, to }) => (
           <li key={to} className="flex items-center gap-2">
-            <Link to={to} className="font-semibold text-purple-800 underline-offset-4 hover:underline">{label}</Link>
+            <Link to={to} className="font-semibold text-cobalt underline-offset-4 hover:underline">{label}</Link>
             <span aria-hidden="true">/</span>
           </li>
         ))}
@@ -29,9 +29,9 @@ export function InteriorSection({ title, id, variant = 'light', children }: {
   children: ReactNode;
 }) {
   const backgrounds = {
-    light: 'bg-[#faf9f6] text-[#20192b]',
-    lilac: 'bg-[#eee8f7] text-[#20192b]',
-    dark: 'bg-[#211432] text-white',
+    light: 'bg-[#F3F6FA] text-[#111C33]',
+    lilac: 'bg-[#F3F6FA] text-[#111C33]',
+    dark: 'bg-[#111C33] text-white',
   };
   return (
     <section aria-labelledby={id} className={`interior-section ${backgrounds[variant]}`} data-tone={variant}>
@@ -53,7 +53,7 @@ export function InteriorEndcap({ title, to, label }: { title: string; to: string
 
 export function TextLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-2 font-semibold text-purple-800 underline underline-offset-4 hover:text-purple-950">
+    <Link to={to} className="inline-flex items-center gap-2 font-semibold text-cobalt underline underline-offset-4 hover:text-navy">
       {children}<ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
     </Link>
   );
