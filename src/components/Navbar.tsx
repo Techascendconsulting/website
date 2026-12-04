@@ -149,7 +149,7 @@ export default function Navbar() {
               </div>
             </div>
           ))}
-          <Link to="/contact" onClick={closeMenu} className="block rounded-lg px-4 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">Contact</Link>
+          <Link to="/contact-us" onClick={closeMenu} className="block rounded-lg px-4 py-2.5 font-medium text-navy hover:bg-neutral-blue hover:text-cobalt">Contact</Link>
           <Link to="/apply" onClick={closeMenu} className="m-2 lg:m-0 lg:ml-2 block rounded-xl bg-cobalt px-5 py-3 text-center font-semibold text-white hover:brightness-95">Register your interest</Link>
         </div>
       </div>

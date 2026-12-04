@@ -15,6 +15,7 @@ import { editorial } from './content/editorial';
 import { volunteerProgrammePath } from './content/volunteerProgramme';
 
 const VolunteerProgramme = lazy(() => import('./pages/VolunteerProgramme'));
+const ContactUs = lazy(() => import('./pages/ContactUs'));
 const BusinessEnquiryPage = lazy(() => import('./components/BusinessEnquiryPage'));
 const EnquiryPage = lazy(() => import('./components/EnquiryPage'));
 const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/reviews" element={<OptionalEditorialPage title="Reviews" content={editorial.reviews} fallback="/about" />} />
           <Route path="/insights" element={<OptionalEditorialPage title="Insights" content={editorial.insights} fallback="/about" />} />
           {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
+          <Route path="/contact-us" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ContactUs /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><BusinessEnquiryPage attribution={attribution} /></Suspense>} />
           <Route path="/careers" element={
             <main className="mx-auto min-h-[65vh] max-w-7xl px-6 pb-20 pt-36">

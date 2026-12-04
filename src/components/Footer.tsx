@@ -29,7 +29,7 @@ const footerGroups = [
     title: 'Our Company',
     links: [
       ['About Tech Ascend', '/about'],
-      ['Contact Us', '/contact'],
+      ['Contact Us', '/contact-us'],
       ['Work With Us', '/contact'],
       ['Careers', '/careers'],
     ],
@@ -58,7 +58,7 @@ export default function Footer() {
   const { pathname } = useLocation();
   return (
     <div className="site-closing">
-      {pathname.replace(/\/$/, '') !== '/contact' && <PreFooter />}
+      {!['/contact', '/contact-us'].includes(pathname.replace(/\/$/, '')) && <PreFooter />}
       <footer className="site-footer">
         <div className="creative-wrap site-footer__layout">
           <div className="site-footer__main">
