@@ -5,7 +5,7 @@ type LogoTreatment = 'navy' | 'black' | 'white' | 'cobalt';
 
 function useLogoPreview(): LogoTreatment | undefined {
   const [params] = useSearchParams();
-  const treatment = params.get('logo');
+  const treatment = import.meta.env.DEV ? params.get('logo') : undefined;
   if (treatment === 'navy' || treatment === 'black' || treatment === 'white' || treatment === 'cobalt') return treatment;
 }
 

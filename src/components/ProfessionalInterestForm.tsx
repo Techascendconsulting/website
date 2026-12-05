@@ -67,7 +67,7 @@ export default function ProfessionalInterestForm({ status, onSubmit, privacyNoti
               </ol>
               <form noValidate onSubmit={advance}>
                 <h2 className="interest-card__title" ref={heading} tabIndex={-1}>{steps[step]}</h2>
-                {!privacyNoticeUrl && <p>This form is a preview. It does not send your answers. To enquire, email <a className="font-semibold underline" href={`mailto:${legalEmail}`}>{legalEmail}</a>.</p>}
+                {!privacyNoticeUrl && <p>Online registration is currently unavailable. This form does not send your answers. To enquire, email <a className="font-semibold underline" href={`mailto:${legalEmail}`}>{legalEmail}</a>.</p>}
                 <p>Read our <Link className="font-semibold underline" to={privacyPath}>Privacy Policy</Link> before sharing personal information.</p>
                 <fieldset hidden={step !== 0} disabled={status === 'sending'} className="interest-fields">
                   <label>Full name<input name="name" autoComplete="name" maxLength={120} required /></label>
@@ -120,10 +120,12 @@ export default function ProfessionalInterestForm({ status, onSubmit, privacyNoti
                     moved.current = true;
                     setStep(step - 1);
                   }}><ArrowLeft size={16} aria-hidden="true" /> Back</button>}
-                  <button type="submit" className="interest-next" disabled={status === 'sending' || (last && !privacyNoticeUrl)}>
-                    {last ? status === 'sending' ? 'Sending…' : privacyNoticeUrl ? 'Send enquiry' : 'Send enquiry (preview)' : 'Continue'}
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </button>
+                  {last && !privacyNoticeUrl
+                    ? <a className="interest-next" href={`mailto:${legalEmail}?subject=BA%20WorkXP%20enquiry`}>Email your enquiry <ArrowRight size={17} aria-hidden="true" /></a>
+                    : <button type="submit" className="interest-next" disabled={status === 'sending'}>
+                        {last ? status === 'sending' ? 'Sending…' : 'Send enquiry' : 'Continue'}
+                        <ArrowRight size={17} aria-hidden="true" />
+                      </button>}
                 </div>
                 {status === 'sending' && <p role="status" className="sr-only">Sending your enquiry.</p>}
               </form>

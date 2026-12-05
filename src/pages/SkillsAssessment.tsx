@@ -1,11 +1,11 @@
 import LearnerReviewSection from '../components/LearnerReviewSection';
 import { useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Compass, ListChecks, Route, Target, Users } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Compass, ListChecks, Target, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
 import AssessmentRunner from '../components/AssessmentRunner';
 import EditorialTabs from '../components/EditorialTabs';
-import { assessment, leadFields, skillsAssessmentPath } from '../content/skillsAssessment';
+import { assessment, skillsAssessmentPath } from '../content/skillsAssessment';
 import './skills-assessment.css';
 
 const trainingEnquiry = '/apply?interest=ba-workxp';
@@ -103,10 +103,10 @@ export function SkillsAssessment() {
       <div className="creative-wrap"><h2>Take the assessment</h2><AssessmentRunner /></div>
     </section> : <section className="skills-block skills-neutral" id="skills-journey">
       <div className="creative-wrap skills-split">
-        <div><h2>Preview the assessment journey.</h2><p>The assessment is being prepared. You can explore how the journey and development profile will work.</p></div>
+        <div><h2>Explore the assessment format.</h2><p>The assessment is not open. You can explore sample question formats and see what an example development profile covers.</p></div>
         <div className="skills-actions">
-          <Link className="skills-button" to={skillsAssessmentPath + '/preview'}>Preview the assessment <ArrowUpRight aria-hidden="true" size={18} /></Link>
-          <Link className="skills-button skills-button--secondary" to={skillsAssessmentPath + '/results-preview'}>Preview the results layout <ArrowUpRight aria-hidden="true" size={18} /></Link>
+          <Link className="skills-button" to={skillsAssessmentPath + '/preview'}>Explore question formats <ArrowUpRight aria-hidden="true" size={18} /></Link>
+          <Link className="skills-button skills-button--secondary" to={skillsAssessmentPath + '/results-preview'}>See an example development profile <ArrowUpRight aria-hidden="true" size={18} /></Link>
         </div>
       </div>
     </section>}
@@ -133,12 +133,12 @@ export function SkillsAssessmentPreview({ results = false }: { results?: boolean
   const [area, setArea] = useState(0);
   const [, label, description] = assessment.formats[step];
   return <main className="skills-page pt-20">
-    <Breadcrumbs current={results ? 'Results preview' : 'Assessment preview'} parents={[{ label: 'Skills Gap Assessment', to: skillsAssessmentPath }]} />
+    <Breadcrumbs current={results ? 'Example development profile' : 'Question formats'} parents={[{ label: 'Skills Gap Assessment', to: skillsAssessmentPath }]} />
     <section className="skills-block skills-neutral">
       <div className="creative-wrap">
-        <p className="skills-eyebrow">Design preview</p>
-        <h1>{results ? 'Your development profile' : 'Business analysis assessment'}</h1>
-        <p>{results ? 'Explore the kinds of feedback the profile will show once the assessment is available. This preview contains no personal results.' : 'Explore the planned question formats. The assessment is currently closed while the content and evaluation rules are being approved.'}</p>
+        <p className="skills-eyebrow">Skills Gap Assessment example</p>
+        <h1>{results ? 'Example development profile' : 'Business analysis question formats'}</h1>
+        <p>{results ? 'This example shows the types of feedback a development profile can include. It contains no personal results.' : 'Explore example question formats. The assessment is currently closed and this example does not collect answers.'}</p>
         {results ? <div className="skills-preview skills-split">
           <div className="skills-profile" role="group" aria-label="Development profile sections">
             {profileAreas.map(([title], index) => <button type="button" key={title} aria-pressed={index === area} onClick={() => setArea(index)}>{title}<ArrowRight aria-hidden="true" size={17} /></button>)}
@@ -151,7 +151,7 @@ export function SkillsAssessmentPreview({ results = false }: { results?: boolean
             </div>
           </div>
         </div> : <div className="skills-preview skills-preview__panel">
-          <div className="skills-progress" role="progressbar" aria-label="Question format preview progress" aria-valuenow={step + 1} aria-valuemin={0} aria-valuemax={assessment.formats.length}>
+          <div className="skills-progress" role="progressbar" aria-label="Question format progress" aria-valuenow={step + 1} aria-valuemin={0} aria-valuemax={assessment.formats.length}>
             <span style={{ width: `${(step + 1) / assessment.formats.length * 100}%` }} />
           </div>
           <div role="status" aria-atomic="true"><p>Format {step + 1} of {assessment.formats.length}</p>
@@ -161,20 +161,19 @@ export function SkillsAssessmentPreview({ results = false }: { results?: boolean
             <button type="button" className="skills-button skills-button--secondary" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowLeft aria-hidden="true" size={18} /> Previous format</button>
             {step < assessment.formats.length - 1
               ? <button type="button" className="skills-button" onClick={() => setStep(step + 1)}>Next format <ArrowRight aria-hidden="true" size={18} /></button>
-              : <Link className="skills-button" to={skillsAssessmentPath + '/results-preview'}>View results layout <ArrowRight aria-hidden="true" size={18} /></Link>}
+              : <Link className="skills-button" to={skillsAssessmentPath + '/results-preview'}>See an example development profile <ArrowRight aria-hidden="true" size={18} /></Link>}
           </div>
         </div>}
         {results && <p>This assessment is designed for professional development. It does not confer a recognised qualification or guarantee workplace readiness or employment.</p>}
       </div>
     </section>
     <section className="creative-wrap skills-block skills-split">
-      <div><h2>Proposed enquiry and qualification flow</h2><p>After reviewing their profile, participants could choose to share their details and development needs. Tech Ascend would review suitability before inviting someone to a consultation. This preview does not collect or send information.</p>
+      <div><h2>Discuss your next step</h2><p>If you would like to discuss your development needs or our training, contact the Tech Ascend team.</p>
         <div className="skills-actions">
           <Link to={trainingEnquiry} className="skills-button">Register your interest in training <ArrowUpRight aria-hidden="true" size={18} /></Link>
           <Link to="/contact-us" className="skills-button skills-button--secondary">Ask us a question <ArrowUpRight aria-hidden="true" size={18} /></Link>
         </div>
       </div>
-      <ul className="skills-preview__indicators">{leadFields.map((field) => <li key={field}><Route size={17} aria-hidden="true" />{field}</li>)}</ul>
     </section>
   </main>;
 }

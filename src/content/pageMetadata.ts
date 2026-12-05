@@ -87,7 +87,7 @@ export function getPageMetadata(pathname: string) {
 
 export const publicRoutes = [...titles.keys()].filter((path) => getPageMetadata(path).indexable);
 
-export const staticRoutes = [...publicRoutes, ...unlistedPreviews];
+export const staticRoutes = [...publicRoutes, ...unlistedPreviews.filter((path) => path !== reviewsPreviewPath)];
 
 export function canonicalUrl(origin: string, base: string, route: string) {
   const path = route.replace(/^\//, '').replace(/\/$/, '');

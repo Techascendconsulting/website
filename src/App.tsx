@@ -6,6 +6,7 @@ import CookieConsent from './consent/CookieConsent';
 import RouteEffects from './components/RouteEffects';
 import Home from './pages/Home';
 import LegalPage from './pages/LegalPage';
+import { legacyRoutes } from './content/legacyRoutes';
 import { legalPages } from './content/legal';
 import { lazy, Suspense, useState } from 'react';
 import { readEnquiryAttribution } from './content/enquiries';
@@ -33,18 +34,9 @@ const BusinessEnquiryPage = lazy(() => import('./components/BusinessEnquiryPage'
 const EnquiryPage = lazy(() => import('./components/EnquiryPage'));
 const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
 
-const redirects = [
-  ['/consulting', '/services'],
-  ['/training-pathway', '/professional-development'],
-  ['/talent-development', '/professional-development'],
-  ['/work-experience', '/ba-workxp'],
-  ['/resources', '/insights'],
-  ['/success-stories', '/reviews'],
-];
-
 function Redirect({ to }: { to: string }) {
-  const { search } = useLocation();
-  return <Navigate to={{ pathname: to, search }} replace />;
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
 export default function App() {
@@ -73,9 +65,9 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/case-studies" element={<OptionalEditorialPage title="Case studies" content={editorial.caseStudies} fallback="/about" />} />
           <Route path={reviewsPath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><Reviews /></Suspense>} />
-          <Route path={reviewsPreviewPath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><Reviews preview /></Suspense>} />
+          {import.meta.env.DEV && <Route path={reviewsPreviewPath} element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><Reviews preview /></Suspense>} />}
           <Route path="/insights" element={<OptionalEditorialPage title="Insights" content={editorial.insights} fallback="/about" />} />
-          {redirects.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
+          {legacyRoutes.map(([from, to]) => <Route key={from} path={from} element={<Redirect to={to} />} />)}
           <Route path="/contact-us" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><ContactUs /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><BusinessEnquiryPage attribution={attribution} /></Suspense>} />
           <Route path="/careers" element={<Careers />} />

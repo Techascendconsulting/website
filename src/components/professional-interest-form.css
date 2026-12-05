@@ -29,7 +29,7 @@
 .interest-consents input { margin-top: .3rem; flex: none; }
 .interest-consents a { text-decoration: underline; color: #1740ae; }
 .interest-actions { display: flex; justify-content: end; align-items: center; gap: .85rem; margin-top: 1.35rem; }
-.interest-actions button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .45rem .82rem; font-weight: 800; border-radius: .6rem; }
+.interest-actions :is(button,a) { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .45rem .82rem; font-weight: 800; border-radius: .6rem; }
 .interest-next { background: var(--ta-cobalt); color: white; }
 .interest-next:disabled { background: #526889; cursor: not-allowed; }
 .interest-back { border: 1px solid #b1c7e6; }

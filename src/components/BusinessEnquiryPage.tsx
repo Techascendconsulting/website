@@ -122,7 +122,7 @@ function BusinessEnquiry({ attribution, search }: { attribution: EnquiryAttribut
         <h2 id="business-form-title">Tell us what you need</h2>
         <p>Every business has different challenges, priorities and resource requirements. Share your requirements with us so we can explore the most appropriate way to support your organisation.</p>
         {(existingService || existingIndustry) && <p className="business-enquiry__context">{[existingService?.name, existingIndustry?.name].filter(Boolean).join(' · ')}</p>}
-        <p className="business-enquiry__notice" role="status">{gated ? 'Live enquiries for the selected service are pending approval. You can try the form here. Your answers stay on this page and are cleared when you leave.' : !provider ? 'You can try the form here. Your answers stay on this page and are cleared when you leave. Online submissions will open after the enquiry service is configured and tested.' : 'Choose all the types of support that apply to your organisation.'}</p>
+        <p className="business-enquiry__notice" role="status">{!provider ? 'Online submissions are currently unavailable. You can check what information we need here. Your answers stay on this page and are cleared when you leave.' : 'Choose all the types of support that apply to your organisation.'}</p>
         {!provider && <p>To enquire directly, email <a className="font-semibold underline" href={`mailto:${legalEmail}`}>{legalEmail}</a>.</p>}
         <p>Read our <Link className="font-semibold underline" to={privacyPath}>Privacy Policy</Link> before sharing personal information.</p>
       </aside>
@@ -150,11 +150,11 @@ function BusinessEnquiry({ attribution, search }: { attribution: EnquiryAttribut
                   <label className="business-enquiry__consent"><input type="checkbox" name="marketing" /> Send me marketing updates by email.</label>
                 </>}
               </fieldset>
-              {finalStep && !provider && <p>Preview complete. This form does not send your answers.</p>}
+              {finalStep && !provider && <p>This form does not send your answers. Email us to discuss your requirements.</p>}
               {status === 'error' && <p role="alert">We couldn’t submit your enquiry. Check the required fields and try again.</p>}
               <div className="business-enquiry__actions">
                 <button type="button" disabled={status === 'sending'} onClick={() => advance(step - 1)}><ArrowLeft aria-hidden="true" size={18} /> Back</button>
-                {(!finalStep || provider) && <button type="submit" className="business-enquiry__action" disabled={status === 'sending'}>{finalStep ? status === 'sending' ? 'Sending…' : 'Send enquiry' : 'Continue'} <ArrowRight aria-hidden="true" size={18} /></button>}
+                {finalStep && !provider ? <a className="business-enquiry__action" href={`mailto:${legalEmail}?subject=Business%20enquiry`}>Email your enquiry <ArrowRight aria-hidden="true" size={18} /></a> : <button type="submit" className="business-enquiry__action" disabled={status === 'sending'}>{finalStep ? status === 'sending' ? 'Sending…' : 'Send enquiry' : 'Continue'} <ArrowRight aria-hidden="true" size={18} /></button>}
               </div>
             </form>}
           </div>

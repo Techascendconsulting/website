@@ -1,4 +1,6 @@
+import { execFileSync } from 'node:child_process';
 import type { Plugin } from 'vite';
+import { legacyRoutes } from '../src/content/legacyRoutes';
 import { legacyIndustryIds } from '../src/content/industryData';
 import { canonicalUrl, getPageMetadata, publicRoutes, staticRoutes } from '../src/content/pageMetadata';
 
@@ -17,6 +19,15 @@ function publicOrigin(value: string | undefined) {
   }
 
   return url.origin;
+}
+
+function buildRevision() {
+  try {
+    const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return { commit: git('rev-parse', 'HEAD'), clean: git('status', '--porcelain').length === 0 };
+  } catch {
+    return undefined;
+  }
 }
 
 export function publicPages({ base, origin: configuredOrigin }: { base: string; origin?: string }): Plugin {
@@ -61,6 +72,21 @@ export function publicPages({ base, origin: configuredOrigin }: { base: string; 
           else this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: html });
         }
 
+        const preservedRoutes = legacyRoutes.filter(([, to]) => publicRoutes.includes(to));
+        for (const [from, to] of preservedRoutes) {
+          const target = escapeMarkup(`${base}${to.slice(1)}/`);
+          this.emitFile({
+            type: 'asset',
+            fileName: `${from.slice(1)}/index.html`,
+            source: `<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>Page moved | Tech Ascend Consulting</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeMarkup(origin ? canonicalUrl(origin, base, to) : target)}"><script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=${target}"></noscript><a href="${target}">Continue to Tech Ascend Consulting</a></html>`,
+          });
+        }
+
+        const revision = buildRevision();
+        if (revision) {
+          this.emitFile({ type: 'asset', fileName: 'build-info.json', source: JSON.stringify(revision) + '\n' });
+        }
+
         for (const id of legacyIndustryIds) {
           const target = escapeMarkup(`${base}industries/#${id}`);
           const canonical = escapeMarkup(origin ? canonicalUrl(origin, base, '/industries') : `${base}industries/`);
@@ -74,6 +100,9 @@ export function publicPages({ base, origin: configuredOrigin }: { base: string; 
         if (origin) {
           const entries = publicRoutes.map((route) => `  <url><loc>${escapeMarkup(canonicalUrl(origin, base, route))}</loc></url>`).join('\n');
           this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n` });
+          if (base === '/') {
+            this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n` });
+          }
         }
       },
     },
