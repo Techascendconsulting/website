@@ -16,7 +16,12 @@ export default function FeatureBand() {
     <section id="consulting-expertise" aria-labelledby="consulting-heading" className="capability-band">
       <div className="creative-wrap" data-reveal="lift">
         <div className="capability-band__heading">
-          <SectionHeading id="consulting-heading">Consulting expertise</SectionHeading>
+          <div>
+            <SectionHeading id="consulting-heading">Consulting expertise</SectionHeading>
+            <p className="mt-3 max-w-xl leading-relaxed text-slate-700">
+              We help businesses tackle manual processes, disconnected systems and projects that need more delivery capacity.
+            </p>
+          </div>
           <HomeAction to="/services" tone="text">Explore consulting services</HomeAction>
         </div>
         <div className="capability-console">
