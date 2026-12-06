@@ -10,6 +10,18 @@ export type ConsultingDetail = {
   examples: { industry: string; title: string; detail: string }[];
 };
 
+export const digitalTransformationCapabilities = [
+  ['Digital transformation strategy', 'Assess current digital capability, identify opportunities and build a roadmap around business priorities.'],
+  ['Technology modernisation', 'Evaluate ageing systems, compare replacement options and plan a transition that protects day-to-day operations.'],
+  ['Business process digitalisation', 'Identify manual work that could move to digital workflows to improve productivity and service delivery.'],
+  ['Systems integration', 'Define how systems, processes and information should connect to reduce duplication and improve coordination.'],
+  ['Technology selection and implementation support', 'Define requirements, evaluate suppliers, and support implementation planning, testing and adoption.'],
+  ['Digital customer experience', 'Identify where digital channels, self-service and simpler workflows could improve customer journeys.'],
+  ['Data and information management', 'Improve the availability, consistency and quality of information used for operational and strategic decisions.'],
+  ['Organisational change and adoption', 'Help employees and operational teams prepare for new tools, responsibilities and ways of working.'],
+  ['AI and intelligent automation', 'Assess where automation or AI could complement the wider transformation.'],
+] as const;
+
 export const consultingDetails: Record<string, ConsultingDetail> = {
   'business-analysis': {
     headline: 'Turn competing needs into decisions a team can deliver.',
@@ -78,25 +90,32 @@ export const consultingDetails: Record<string, ConsultingDetail> = {
     ],
   },
   'digital-transformation': {
-    headline: 'Make technology decisions around the service they must improve.',
-    introduction: 'Define the operating need, assess systems and integration options, and plan implementation around data, people and service continuity.',
-    context: 'A new platform cannot resolve unclear ownership or poor data quality by itself. Digital transformation should connect customer and operational needs to decisions about tooling, interfaces, records, migration and how teams will work after the change.',
+    headline: 'Technology should help your business operate more efficiently, serve customers better and create opportunities for growth.',
+    introduction: 'At Tech Ascend, we help organisations identify opportunities for digital transformation, modernise outdated systems, improve operational efficiency and plan and deliver technology-enabled change aligned with their business objectives.',
+    context: 'Whether you are replacing a system or improving an existing service, we help you decide where technology can make the greatest difference. We connect customer and operational needs to decisions about systems, interfaces, data, migration and how teams will work after the change.',
     challenges: [
-      { title: 'Systems do not share complete or reliable data', impact: 'Manual reconciliation and duplicate records make reporting slower and less trustworthy.', response: 'Map data ownership and interfaces, then define validation rules and the treatment of exceptions.' },
-      { title: 'Technology is selected before the service is understood', impact: 'Poor fit can drive expensive customisation, change requests and workarounds.', response: 'Translate service needs into evaluation criteria and test options against representative user journeys.' },
-      { title: 'Cutover plans focus on technical completion', impact: 'Unready teams, missing data or unclear fallback processes can disrupt operations.', response: 'Agree migration checks, readiness criteria, escalation and fallback alongside technical delivery.' },
+      { title: 'Outdated technology', impact: 'Legacy systems can limit growth, increase maintenance costs and make daily work slower.', response: 'Assess which systems to retain, replace or upgrade and plan the transition around cost, risk and service continuity.' },
+      { title: 'Manual and inefficient operations', impact: 'Spreadsheets, email and paperwork can increase processing costs and limit capacity as demand grows.', response: 'Identify repetitive work, define simpler digital workflows and agree where to measure time and effort saved.' },
+      { title: 'Disconnected business systems', impact: 'Teams spend time rekeying information, reconciling records and resolving inconsistencies.', response: 'Map data ownership and interfaces, then define integration, validation and exception-handling requirements.' },
+      { title: 'Poor customer experience', impact: 'Slow processes and limited digital access can frustrate customers and put business at risk.', response: 'Identify friction in important customer journeys and assess where self-service or faster hand-offs could help.' },
+      { title: 'Unsuccessful technology investments', impact: 'Technology chosen before the business need is understood can lead to costly customisation, change requests or workarounds.', response: 'Define measurable objectives and evaluation criteria, then compare options against real user journeys and total costs.' },
+      { title: 'Low technology adoption', impact: 'If people and processes are unprepared, a technically successful launch can still disrupt services.', response: 'Plan readiness, training, testing and fallback with operational teams, then review usage and business outcomes after launch.' },
     ],
-    capabilities: ['Digital discovery and technology option appraisal', 'System requirements and vendor evaluation criteria', 'Integration and migration requirements', 'Business readiness, testing and cutover planning'],
+    capabilities: digitalTransformationCapabilities.map(([title]) => title),
     approach: [
-      { title: 'Trace needs to systems and data', detail: 'Map the journeys, records and dependencies that affect current performance.' },
-      { title: 'Evaluate options and transition costs', detail: 'Compare fit, integration effort, migration, operational risk and continuing support needs.' },
-      { title: 'Plan and validate implementation', detail: 'Agree testing, adoption and cutover criteria with your technical and operational teams.' },
+      { title: 'Start with business priorities', detail: 'Understand your objectives and operational challenges, assess existing technology and processes, and identify opportunities with the greatest potential value.' },
+      { title: 'Make the investment case', detail: 'Compare technology fit, costs and risks, decide what to change first, and define a roadmap and requirements your teams and suppliers can work from.' },
+      { title: 'Support delivery and adoption', detail: 'Work with technical and operational teams on implementation planning, testing and cutover. Prepare staff and agree measures for adoption, service performance and business outcomes.' },
     ],
-    deliverables: ['Options assessment and decision criteria', 'Integration and migration requirements', 'Readiness, testing and cutover plans'],
-    outcomes: ['Better evidence for technology investment decisions', 'Fewer manual exchanges between systems', 'Clearer ownership of data and transition risks'],
+    deliverables: ['Digital capability assessment and prioritised roadmap', 'Options assessment and investment decision criteria', 'Business, system, integration and migration requirements', 'Readiness, testing, cutover and adoption plans', 'Measures for evaluating business outcomes'],
+    outcomes: ['Lower operating costs and less manual processing', 'Higher employee productivity and capacity', 'Faster, simpler customer experiences', 'More reliable information for business decisions', 'Better coordination between departments and clearer data ownership', 'Operations that can scale with demand and adapt to change', 'Better evidence of technology returns and stronger foundations for growth'],
     examples: [
       { industry: 'retail-logistics', title: 'Connecting stock and order information', detail: 'Compare which system owns stock, order and fulfilment records. Define interface behaviour for delayed updates, partial shipments and rejected orders.' },
       { industry: 'public-services', title: 'Moving casework off a shared mailbox', detail: 'Define case ownership, retention and access requirements before selecting a tool. Plan how in-flight cases will be migrated and checked.' },
+      { industry: 'housing', title: 'Making resident repairs easier to track', detail: 'Assess how online repair requests, contractor updates and housing records could connect so residents can see progress and staff can act on exceptions.' },
+      { industry: 'financial-services', title: 'Streamlining digital customer onboarding', detail: 'Identify where application evidence and review decisions should pass between teams, while preserving approval controls and an audit trail.' },
+      { industry: 'healthcare', title: 'Improving appointment administration', detail: 'Assess how booking, rescheduling and hand-offs could work across teams, with clear access controls and fewer duplicate entries.' },
+      { industry: 'professional-services', title: 'Simplifying client onboarding', detail: 'Design a workflow for collecting information, managing documents and handing off work, with clear ownership and visibility of outstanding actions.' },
     ],
   },
   'ai-and-intelligent-automation': {

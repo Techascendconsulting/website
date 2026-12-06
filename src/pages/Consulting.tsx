@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Blocks, Bot, Boxes, ClipboardList, GitBranch, Workflow } from 'lucide-react';
 import { EditorialAction, EditorialBody, EditorialHero, EditorialLinks } from '../components/Editorial';
 import { Breadcrumbs, InteriorEndcap, InteriorSection, TextLink } from '../components/InteriorEditorial';
+import { HomeAction } from '../components/HomepageEditorial';
 import EditorialTabs from '../components/EditorialTabs';
 import { editorial } from '../content/editorial';
 import { consultingDetails, type ConsultingDetail } from '../content/consulting';
@@ -147,7 +148,7 @@ export function ConsultingService() {
     <main className={story ? 'pt-20 service-story-page' : 'pt-20'} data-practice={slug}>
       <Breadcrumbs current={name} parents={[consulting]} />
       {digital ? (
-        <DigitalTransformationOpening title={name} detail={detail} enquiry={contextualEnquiry} />
+        <DigitalTransformationOpening detail={detail} enquiry={contextualEnquiry} />
       ) : story ? (
         <ServiceStoryOpening key={slug} slug={slug} name={name} detail={detail} enquiry={contextualEnquiry} />
       ) : (
@@ -196,7 +197,7 @@ export function ConsultingService() {
         </>
       )}
 
-      {slug === 'business-analysis' ? <BusinessAnalysisDetails detail={detail} /> : slug === 'business-process-improvement' ? <ProcessImprovementDetails detail={detail} /> : digital ? <DigitalTransformationDetails detail={detail} /> : slug === 'product-and-delivery-consulting' ? <ProductDeliveryDetails detail={detail} /> : slug === 'ai-and-intelligent-automation' ? <AutomationDetails detail={detail} /> : (
+      {slug === 'business-analysis' ? <BusinessAnalysisDetails detail={detail} /> : slug === 'business-process-improvement' ? <ProcessImprovementDetails detail={detail} /> : digital ? <DigitalTransformationDetails detail={detail} enquiry={contextualEnquiry} /> : slug === 'product-and-delivery-consulting' ? <ProductDeliveryDetails detail={detail} /> : slug === 'ai-and-intelligent-automation' ? <AutomationDetails detail={detail} /> : (
         <>
           <InteriorSection title="Where organisations get stuck" id="service-challenges" variant={layout === 'feature' ? 'dark' : 'lilac'}>
             <div className={`mt-6 grid gap-5 ${layout === 'feature' ? 'lg:grid-cols-3' : ''}`}>
@@ -244,7 +245,12 @@ export function ConsultingService() {
         </>
       )}
       <EditorialLinks heading="Related consulting services" links={relatedLinks} />
-      <InteriorEndcap title={`Discuss your ${name.toLowerCase()} needs`} to={contextualEnquiry} label="Make a business enquiry" />
+      {digital ? (
+        <InteriorSection title="Ready to make technology work better for your business?" id="next-step" variant="dark">
+          <p className="mt-4 max-w-2xl">Whether you are planning a digital transformation initiative, replacing outdated systems or looking for opportunities to improve operational efficiency, let's discuss how Tech Ascend could support your organisation.</p>
+          <div className="mt-6"><HomeAction to={contextualEnquiry}>Discuss your digital transformation project</HomeAction></div>
+        </InteriorSection>
+      ) : <InteriorEndcap title={`Discuss your ${name.toLowerCase()} needs`} to={contextualEnquiry} label="Make a business enquiry" />}
     </main>
   );
 }

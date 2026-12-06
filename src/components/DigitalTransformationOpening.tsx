@@ -59,8 +59,8 @@ function SystemsExplorer({ approach }: { approach: ConsultingDetail['approach'] 
   );
 }
 
-export default function DigitalTransformationOpening({ title, detail, enquiry }: {
-  title: string; detail: ConsultingDetail; enquiry: string;
+export default function DigitalTransformationOpening({ detail, enquiry }: {
+  detail: ConsultingDetail; enquiry: string;
 }) {
   return (
     <>
@@ -70,12 +70,12 @@ export default function DigitalTransformationOpening({ title, detail, enquiry }:
             <i /><i /><i />
           </div>
           <div className="dt-opening__copy">
-            <h1 id="dt-title">{title}</h1>
+            <h1 id="dt-title">Transform your business through smarter use of technology.</h1>
             <p className="dt-opening__lead">{detail.headline}</p>
             <p>{detail.introduction}</p>
             <div className="dt-opening__actions">
-              <a href="#service-context">Explore the system connections <ArrowDown size={17} aria-hidden="true" /></a>
-              <Link to={enquiry}>Make a business enquiry <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <Link to={enquiry}>Discuss your digital transformation project <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <a href="#service-approach">Explore our capabilities <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
           </div>
           <DigitalPhotoDeck />

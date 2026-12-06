@@ -13,7 +13,9 @@
 .dt-method { background: radial-gradient(ellipse at 0 15%, #e3effe, transparent 60%), white; color: var(--ta-navy); }
 .dt-method__layout { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.16fr); gap: clamp(1.4rem,5vw,5.2rem); margin-top: 2rem; align-items: start; }
 .dt-method ul { padding: .3rem clamp(.9rem,2.5vw,1.8rem); border: 1px solid #adc5e7; border-radius: .8rem 2rem .8rem .8rem; background: #f6faff; }
-.dt-method ul li { display: flex; align-items: center; gap: .7rem; padding-block: .95rem; font-weight: 760; }
+.dt-method ul li { display: flex; align-items: flex-start; gap: .7rem; padding-block: .95rem; }
+.dt-method ul li p { margin-top: .2rem; color: #40516c; }
+.dt-method__link { display: inline-flex; align-items: center; min-height: 44px; color: #1740ae; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
 .dt-method ul li + li { border-top: 1px solid #c7d9ee; }
 .dt-method svg, .dt-outputs svg { flex: none; }
 .dt-method ul svg, .dt-method ol svg { color: var(--ta-cobalt); }

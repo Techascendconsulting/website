@@ -1,12 +1,13 @@
 .dt-opening { background: radial-gradient(ellipse at 85% 35%, #c7ddf8 0%, transparent 61%), var(--ta-neutral); padding-block: clamp(3.4rem, 8vw, 8rem); overflow: hidden; }
 .dt-opening > div { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1.27fr) minmax(0,1fr); gap: clamp(1rem,4vw,4rem); align-items: center; }
 .dt-opening__copy { position: relative; z-index: 1; max-width: 53rem; }
-.dt-opening h1 { font: 730 clamp(2.7rem, 6.6vw, 7.2rem)/.9 var(--ta-display); letter-spacing: -.085em; max-width: 10ch; color: var(--ta-navy); }
+.dt-opening h1 { font: 730 clamp(2.7rem, 6.6vw, 7.2rem)/.9 var(--ta-display); letter-spacing: -.085em; max-width: 12ch; text-wrap: balance; color: var(--ta-navy); }
 .dt-opening__copy p { max-width: 47ch; margin-top: .9rem; color: #354866; line-height: 1.65; }
 .dt-opening__copy .dt-opening__lead { font: 680 clamp(1.3rem, 2.6vw, 2.15rem)/1.15 var(--ta-display); letter-spacing: -.035em; color: #1740ae; margin-top: 1.25rem; max-width: 28ch; }
 .dt-opening__actions { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin-top: 1.25rem; }
 .dt-opening__actions a { min-height: 44px; display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; text-decoration: underline; text-underline-offset: .24em; }
 .dt-opening__actions a:first-child { padding: .5rem .9rem; color: white; background: var(--ta-cobalt); border-radius: 999px; text-decoration: none; }
+.dt-opening__actions svg { flex: none; }
 .dt-opening__actions a:focus-visible { outline: 3px solid var(--ta-navy); outline-offset: 4px; }
 .dt-opening__circuit { position: absolute; inset: -8% -3% -6% 48%; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 32px, #2457e61a 33px 34px), repeating-linear-gradient(90deg, transparent 0 32px, #2457e61a 33px 34px); mask-image: linear-gradient(to right, transparent, black 27%); }
 .dt-opening__circuit i { position: absolute; inset: 13% 14% 16%; border: 2px solid #4975cc85; border-radius: 21%; transform: rotate(29deg) skew(-14deg); }
