@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from './baWorkXp';
 export type EditorialSection = {
   heading: string;
   paragraphs?: string[];
@@ -11,7 +12,7 @@ export type EditorialContent = {
   faqs?: { question: string; answer: string }[];
 };
 
-export const programmes = [{ label: 'BA WorkXP', to: '/ba-workxp' }];
+export const programmes = [{ label: 'BA WorkXP', to: baWorkXpUrl }];
 
 type PageKey = 'consulting' | 'about' | 'industries' | 'professionalDevelopment' | 'baWorkXp' | 'caseStudies' | 'reviews' | 'insights';
 

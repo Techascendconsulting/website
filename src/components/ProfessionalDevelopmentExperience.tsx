@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import LearnerReviewSection from './LearnerReviewSection';
 import { careerTransitionPath } from '../content/careerTransition';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
@@ -202,8 +203,8 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
         <p>With structured training, practical exposure and expert guidance, you develop an understanding of what business analysts do, why they do it and how to perform the role yourself.</p>
         <MeetingPreviews className="pd-meeting-preview" />
         <div className="pd-next">
-          <Link className="pd-action" to="/ba-workxp">Discover BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          {programmes.filter(({ to }) => to !== '/ba-workxp').map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
+          <Link className="pd-action" to={baWorkXpUrl}>Discover BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          {programmes.filter(({ to }) => to !== baWorkXpUrl).map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
         </div>
       </section>
       <section className="pd-training pd-audience" id={corporate ? undefined : "career-transition"} aria-labelledby="pd-audience-title">
@@ -231,7 +232,7 @@ export default function ProfessionalDevelopmentExperience({ corporate = false }:
         <p>Our aim is not simply to help you prepare for a business analyst interview. It is to help you develop the practical capabilities you will need when you get the job.</p>
         {!corporate && <p>Career readiness means being able to explain your analysis in an interview and apply it at work. Separate volunteer opportunities may let suitable participants contribute to genuine organisational projects, subject to availability and agreed participation arrangements. Programme submissions are currently closed.</p>}
         <div className="pd-next">
-          <Link className="pd-action" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link className="pd-action" to={baWorkXpUrl}>Explore BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
           <Link to="/business-analysis-volunteer-programme">Explore the Business Analysis Volunteer Programme <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>

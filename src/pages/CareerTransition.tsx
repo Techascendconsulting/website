@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import LearnerReviewSection from '../components/LearnerReviewSection';
 import { ArrowDown, ArrowRight, ArrowUpRight, Briefcase, Compass, GitBranch } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -35,7 +36,7 @@ export default function CareerTransition() {
           <p>Through BA WorkXP, our flagship business analysis training and workplace experience platform, we help aspiring business analysts prepare for their first BA job and develop the confidence to succeed in the role.</p>
           <div className="ct-actions">
             <Link className="ct-button" to={careerTransitionEnquiry}>Start your career transition <ArrowUpRight aria-hidden="true" size={18} /></Link>
-            <Link className="ct-button ct-button--secondary" to="/ba-workxp">Explore BA WorkXP <ArrowUpRight aria-hidden="true" size={18} /></Link>
+            <Link className="ct-button ct-button--secondary" to={baWorkXpUrl}>Explore BA WorkXP <ArrowUpRight aria-hidden="true" size={18} /></Link>
           </div>
         </div>
         <figure className="ct-hero__art">
@@ -76,7 +77,7 @@ export default function CareerTransition() {
         <p>Business analysis brings together problem-solving, communication, analytical thinking, business understanding and technology.</p>
         <p>Whether your background is in healthcare, finance, administration, customer service or another profession, your existing experience could provide a valuable foundation for transitioning into business analysis.</p>
         <p>Through BA WorkXP, we provide practical training and workplace experience designed to bridge the gap between learning business analysis and performing the role.</p>
-        <Link className="ct-button" to="/ba-workxp">Discover our business analysis training <ArrowUpRight aria-hidden="true" size={18} /></Link>
+        <Link className="ct-button" to={baWorkXpUrl}>Discover our business analysis training <ArrowUpRight aria-hidden="true" size={18} /></Link>
       </div>
       <MeetingPreviews className="ct-product__preview" showContext />
     </section>

@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import { reviewsPath } from '../content/reviews';
 import CorporateLogo from './CorporateLogo';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -17,7 +18,7 @@ const groups = [
     links: [
       ['Professional Development', '/professional-development'],
       ['Skills Gap Assessment', skillsAssessmentPath],
-      ['BA WorkXP', '/ba-workxp'],
+      ['BA WorkXP', baWorkXpUrl],
       [volunteerProgrammeName, volunteerProgrammePath],
       ['Career Transition', careerTransitionPath],
       ['Register your interest', '/apply'],

@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import LearnerReviewSection from '../components/LearnerReviewSection';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { ArrowDown, ArrowUpRight, Briefcase, GraduationCap, Headphones, Network, NotebookPen } from 'lucide-react';
@@ -64,6 +65,7 @@ export function About() {
               <h3>Professional development</h3>
               <p>BA WorkXP gives professionals structured workplace exposure and a chance to practise independent business analysis. The focus is on what someone can do with their knowledge and how they explain their decisions.</p>
               <TextLink to="/professional-development">Explore professional development</TextLink>
+              <TextLink to={baWorkXpUrl}>Visit BA WorkXP</TextLink>
             </article>
             <article>
               <Network aria-hidden="true" />
@@ -108,6 +110,7 @@ export function BaWorkXp() {
               <p className="mt-2">BA WorkXP helps you bridge the gap between completing business analysis training and pursuing your first BA role. Practical training, structured workplace experience and expert guidance help you prepare for interviews and build the confidence to work independently.</p>
               <BaWorkXpIntroduction />
               <div className="workxp-stage__actions">
+                <Link to={baWorkXpUrl}>Visit BA WorkXP <ArrowUpRight size={18} aria-hidden="true" /></Link>
                 <Link to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={18} aria-hidden="true" /></Link>
                 <a href="#workplace-gap">Explore the experience <ArrowDown size={17} aria-hidden="true" /></a>
               </div>

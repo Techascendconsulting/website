@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/InteriorEditorial';
@@ -28,7 +29,7 @@ export default function Reviews({ preview = false }: { preview?: boolean }) {
         <div>
           <Link className="learner-reviews__button" to="/apply?interest=ba-workxp">Register your interest <ArrowUpRight size={18} aria-hidden="true" /></Link>
           <ul>{[
-            ['Discover BA WorkXP', '/ba-workxp'],
+            ['Discover BA WorkXP', baWorkXpUrl],
             ['Explore our business analysis training', '/professional-development'],
             ['Start your career transition', careerTransitionPath],
           ].map(([label, path]) => <li key={path}><Link className="learner-reviews__link" to={path}>{label} <ArrowUpRight size={17} aria-hidden="true" /></Link></li>)}</ul>

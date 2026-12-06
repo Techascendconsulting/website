@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import { legalEmail, privacyPath } from '../content/legal';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
@@ -50,7 +51,7 @@ export default function ProfessionalInterestForm({ status, onSubmit, privacyNoti
           <p className="interest-page__brand">{careerTransition ? 'Career Transition · BA WorkXP' : 'BA WorkXP'}</p>
           <h1>Register your interest</h1>
           <p>Tell us whether you’re starting out, building on previous training or strengthening your workplace experience.</p>
-          <Link to="/ba-workxp">Discover BA WorkXP <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link to={baWorkXpUrl}>Discover BA WorkXP <ArrowRight size={17} aria-hidden="true" /></Link>
         </header>
         <div className="interest-card">
           {status === 'accepted' ? (

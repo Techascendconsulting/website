@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import { CookiePreferencesButton } from '../consent/CookieConsent';
 import { legalPages } from '../content/legal';
 import { reviewsPath } from '../content/reviews';
@@ -26,7 +27,7 @@ const footerGroups = [
     links: [
       ['Professional Development', '/professional-development'],
       ['Business Analysis Training', '/professional-development?concept=studio#pd-experience'],
-      ['BA WorkXP', '/ba-workxp'],
+      ['BA WorkXP', baWorkXpUrl],
       ['Register Your Interest', '/apply?interest=ba-workxp'],
     ],
   },

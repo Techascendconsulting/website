@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import { careerTransitionPath } from '../content/careerTransition';
 import { skillsAssessmentPath } from '../content/skillsAssessment';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
@@ -14,7 +15,7 @@ const links = [
   ['Career Transition', careerTransitionPath],
   ['Skills Gap Assessment', skillsAssessmentPath],
   ['Professional Development', '/professional-development'],
-  ['BA WorkXP', '/ba-workxp'],
+  ['BA WorkXP', baWorkXpUrl],
 ];
 
 function RoleStatus({ role }: { role: Role }) {

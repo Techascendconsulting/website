@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from './baWorkXp';
 export const careerTransitionPath = '/career-transition';
 export const careerTransitionEnquiry = '/apply?interest=ba-workxp&context=career-transition';
 
@@ -18,7 +19,7 @@ export const supportStages = [
   ['Understand your starting point', 'Identify your existing experience, transferable skills, professional strengths and career objectives.', '#transferable-skills', 'Explore transferable skills'],
   ['Identify your skills gaps', 'Understand the difference between your current capabilities and what employers expect from a business analyst.', '/skills-gap-assessment', 'Explore the Skills Gap Assessment'],
   ['Develop your professional capabilities', 'Receive practical business analysis training and expert guidance through BA WorkXP.', '/professional-development', 'Explore Professional Development'],
-  ['Experience the workplace before getting the job', 'Gain structured exposure to realistic organisational projects, stakeholder interactions, business challenges and business analysis responsibilities.', '/ba-workxp', 'Explore the BA WorkXP experience'],
+  ['Experience the workplace before getting the job', 'Gain structured exposure to realistic organisational projects, stakeholder interactions, business challenges and business analysis responsibilities.', baWorkXpUrl, 'Explore the BA WorkXP experience'],
   ['Apply your skills', 'Explore potential opportunities to contribute to genuine organisational projects through our Business Analysis Volunteer Programme, subject to eligibility, availability and approved participation arrangements.', '/business-analysis-volunteer-programme', 'Explore the Volunteer Programme'],
   ['Prepare for your next career', 'Develop the practical understanding and confidence to pursue business analyst opportunities, communicate your capabilities during interviews and prepare for workplace responsibilities.', careerTransitionEnquiry, 'Register your interest in training'],
 ] as const;
@@ -27,5 +28,5 @@ export const pathways = [
   ['I am considering a career change', 'Start with evidence from your previous work. Identify a problem you helped investigate, who you worked with and what improved. Then explore which business analysis capabilities you want to develop.', '#transferable-skills', 'Explore your transferable skills'],
   ['I have already completed BA training', 'Identify where you need practice applying the techniques you learned. Use those priorities to decide whether structured workplace experience would help.', '/skills-gap-assessment', 'Identify your skills gaps'],
   ['I am applying for BA jobs but struggling to secure one', 'Look for gaps between the work employers describe and the examples you can explain. Reflect on whether you can show what you investigated, why you made a decision and how you worked with others.', '/skills-gap-assessment', 'Explore the Skills Gap Assessment'],
-  ['I am concerned about performing the BA role', 'Explore how practical training, structured workplace experience and expert guidance can help you make decisions and carry out analysis with greater independence.', '/ba-workxp', 'Discover BA WorkXP'],
+  ['I am concerned about performing the BA role', 'Explore how practical training, structured workplace experience and expert guidance can help you make decisions and carry out analysis with greater independence.', baWorkXpUrl, 'Discover BA WorkXP'],
 ] as const;

@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import LearnerReviewSection from '../components/LearnerReviewSection';
 import { useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Briefcase, Compass, ListChecks, Target, Users } from 'lucide-react';
@@ -120,7 +121,7 @@ export function SkillsAssessment() {
         <p>Develop the practical understanding, experience and confidence you need to pursue a business analyst career and prepare for the responsibilities of the role.</p>
         <div className="skills-actions">
           <Link className="skills-button" to={trainingEnquiry}>Register your interest in training <ArrowUpRight aria-hidden="true" size={18} /></Link>
-          <Link className="skills-button skills-button--secondary" to="/ba-workxp">Discover how BA WorkXP can help <ArrowUpRight aria-hidden="true" size={18} /></Link>
+          <Link className="skills-button skills-button--secondary" to={baWorkXpUrl}>Discover how BA WorkXP can help <ArrowUpRight aria-hidden="true" size={18} /></Link>
         </div>
         <p>Have a question before you register? <Link className="font-semibold text-cobalt underline underline-offset-4" to="/contact-us">Contact us</Link>.</p>
       </div>

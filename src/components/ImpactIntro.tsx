@@ -1,3 +1,4 @@
+import { baWorkXpUrl } from '../content/baWorkXp';
 import CreativeProduct from './CreativeProduct';
 import { baWorkXpCareers, baWorkXpExperience } from '../content/homepage';
 import { EditorialComparison, HomeAction, Paragraphs, SectionHeading, SupportingDetail } from './HomepageEditorial';
@@ -11,7 +12,7 @@ export default function ImpactIntro() {
           <h3 className="mt-4 text-xl font-bold tracking-tight text-ice sm:text-2xl">Redefining How Business Analysis Professionals Gain Experience</h3>
           <p className="mt-4 max-w-xl leading-relaxed text-slate-200">{baWorkXpExperience[5]}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <HomeAction to="/ba-workxp">Discover BA WorkXP</HomeAction>
+            <HomeAction to={baWorkXpUrl}>Discover BA WorkXP</HomeAction>
             <HomeAction to="/apply" tone="inverse">Register Your Interest</HomeAction>
           </div>
           <div className="mt-8 text-slate-200">
