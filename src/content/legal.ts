@@ -1,4 +1,4 @@
-export const legalEffectiveDate: string | null = null;
+export const legalEffectiveDate: string | null = '6 December 2026';
 export const privacyPath = '/privacy-policy';
 export const legalPages = [
   ['Privacy Policy', privacyPath, 'How Tech Ascend Consulting handles personal information on its corporate website.'],
